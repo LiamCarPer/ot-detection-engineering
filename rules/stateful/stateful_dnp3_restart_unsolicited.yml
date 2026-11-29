@@ -1,0 +1,49 @@
+title: DNP3 Restart Then Disable Unsolicited Responses
+id: bd58cdd5-0437-4616-8966-f4999502aaba
+status: experimental
+description: |
+  Detects a DNP3 cold or warm restart followed by Disable Unsolicited from the
+  same link source to the same link destination inside five minutes. Restarting
+  the outstation clears its event buffers; disabling unsolicited responses stops
+  it reporting new events. Together they blind the master to process changes
+  while the device comes back up.
+
+  The join is the DNP3 link pair, not an IP address, because the decoder exposes
+  the link addresses. A restart on one outstation and a disable on another do
+  not pair.
+references:
+  - https://attack.mitre.org/techniques/T0816/
+  - https://attack.mitre.org/techniques/T0878/
+author: Liam Carvajal
+date: 2026-11-29
+stateful:
+  type: sequence
+  window_seconds: 300
+  products:
+    - ot_ndr
+  join:
+    - link_source
+    - link_destination
+  ordered: true
+  steps:
+    - match:
+        service: dnp3
+        direction: request
+        function_code: [13, 14]
+    - match:
+        service: dnp3
+        direction: request
+        function_code: 21
+fields:
+  - timestamp
+  - link_source
+  - link_destination
+  - function_code
+  - function_name
+falsepositives:
+  - A planned outstation restart followed by a maintenance procedure that disables unsolicited reporting
+  - A master that reinitializes an outstation and suppresses events while it re-synchronizes
+level: high
+tags:
+  - attack.t0816
+  - attack.t0878

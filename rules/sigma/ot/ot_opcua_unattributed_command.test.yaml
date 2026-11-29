@@ -1,0 +1,41 @@
+cases:
+  - name: a write request with no source address
+    expect: match
+    event:
+      timestamp: "2026-11-29T15:20:00Z"
+      direction: request
+      opcua_service: WriteRequest
+      dst_ip: 172.21.0.51
+      secure_channel_id: 7
+      request_id: 42
+
+  - name: a method call with no source address
+    expect: match
+    event:
+      timestamp: "2026-11-29T15:21:00Z"
+      direction: request
+      opcua_service: CallRequest
+      dst_ip: 172.21.0.51
+      secure_channel_id: 7
+      request_id: 43
+
+  - name: a write with a present source address is attributed
+    expect: no_match
+    event:
+      timestamp: "2026-11-29T15:22:00Z"
+      direction: request
+      opcua_service: WriteRequest
+      src_ip: 172.23.0.20
+      dst_ip: 172.21.0.51
+      secure_channel_id: 7
+      request_id: 44
+
+  - name: a browse request with no source address is not a command
+    expect: no_match
+    event:
+      timestamp: "2026-11-29T15:23:00Z"
+      direction: request
+      opcua_service: BrowseRequest
+      dst_ip: 172.21.0.51
+      secure_channel_id: 7
+      request_id: 45

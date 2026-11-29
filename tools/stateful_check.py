@@ -1,9 +1,10 @@
 """Prove the stateful detections and their baselines.
 
 The stateful rules in ``rules/stateful`` need context: a learned process-value
-baseline, an approved change calendar, or a per-asset protocol profile. This
-runner verifies that each committed baseline is reproducible, that the calendar
-is schema-valid, and that every labeled window produces the expected result.
+baseline, an approved change calendar, a per-asset protocol profile, the asset
+inventory or the allowlists. This runner verifies that each committed baseline is
+reproducible, that the calendar is schema-valid, and that every labeled window
+produces the expected result.
 
 It needs no SIEM, container or lab, so CI performs it directly. The committed
 evidence is guarded by ``tests/test_stateful.py``.

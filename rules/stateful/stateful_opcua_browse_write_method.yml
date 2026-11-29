@@ -1,0 +1,56 @@
+title: OPC UA Browse Then Write Then Method Call
+id: 693ae62f-e350-4316-8fd5-3a26c81d6d9a
+status: experimental
+description: |
+  Detects an OPC UA discovery -> write -> execution chain against one server
+  inside ten minutes. BrowseRequest or BrowseNextRequest enumerates the address
+  space, WriteRequest changes a node value, and CallRequest invokes a method,
+  all from the same client to the same server.
+
+  The individual services are normal on their own. The chain is what separates
+  an engineering session from an operator changing a setpoint, then invoking a
+  routine that the change did not need. The join is the endpoint pair, so a
+  browse from one client and a write from another do not pair.
+references:
+  - https://attack.mitre.org/techniques/T0846/
+  - https://attack.mitre.org/techniques/T1692/001/
+  - https://attack.mitre.org/techniques/T0871/
+author: Liam Carvajal
+date: 2026-11-29
+stateful:
+  type: sequence
+  window_seconds: 600
+  products:
+    - ot_ndr
+  join:
+    - src_ip
+    - dst_ip
+  ordered: true
+  steps:
+    - match:
+        service: opcua
+        direction: request
+        opcua_service: [BrowseRequest, BrowseNextRequest]
+    - match:
+        service: opcua
+        direction: request
+        opcua_service: WriteRequest
+    - match:
+        service: opcua
+        direction: request
+        opcua_service: CallRequest
+fields:
+  - timestamp
+  - src_ip
+  - dst_ip
+  - opcua_service
+  - secure_channel_id
+  - request_id
+falsepositives:
+  - A legitimate engineering tool that browses, writes and calls in one session
+  - A vendor diagnostic routine that invokes a method as part of a setpoint change
+level: high
+tags:
+  - attack.t0846
+  - attack.t1692.001
+  - attack.t0871

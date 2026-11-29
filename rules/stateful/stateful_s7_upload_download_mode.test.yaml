@@ -1,0 +1,111 @@
+windows:
+  - name: an upload then a download then a mode change from one client to one PLC
+    expect: match
+    events:
+      - timestamp: "2026-11-29T11:00:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 29
+      - timestamp: "2026-11-29T11:10:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 26
+      - timestamp: "2026-11-29T11:20:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 40
+
+  - name: an upload without a download or mode change is not the chain
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T11:30:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 29
+      - timestamp: "2026-11-29T11:31:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 30
+
+  - name: the download targets a different PLC than the upload
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T11:40:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 29
+      - timestamp: "2026-11-29T11:41:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.52
+        function_code: 26
+      - timestamp: "2026-11-29T11:42:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 40
+
+  - name: the mode change arrives after the thirty-minute chain window
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T12:00:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 29
+      - timestamp: "2026-11-29T12:10:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 26
+      - timestamp: "2026-11-29T12:40:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 40
+
+  - name: a download without a preceding upload is not the ordered chain
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T12:50:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 26
+      - timestamp: "2026-11-29T12:51:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 40

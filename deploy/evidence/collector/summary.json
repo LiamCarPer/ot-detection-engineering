@@ -164,12 +164,14 @@
   "zeek/dnp3_attack": {
     "events": 1,
     "expected": [
+      "DNP3 Control From An Unattributed Source",
       "DNP3 Request From An Unapproved Master Address"
     ],
     "inputs": [
       "zeek/dnp3_attack.dnp3.log"
     ],
     "observed": [
+      "DNP3 Control From An Unattributed Source",
       "DNP3 Request From An Unapproved Master Address"
     ],
     "schema_errors": [],

@@ -2,7 +2,7 @@
   "events": 7497,
   "runs": [
     {
-      "achieved_eps": 3512.09,
+      "achieved_eps": 2822.35,
       "attempts": 20000,
       "drop_rate": 0.0,
       "dropped": 0,
@@ -14,19 +14,19 @@
         "python": "3.12.3"
       },
       "matches": 0,
-      "max_queue": 3625,
-      "p50_us": 527408.707,
-      "p99_us": 974996.716,
+      "max_queue": 5869,
+      "p50_us": 1289345.789,
+      "p99_us": 2239567.329,
       "processed": 20000,
       "queue_size": 10000,
-      "rules": 30,
+      "rules": 34,
       "target_eps": 4000
     },
     {
-      "achieved_eps": 3035.76,
+      "achieved_eps": 2814.07,
       "attempts": 100000,
-      "drop_rate": 0.75161,
-      "dropped": 75161,
+      "drop_rate": 0.77656,
+      "dropped": 77656,
       "duration_seconds": 5.0,
       "hardware": {
         "machine": "x86_64",
@@ -36,11 +36,11 @@
       },
       "matches": 0,
       "max_queue": 10000,
-      "p50_us": 2990370.276,
-      "p99_us": 3683689.4,
-      "processed": 24839,
+      "p50_us": 3050865.938,
+      "p99_us": 3940184.722,
+      "processed": 22344,
       "queue_size": 10000,
-      "rules": 30,
+      "rules": 34,
       "target_eps": 20000
     }
   ],

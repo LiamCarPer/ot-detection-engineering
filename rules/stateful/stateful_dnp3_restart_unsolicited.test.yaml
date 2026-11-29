@@ -1,0 +1,76 @@
+windows:
+  - name: a restart then disable unsolicited for the same link pair
+    expect: match
+    events:
+      - timestamp: "2026-11-29T13:00:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 13
+      - timestamp: "2026-11-29T13:01:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 21
+
+  - name: a restart without disabling unsolicited is not the chain
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T13:10:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 14
+
+  - name: the disable targets a different outstation than the restart
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T13:20:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 13
+      - timestamp: "2026-11-29T13:21:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 2
+        function_code: 21
+
+  - name: the disable arrives after the five-minute chain window
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T13:30:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 13
+      - timestamp: "2026-11-29T13:40:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 21
+
+  - name: a normal poll from the same link pair is not a restart chain
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T13:50:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 1

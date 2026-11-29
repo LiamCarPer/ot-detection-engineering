@@ -1,0 +1,64 @@
+windows:
+  - name: a known inventory asset issuing a Modbus write is attributed
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T14:00:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+
+  - name: an address outside the inventory issues a Modbus write
+    expect: match
+    events:
+      - timestamp: "2026-11-29T14:10:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.23.0.50
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+
+  - name: a decoded message with no source address is unattributed
+    expect: match
+    events:
+      - timestamp: "2026-11-29T14:20:00Z"
+        product: ot_ndr
+        service: dnp3
+        direction: request
+        link_source: 5
+        link_destination: 1
+        function_code: 5
+
+  - name: a duplicate event from one unknown source is still unattributed
+    expect: match
+    events:
+      - timestamp: "2026-11-29T14:30:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.50
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest
+      - timestamp: "2026-11-29T14:30:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.50
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest
+
+  - name: a known inventory asset issuing an OPC UA write is attributed
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T14:40:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest

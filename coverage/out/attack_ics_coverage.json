@@ -4,7 +4,7 @@
     "techniques_total": 97,
     "techniques_covered": 32,
     "coverage_pct": 33.0,
-    "rules_total": 65,
+    "rules_total": 83,
     "techniques_validated": 32,
     "techniques_live": 10
   },
@@ -414,11 +414,12 @@
         "TA0107"
       ],
       "covered": true,
-      "rule_count": 3,
+      "rule_count": 4,
       "sources": [
         "rules/native/suricata/dnp3_dpi.rules",
         "rules/sigma/ot/ot_dnp3_restart_command.yml",
-        "rules/sigma/ot/ot_snmp_device_restart.yml"
+        "rules/sigma/ot/ot_snmp_device_restart.yml",
+        "rules/stateful/stateful_dnp3_restart_unsolicited.yml"
       ],
       "evidence": {
         "fixture": true,
@@ -682,11 +683,14 @@
         "TA0109"
       ],
       "covered": true,
-      "rule_count": 3,
+      "rule_count": 6,
       "sources": [
         "rules/native/suricata/s7comm_dpi.rules",
         "rules/sigma/ot/ot_s7comm_program_download.yml",
-        "rules/stateful/stateful_engineering_change_window.yml"
+        "rules/sigma/ot/ot_s7comm_unattributed_command.yml",
+        "rules/stateful/stateful_engineering_change_window.yml",
+        "rules/stateful/stateful_role_scope.yml",
+        "rules/stateful/stateful_s7_upload_download_mode.yml"
       ],
       "evidence": {
         "fixture": true,
@@ -736,10 +740,11 @@
         "TA0100"
       ],
       "covered": true,
-      "rule_count": 2,
+      "rule_count": 3,
       "sources": [
         "rules/native/suricata/s7comm_dpi.rules",
-        "rules/sigma/ot/ot_s7comm_program_upload.yml"
+        "rules/sigma/ot/ot_s7comm_program_upload.yml",
+        "rules/stateful/stateful_s7_upload_download_mode.yml"
       ],
       "evidence": {
         "fixture": true,
@@ -756,13 +761,15 @@
         "TA0102"
       ],
       "covered": true,
-      "rule_count": 5,
+      "rule_count": 7,
       "sources": [
         "rules/baseline/baseline_new_function_code.yml",
         "rules/baseline/baseline_new_pair.yml",
         "rules/sigma/ot/ot_host_suspicious_modbus_client.yml",
         "rules/sigma/ot/ot_modbus_control_asset_enumeration.yml",
-        "rules/stateful/stateful_asset_protocol_baseline.yml"
+        "rules/stateful/stateful_asset_protocol_baseline.yml",
+        "rules/stateful/stateful_modbus_enumeration_write_safety.yml",
+        "rules/stateful/stateful_opcua_browse_write_method.yml"
       ],
       "evidence": {
         "fixture": true,
@@ -1080,9 +1087,11 @@
         "TA0104"
       ],
       "covered": true,
-      "rule_count": 1,
+      "rule_count": 3,
       "sources": [
-        "rules/sigma/ot/ot_opcua_method_call.yml"
+        "rules/sigma/ot/ot_opcua_method_call.yml",
+        "rules/sigma/ot/ot_opcua_unattributed_command.yml",
+        "rules/stateful/stateful_opcua_browse_write_method.yml"
       ],
       "evidence": {
         "fixture": true,
@@ -1163,10 +1172,11 @@
         "TA0107"
       ],
       "covered": true,
-      "rule_count": 2,
+      "rule_count": 3,
       "sources": [
         "rules/native/suricata/dnp3_dpi.rules",
-        "rules/sigma/ot/ot_dnp3_unsolicited_disabled.yml"
+        "rules/sigma/ot/ot_dnp3_unsolicited_disabled.yml",
+        "rules/stateful/stateful_dnp3_restart_unsolicited.yml"
       ],
       "evidence": {
         "fixture": true,
@@ -1320,14 +1330,15 @@
         "TA0102"
       ],
       "covered": true,
-      "rule_count": 6,
+      "rule_count": 7,
       "sources": [
         "rules/baseline/baseline_new_source_asset.yml",
         "rules/native/suricata/dnp3_dpi.rules",
         "rules/native/suricata/modbus_dpi.rules",
         "rules/sigma/ot/ot_modbus_control_asset_enumeration.yml",
         "rules/sigma/ot/ot_modbus_device_identification_scan.yml",
-        "rules/sigma/ot/ot_opcua_browse_request.yml"
+        "rules/sigma/ot/ot_opcua_browse_request.yml",
+        "rules/stateful/stateful_modbus_enumeration_write_safety.yml"
       ],
       "evidence": {
         "fixture": true,
@@ -1464,16 +1475,23 @@
         "TA0106"
       ],
       "covered": true,
-      "rule_count": 8,
+      "rule_count": 15,
       "sources": [
         "rules/native/suricata/dnp3_dpi.rules",
         "rules/native/suricata/modbus_dpi.rules",
         "rules/native/suricata/s7comm_dpi.rules",
+        "rules/sigma/ot/ot_dnp3_unattributed_control.yml",
         "rules/sigma/ot/ot_dnp3_unauthorized_control.yml",
         "rules/sigma/ot/ot_modbus_coil_write.yml",
+        "rules/sigma/ot/ot_modbus_unattributed_write.yml",
         "rules/sigma/ot/ot_modbus_unauthorized_write.yml",
+        "rules/sigma/ot/ot_opcua_unattributed_command.yml",
         "rules/sigma/ot/ot_opcua_write_request.yml",
-        "rules/stateful/stateful_dnp3_select_operate.yml"
+        "rules/stateful/stateful_dnp3_select_operate.yml",
+        "rules/stateful/stateful_modbus_enumeration_write_safety.yml",
+        "rules/stateful/stateful_opcua_browse_write_method.yml",
+        "rules/stateful/stateful_role_scope.yml",
+        "rules/stateful/stateful_unattributed_source.yml"
       ],
       "evidence": {
         "fixture": true,

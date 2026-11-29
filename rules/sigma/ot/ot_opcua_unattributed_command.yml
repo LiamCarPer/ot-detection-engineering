@@ -1,0 +1,43 @@
+title: OPC UA Command From An Unattributed Source
+id: a8861a84-67e9-4c58-b1ad-28642a2c3a78
+status: experimental
+description: |
+  Detects an OPC UA WriteRequest or CallRequest whose source address is missing.
+  This makes the fail-open edge of the OPC UA client rules explicit: those rules
+  require `src_ip|exists: true`, so a decoder that drops the address makes them
+  silently stop matching. A write or method call with no attributable client is
+  not an approved operation.
+
+  Only plaintext (None/Sign) channels expose the service; SignAndEncrypt traffic
+  remains out of scope for this decoder view.
+references:
+  - https://attack.mitre.org/techniques/T1692/001/
+  - https://attack.mitre.org/techniques/T0871/
+author: Liam Carvajal
+date: 2026-11-29
+logsource:
+  product: ot_ndr
+  service: opcua
+detection:
+  selection_direction:
+    direction: request
+  selection_service:
+    opcua_service:
+      - WriteRequest
+      - CallRequest
+  selection_unattributed:
+    src_ip|exists: false
+  condition: selection_direction and selection_service and selection_unattributed
+fields:
+  - src_ip
+  - dst_ip
+  - opcua_service
+  - secure_channel_id
+  - request_id
+falsepositives:
+  - A decoder that drops src_ip on some messages
+  - A gateway that proxies OPC UA without preserving the client address
+level: high
+tags:
+  - attack.t1692.001
+  - attack.t0871

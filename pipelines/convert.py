@@ -94,6 +94,25 @@ def unescape_ppl_equality(query: str) -> str:
     )
 
 
+class OtLogQLBackend(LogQLBackend):
+    """LogQL backend that can render ``field|exists: false``.
+
+    The pinned backend sets ``field_not_exists_expression`` dynamically but
+    leaves ``explicit_not_exists_expression`` false at instantiation, so pySigma
+    falls back to a ``not`` token LogQL does not have. The direct conversion uses
+    the backend's own template instead. Loki has no null test: ``field=""``
+    matches a missing label and an empty value, which is the closest honest
+    rendering of "the decoder did not expose this field". A rule that needs to
+    distinguish absent from empty must not rely on the Loki artifact alone.
+    """
+
+    def convert_condition_field_eq_val_exists(self, cond, state):
+        self.set_expression_templates(False)
+        if cond.value:
+            return self.convert_condition_field_exists(cond, state)
+        return self.convert_condition_field_not_exists(cond, state)
+
+
 class OpenSearchPPLWindowBackend(OpenSearchPPLBackend):
     """OpenSearch PPL backend that keeps a correlation's time window.
 
@@ -154,7 +173,7 @@ class SentinelKustoBackend(KustoBackend):
 
 
 BACKENDS = {
-    "loki": (LogQLBackend, "logql"),
+    "loki": (OtLogQLBackend, "logql"),
     "opensearch": (OpenSearchPPLWindowBackend, "ppl"),
     "splunk": (SplunkBackend, "spl"),
     "sentinel": (SentinelKustoBackend, "kql"),

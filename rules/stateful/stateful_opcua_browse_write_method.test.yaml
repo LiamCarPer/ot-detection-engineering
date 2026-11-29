@@ -1,0 +1,118 @@
+windows:
+  - name: a browse then a write then a method call from one client to one server
+    expect: match
+    events:
+      - timestamp: "2026-11-29T10:00:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: BrowseRequest
+      - timestamp: "2026-11-29T10:01:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest
+      - timestamp: "2026-11-29T10:02:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: CallRequest
+
+  - name: a browse and write without a method call is not the execution chain
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T10:10:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: BrowseRequest
+      - timestamp: "2026-11-29T10:11:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest
+
+  - name: the write is against a different OPC UA server
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T10:20:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: BrowseRequest
+      - timestamp: "2026-11-29T10:21:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.52
+        opcua_service: WriteRequest
+      - timestamp: "2026-11-29T10:22:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: CallRequest
+
+  - name: the method call arrives after the ten-minute chain window
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T10:30:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: BrowseRequest
+      - timestamp: "2026-11-29T10:31:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest
+      - timestamp: "2026-11-29T10:50:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: CallRequest
+
+  - name: a method call before the write is not an ordered chain
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T10:40:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: BrowseRequest
+      - timestamp: "2026-11-29T10:41:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: CallRequest
+      - timestamp: "2026-11-29T10:42:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.20
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest

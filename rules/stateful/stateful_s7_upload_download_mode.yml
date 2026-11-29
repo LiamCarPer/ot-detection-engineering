@@ -1,0 +1,55 @@
+title: S7comm Upload Then Download Then Operating Mode Change
+id: 80d5fdf9-0619-40da-8091-0b6d42690130
+status: experimental
+description: |
+  Detects an S7comm program upload followed by a download and then a PLC
+  control or operating-mode change from the same client to the same controller
+  inside thirty minutes.
+
+  Upload reads the existing logic, download replaces it and the mode change
+  starts or stops the controller. Any one of those is a normal engineering
+  operation; the ordered chain is the pattern of reading the program, replacing
+  it and then forcing the controller into the new logic. The join is the
+  endpoint pair, so a parallel engineering session on another client does not
+  complete the chain.
+references:
+  - https://attack.mitre.org/techniques/T0843/
+  - https://attack.mitre.org/techniques/T0845/
+author: Liam Carvajal
+date: 2026-11-29
+stateful:
+  type: sequence
+  window_seconds: 1800
+  products:
+    - ot_ndr
+  join:
+    - src_ip
+    - dst_ip
+  ordered: true
+  steps:
+    - match:
+        service: s7comm
+        direction: request
+        function_code: [29, 30, 31]
+    - match:
+        service: s7comm
+        direction: request
+        function_code: [26, 27, 28]
+    - match:
+        service: s7comm
+        direction: request
+        function_code: [40, 41]
+fields:
+  - timestamp
+  - src_ip
+  - dst_ip
+  - function_code
+  - function_name
+  - pdu_reference
+falsepositives:
+  - A planned program migration that uploads, downloads and restarts in one change
+  - A vendor upgrade tool that performs all three steps as its normal workflow
+level: critical
+tags:
+  - attack.t0843
+  - attack.t0845

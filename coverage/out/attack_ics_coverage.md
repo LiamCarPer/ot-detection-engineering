@@ -31,13 +31,13 @@ Generated from rule technique tags by `coverage/generate_coverage.py`.
 | [T0813](https://attack.mitre.org/techniques/T0813/) | Denial of Control | 1 | yes |
 | [T0814](https://attack.mitre.org/techniques/T0814/) | Denial of Service | 1 | yes |
 | [T0815](https://attack.mitre.org/techniques/T0815/) | Denial of View | 2 | yes |
-| [T0816](https://attack.mitre.org/techniques/T0816/) | Device Restart/Shutdown | 3 | yes |
+| [T0816](https://attack.mitre.org/techniques/T0816/) | Device Restart/Shutdown | 4 | yes |
 | [T0831](https://attack.mitre.org/techniques/T0831/) | Manipulation of Control | 3 | yes |
 | [T0836](https://attack.mitre.org/techniques/T0836/) | Modify Parameter | 2 | yes |
 | [T0840](https://attack.mitre.org/techniques/T0840/) | Network Connection Enumeration | 1 | yes |
-| [T0843](https://attack.mitre.org/techniques/T0843/) | Program Download | 3 | yes |
-| [T0845](https://attack.mitre.org/techniques/T0845/) | Program Upload | 2 | yes |
-| [T0846](https://attack.mitre.org/techniques/T0846/) | Remote System Discovery | 5 | yes |
+| [T0843](https://attack.mitre.org/techniques/T0843/) | Program Download | 6 | yes |
+| [T0845](https://attack.mitre.org/techniques/T0845/) | Program Upload | 3 | yes |
+| [T0846](https://attack.mitre.org/techniques/T0846/) | Remote System Discovery | 7 | yes |
 | [T0848](https://attack.mitre.org/techniques/T0848/) | Rogue Master | 1 | yes |
 | [T0853](https://attack.mitre.org/techniques/T0853/) | Scripting | 1 | yes |
 | [T0858](https://attack.mitre.org/techniques/T0858/) | Change Operating Mode | 2 | yes |
@@ -46,14 +46,14 @@ Generated from rule technique tags by `coverage/generate_coverage.py`.
 | [T0865](https://attack.mitre.org/techniques/T0865/) | Spearphishing Attachment | 1 | yes |
 | [T0866](https://attack.mitre.org/techniques/T0866/) | Exploitation of Remote Services | 1 | yes |
 | [T0869](https://attack.mitre.org/techniques/T0869/) | Standard Application Layer Protocol | 1 | yes |
-| [T0871](https://attack.mitre.org/techniques/T0871/) | Execution through API | 1 | yes |
+| [T0871](https://attack.mitre.org/techniques/T0871/) | Execution through API | 3 | yes |
 | [T0873.001](https://attack.mitre.org/techniques/T0873/001/) | Siemens Project File Format | 1 | yes |
-| [T0878](https://attack.mitre.org/techniques/T0878/) | Alarm Suppression | 2 | yes |
+| [T0878](https://attack.mitre.org/techniques/T0878/) | Alarm Suppression | 3 | yes |
 | [T0881](https://attack.mitre.org/techniques/T0881/) | Service Stop | 1 | yes |
 | [T0882](https://attack.mitre.org/techniques/T0882/) | Theft of Operational Information | 1 | yes |
 | [T0884](https://attack.mitre.org/techniques/T0884/) | Connection Proxy | 1 | yes |
 | [T0886](https://attack.mitre.org/techniques/T0886/) | Remote Services | 5 | yes |
-| [T0888](https://attack.mitre.org/techniques/T0888/) | Remote System Information Discovery | 6 | yes |
+| [T0888](https://attack.mitre.org/techniques/T0888/) | Remote System Information Discovery | 7 | yes |
 | [T0889](https://attack.mitre.org/techniques/T0889/) | Modify Program | 1 | yes |
-| [T1692.001](https://attack.mitre.org/techniques/T1692/001/) | Command Message | 8 | yes |
+| [T1692.001](https://attack.mitre.org/techniques/T1692/001/) | Command Message | 15 | yes |
 | [T1693.001](https://attack.mitre.org/techniques/T1693/001/) | System Firmware | 1 | yes |

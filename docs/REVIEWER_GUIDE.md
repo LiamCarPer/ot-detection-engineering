@@ -44,7 +44,7 @@ If you only read code, read these in order:
 7. [`analysis/lab_case_study.py`](../analysis/lab_case_study.py) — alert
    normalization, episode collapse and campaign clustering on real lab data.
 8. [`tools/detection_health.py`](../tools/detection_health.py) — the catalogue
-   gate: one entry per rule, stable rules need runbooks and observed volume.
+   gate: one entry per rule, stable rules need runbooks and observed attack or benign volume.
 9. [`tools/otde/stateful.py`](../tools/otde/stateful.py) — drift, change-window
    and per-asset protocol evaluation.
 10. [`tools/perf/src/main.rs`](../tools/perf/src/main.rs) — the decoder
@@ -120,9 +120,11 @@ points alone. These are the questions I would ask.
   one with action start timestamps and provides the 2.45 s MTTD.
 - **HMI-login, C2-beacon and OT-port-scan are lab-only.** They are not scored
   because the repository has no matching rule.
-- **Only six rules are `stable`.** The other 67 are `experimental` and most
-  have no runbook or observed volume. That is the honest state of the
-  catalogue, not a claim that every rule is operationally ready.
+- **Fifteen rules are `stable`; 68 are `experimental`.** Stable means an owner,
+  runbook, validation date and observed attack or benign volume, not production
+  proof. Ten stable rules have both attack and benign evidence; two are
+  attack-only and three are benign-only. The remaining experimental rules still
+  lack a runbook or volume history.
 - **The security/AI workstream is supporting evidence.** The threat model,
   controls, ingest API and LLM triage are real and tested, but they are not the
   OT detection story.

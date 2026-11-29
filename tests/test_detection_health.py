@@ -56,11 +56,11 @@ def test_techniques_match_the_rules() -> None:
 
 def test_every_stable_rule_has_a_runbook_volume_and_validation_date() -> None:
     stable = [entry for entry in _catalog()["rules"] if entry["status"] == "stable"]
-    assert len(stable) == 6
+    assert len(stable) == 15
     for entry in stable:
         assert entry["owner"]
         assert entry["data_source"]
-        assert entry["expected_volume"] is not None
+        assert entry["expected_volume"] is not None or entry["benign_volume"] is not None
         assert entry["last_validated"]
         assert entry["runbook"]
         assert (REPO_ROOT / entry["runbook"]).exists(), entry["runbook"]

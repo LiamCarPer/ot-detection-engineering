@@ -15,27 +15,28 @@ per-tactic rationale for the gaps is in the README.
 | Metric | Value | Scope |
 | :--- | ---: | :--- |
 | ATT&CK for ICS coverage | 32 tagged, 32 validated, 10 live-lab proven (raw 32 / 97, 33.0%) | Chosen against the plant threat model; gaps are listed, not padded. |
-| Detection content | 30 Sigma + 7 correlation + 4 YARA + 21 native + 5 stateful (plus 3 baseline + 3 conduit) | 73 catalogued rules across all families. |
+| Detection content | 34 Sigma + 7 correlation + 4 YARA + 21 native + 11 stateful (plus 3 baseline + 3 conduit) | 83 catalogued rules across all families. |
 | Emulation detection rate (MTTD run) | 100% (4 / 4 expectations) | 2026-09-13 run, two steps; the lab's `mitre_id` is cross-checked against the plan. |
 | Mean MTTD | 2.45 s | Time from action to first matching alert, 2026-09-13 run (`n=4`, one run). |
 | Purple-team live | **12 / 12** Sigma expectations (7 steps, 3 runs) | 2026-11-26; 0 unexpected; benign windows clean; non-process MTTD 2.53 s, process step 125 s (fill-cycle wait). |
 | Purple-team replay | 14 / 14 expectations (8 steps) | 2026-11-24 replay of the lab's `alert_type` snapshot; 0 unexpected, benign window passed; not rule execution and not MTTD. |
 | Rule fixture agreement | precision 1.0, recall 1.0 | Rule vs. its own committed fixtures — a regression check. |
 | Sigma single-event FPR | 0 / 1,000 (95% Wilson upper bound 0.38%) | Generated benign events; 37 behavioural shapes. |
-| All-family FPR (generated) | Sigma, baseline, conduit, native, YARA 0; correlation 0 fired but 0/7 exercised; stateful 0 fired (engineering-change rule has no engineering-source events) | Same corpus plus benign captures and fixtures; correlation zeros are labelled unexercised, not measured. `deploy/evidence/fpr/report.md`. |
-| Lab benign capture | 0 Sigma/native FPs on **1,136,470 events over 25.45 h**; lab-trained baseline **0 / 1,041,580** test events | 9 / 30 Sigma rules had input; 21 are explicitly unexercised; committed baseline domain shift disclosed. `deploy/evidence/benign-lab/`. |
-| Benign protocol window | 0 Sigma/native FPs on **52,811 events over 0.5 h**; lab baseline **0 / 38,276** | **22 / 30** Sigma rules had input, including DNP3, OPC UA, S7comm and SNMP heartbeat input (no trap event); `deploy/evidence/benign-protocols/`. |
+| All-family FPR (generated) | Sigma, baseline, conduit, native, YARA 0; correlation 0 fired but 0/7 exercised; stateful 0 fired | Same corpus plus benign captures and fixtures; correlation and stateful zeros are labelled unexercised where the corpus has no input, not measured. `deploy/evidence/fpr/report.md`. |
+| Lab benign capture | 0 Sigma/native FPs on **1,136,470 events over 25.45 h**; lab-trained baseline **0 / 1,041,580** test events | 9 / 30 rules present at the run had input; 25 of today's 34 Sigma rules remain unexercised; committed baseline domain shift disclosed. `deploy/evidence/benign-lab/`. |
+| Benign protocol window | 0 Sigma/native FPs on **52,811 events over 0.5 h**; lab baseline **0 / 38,276** | **22 / 30** rules present at the run had input, including DNP3, OPC UA, S7comm and SNMP heartbeat input (no trap event); `deploy/evidence/benign-protocols/`. |
 | Approved-write window | 0 Sigma/native FPs on **12,916 events over 10 min**; lab baseline **0** | Approved HMI writes to HR1; the PLC returns zeros/echoes for out-of-range probes, so no benign Modbus exception occurred. `deploy/evidence/benign-writes/`. |
-| Held-out single-event recall | 54 / 54 (95% CI 0.9336–1.0) | at least one labeled positive per rule (24 of 30 rules have two), authored separately from the fixtures. |
-| Held-out single-event precision | 54 / 54 (95% CI 0.9336–1.0) | The same positives against 1,024 shared held-out negatives, evaluated by each rule. |
+| Held-out single-event recall | 62 / 62 (95% CI 0.9417–1.0) | at least one labeled positive per rule (28 of 34 rules have two), authored separately from the fixtures. |
+| Held-out single-event precision | 62 / 62 (95% CI 0.9417–1.0) | The same positives against 1,024 shared held-out negatives, evaluated by each rule. |
 | Held-out single-event false-positive rate | 0 / 1,024 events (95% CI 0.0–0.0037) | 1,000 generated at a different seed plus 24 near misses, shared across rules. |
 | Held-out correlation recall | 13 / 13 windows (95% CI 0.7719–1.0) | Window-level across seven correlation rules. |
 | Held-out YARA recall | 8 / 8 artifacts (95% CI 0.676–1.0) | Two labeled artifacts per rule against eight shared negatives. |
 | Alert-flood case study | 151 alerts → 24 episodes → 5 operational events | One 160-second lab burst; no analyst action timestamps. |
 | Suppression | 151 alerts → 21 notifications (86.09%) | Five-label grouping model; C2/C3/C4/C5 preserved; inhibit rules not replayed. |
-| Detection catalogue | 73 rules, 6 stable, 67 experimental | 12 rules have observed lab volume; the health gate has 0 blocking gaps. |
-| Stateful detections | 5 rules, 31 windows, 2 change windows, baselines current | DNP3 select/operate, drift, approved change window, per-asset protocol profile, process envelope. |
-| Performance | 7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~3,500 events/s achieved at a 4,000 target, 0 drops | Release build; per-frame p99; small example frames; hardware in `docs/PERFORMANCE.md`. |
+| Detection catalogue | 83 rules, 15 stable, 68 experimental | 12 rules have attack volume and 13 have benign input; the health gate has 0 blocking gaps. |
+| Simulated SOC queue | 151 alerts → 24 tickets; MTTA mean 6.58 h, median 6.89 h, p95 11.46 h; 27 SLA breaches | One-analyst deterministic model over the committed episode set, not observed analyst action. The finding is under-staffing: 24 tickets already exceed the targets. `analysis/out/queue-summary.md`. |
+| Stateful detections | 11 rules, 68 windows, 3 change windows, baselines current | DNP3 select/operate, drift, approved change window, per-asset protocol profile, process envelope, four ordered chains, unattributed source and asset-role scope. |
+| Performance | 7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~2,800 events/s achieved at a 4,000 target, 0 drops | Release build; per-frame p99; small example frames; hardware in `docs/PERFORMANCE.md`. |
 
 ## What is functionally validated
 
@@ -88,9 +89,9 @@ Honest scope, because a detection is only as trustworthy as its evidence:
   rules. Neither is a rule-coverage benchmark.
 - `0 / 1,000` is the Sigma single-event result. The all-family report in
   `deploy/evidence/fpr/report.md` is the measured FPR for every family with input;
-  correlation rules without referenced-rule input and the engineering-change
-  stateful rule are labelled unexercised. The corpus has 37 behavioural shapes,
-  so the binomial interval is optimistic.
+  correlation rules without referenced-rule input and stateful rules without the
+  required sequence are labelled unexercised. The corpus has 37 behavioural
+  shapes, so the binomial interval is optimistic.
 - S7comm classic only; OPC UA plaintext only; DNP3 first object header only.
 - The behaviour baseline is a committed snapshot learned from a benign sample; it
   needs regenerating when the network legitimately changes.

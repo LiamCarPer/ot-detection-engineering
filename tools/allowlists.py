@@ -5,7 +5,9 @@ literal is a policy statement, and it drifts: a host changes role, the inventory
 is updated, and the rule still trusts the old address. This tool resolves each
 declared allowlist against ``metadata/assets.yaml``, checks that every exclusion
 in a Sigma or native rule is one of the declared sets, and writes the resolved
-allowlist for review and for the site's firewall/EDR.
+allowlist for review and for the site's firewall/EDR. Each declared set also
+carries the protocol services it authorizes, which the role-scope stateful rule
+uses as the authorization half of its per-role service set.
 
 The inventory's ``services`` field records what a host *can* speak. An allowlist
 records what a host is *authorized* to do. They are different questions, which is
@@ -177,6 +179,7 @@ def build() -> dict[str, Any]:
             {
                 "name": item["name"],
                 "purpose": item.get("purpose", ""),
+                "services": sorted(str(service) for service in item.get("services", [])),
                 "members": [
                     {
                         "ip": member,

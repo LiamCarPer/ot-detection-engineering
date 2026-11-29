@@ -8,9 +8,9 @@
 | Fixture false-positive rate | 0.0 |
 | Sigma single-event false-positive rate | 0.0 (1000 events, 95% CI 0.0–0.0038) |
 | All-family false-positive report | `metrics/out/fpr.md` |
-| Held-out single-event precision | 1.0 (0.9336–1.0) |
-| Held-out single-event recall | 1.0 (0.9336–1.0) |
-| Held-out single-event false-positive rate | 0.0 (0.0–0.0001) (30,720 rule-negative evaluations; 1024 events per rule) |
+| Held-out single-event precision | 1.0 (0.9417–1.0) |
+| Held-out single-event recall | 1.0 (0.9417–1.0) |
+| Held-out single-event false-positive rate | 0.0 (0.0–0.0001) (34,816 rule-negative evaluations; 1024 events per rule) |
 | Held-out correlation recall | 1.0 (0.7719–1.0) (13 positive windows) |
 | Held-out YARA recall | 1.0 (0.6756–1.0) (8 positive artifacts) |
 | Emulation detection rate (MTTD run) | 100.0% |
@@ -28,6 +28,7 @@ The purple-team row is a replay of the lab's alert labels, not an execution of t
 | Detection Service Stopped | 1 | 0 | 0 | 2 | 1.0 | 1.0 |
 | DNP3 Request From An Unapproved Master Address | 2 | 0 | 0 | 3 | 1.0 | 1.0 |
 | DNP3 Cold Or Warm Restart Command | 2 | 0 | 0 | 2 | 1.0 | 1.0 |
+| DNP3 Control From An Unattributed Source | 1 | 0 | 0 | 3 | 1.0 | 1.0 |
 | DNP3 Control Operation From Unauthorized Master | 2 | 0 | 0 | 3 | 1.0 | 1.0 |
 | DNP3 Unsolicited Responses Disabled | 1 | 0 | 0 | 2 | 1.0 | 1.0 |
 | Enterprise Host Probing Multiple Control Zone Ports | 1 | 0 | 0 | 4 | 1.0 | 1.0 |
@@ -49,29 +50,33 @@ The purple-team row is a replay of the lab's alert labels, not an execution of t
 | Modbus Write To Safety Critical Parameter Register | 3 | 0 | 0 | 3 | 1.0 | 1.0 |
 | Modbus Process State Read From Unauthorized Source | 2 | 0 | 0 | 5 | 1.0 | 1.0 |
 | Modbus Register Enumeration From One Host | 1 | 0 | 0 | 4 | 1.0 | 1.0 |
+| Modbus Write From An Unattributed Source | 2 | 0 | 0 | 2 | 1.0 | 1.0 |
 | Modbus Write From Unauthorized Control Writer | 2 | 0 | 0 | 4 | 1.0 | 1.0 |
 | OPC UA Address Space Browse | 2 | 0 | 0 | 4 | 1.0 | 1.0 |
 | OPC UA Method Call Request | 1 | 0 | 0 | 4 | 1.0 | 1.0 |
 | OPC UA Address Space Enumeration | 1 | 0 | 0 | 3 | 1.0 | 1.0 |
+| OPC UA Command From An Unattributed Source | 2 | 0 | 0 | 2 | 1.0 | 1.0 |
 | OPC UA Write Request | 1 | 0 | 0 | 5 | 1.0 | 1.0 |
 | PLC Logic Integrity Verification Failed | 1 | 0 | 0 | 1 | 1.0 | 1.0 |
 | Process Safety Violation From Physics-Aware Monitor | 2 | 0 | 0 | 3 | 1.0 | 1.0 |
 | S7comm PLC Control Or Stop | 2 | 0 | 0 | 2 | 1.0 | 1.0 |
 | S7comm Program Download | 2 | 0 | 0 | 2 | 1.0 | 1.0 |
 | S7comm Program Upload | 2 | 0 | 0 | 2 | 1.0 | 1.0 |
+| S7comm Command From An Unattributed Source | 2 | 0 | 0 | 2 | 1.0 | 1.0 |
 | OT Device Configuration Change | 1 | 0 | 0 | 2 | 1.0 | 1.0 |
 | OT Device Restart | 1 | 0 | 0 | 2 | 1.0 | 1.0 |
 | Network Interface Down On An OT Device | 1 | 0 | 0 | 2 | 1.0 | 1.0 |
 
 ## Held-out single-event rules
 
-54 labeled positives against 1024 held-out negatives (generated from a different seed than the tuning corpus, plus one near miss per rule).
+62 labeled positives against 1024 held-out negatives (generated from a different seed than the tuning corpus, plus one near miss per rule).
 
 | Rule | Pos | Neg | TP | FN | FP | TN | Precision (95% CI) | Recall (95% CI) | FP rate (95% CI) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Detection Service Stopped | 1 | 1024 | 1 | 0 | 0 | 1024 | 1.0 (0.2065–1.0) | 1.0 (0.2065–1.0) | 0.0 (0.0–0.0037) |
 | DNP3 Request From An Unapproved Master Address | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | DNP3 Cold Or Warm Restart Command | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
+| DNP3 Control From An Unattributed Source | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | DNP3 Control Operation From Unauthorized Master | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | DNP3 Unsolicited Responses Disabled | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | Control Zone Egress To The Enterprise Over A Standard Port | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
@@ -87,19 +92,22 @@ The purple-team row is a replay of the lab's alert labels, not an execution of t
 | Modbus Exception Response | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | Modbus Write To Safety Critical Parameter Register | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | Modbus Process State Read From Unauthorized Source | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
+| Modbus Write From An Unattributed Source | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | Modbus Write From Unauthorized Control Writer | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | OPC UA Address Space Browse | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | OPC UA Method Call Request | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
+| OPC UA Command From An Unattributed Source | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | OPC UA Write Request | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | PLC Logic Integrity Verification Failed | 1 | 1024 | 1 | 0 | 0 | 1024 | 1.0 (0.2065–1.0) | 1.0 (0.2065–1.0) | 0.0 (0.0–0.0037) |
 | Process Safety Violation From Physics-Aware Monitor | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | S7comm PLC Control Or Stop | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | S7comm Program Download | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | S7comm Program Upload | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
+| S7comm Command From An Unattributed Source | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | OT Device Configuration Change | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | OT Device Restart | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
 | Network Interface Down On An OT Device | 2 | 1024 | 2 | 0 | 0 | 1024 | 1.0 (0.3424–1.0) | 1.0 (0.3424–1.0) | 0.0 (0.0–0.0037) |
-| **All single-event rules** | 54 | 1024 each | 54 | 0 | 0 | 30720 | 1.0 (0.9336–1.0) | 1.0 (0.9336–1.0) | 0.0 (0.0–0.0001) |
+| **All single-event rules** | 62 | 1024 each | 62 | 0 | 0 | 34816 | 1.0 (0.9417–1.0) | 1.0 (0.9417–1.0) | 0.0 (0.0–0.0001) |
 
 ## Held-out correlation rules
 

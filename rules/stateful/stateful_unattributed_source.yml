@@ -1,0 +1,42 @@
+title: Command From A Source Absent From The Asset Inventory
+id: a29ab903-3c44-429c-9eaf-af3c75394efd
+status: experimental
+description: |
+  Detects a control-protocol request whose source is missing, or is not an
+  address in metadata/assets.yaml. This is the explicit unknown-identity
+  detection: the protocol rules that filter `src_ip|exists: true` are
+  fail-open when the decoder drops the address, and an address that is not in
+  the inventory is not covered by any per-asset allowlist.
+
+  It is deliberately separate from the role-scope rule. An unknown source has no
+  role to check, so this rule owns the identity question and role-scope owns the
+  authorization question for known assets.
+references:
+  - https://attack.mitre.org/techniques/T1692/001/
+author: Liam Carvajal
+date: 2026-11-29
+stateful:
+  type: unattributed_source
+  inventory: metadata/assets.yaml
+  products:
+    - ot_ndr
+  services:
+    - modbus
+    - dnp3
+    - opcua
+    - s7comm
+  direction: request
+fields:
+  - timestamp
+  - src_ip
+  - dst_ip
+  - service
+  - function_code
+  - opcua_service
+falsepositives:
+  - A newly commissioned asset that has not been added to the inventory yet
+  - A decoder that drops src_ip on some messages
+  - A vendor laptop temporarily connected for maintenance
+level: high
+tags:
+  - attack.t1692.001

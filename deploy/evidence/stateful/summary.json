@@ -2,7 +2,7 @@
   "baselines": {
     "asset_current": true,
     "calendar_valid": true,
-    "calendar_windows": 2,
+    "calendar_windows": 3,
     "process_current": true
   },
   "rules": [
@@ -38,6 +38,43 @@
         {
           "expected": "no_match",
           "name": "an unknown asset is the new-asset rule's job",
+          "observed": "no_match",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "rules/stateful/stateful_dnp3_restart_unsolicited.yml",
+      "schema_errors": [],
+      "title": "DNP3 Restart Then Disable Unsolicited Responses",
+      "windows": [
+        {
+          "expected": "match",
+          "name": "a restart then disable unsolicited for the same link pair",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "a restart without disabling unsolicited is not the chain",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the disable targets a different outstation than the restart",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the disable arrives after the five-minute chain window",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "a normal poll from the same link pair is not a restart chain",
           "observed": "no_match",
           "passed": true
         }
@@ -150,6 +187,116 @@
           "name": "an S7 engineering write inside its approved window",
           "observed": "no_match",
           "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "an OPC UA write inside its approved window and service scope",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "an OPC UA method call inside the window's approved service scope",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "match",
+          "name": "an OPC UA write outside the approved window",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "match",
+          "name": "an OPC UA method call outside the approved window is a write",
+          "observed": "match",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "rules/stateful/stateful_modbus_enumeration_write_safety.yml",
+      "schema_errors": [],
+      "title": "Modbus Enumeration Then Write Leading To A Safety Violation",
+      "windows": [
+        {
+          "expected": "match",
+          "name": "ten distinct reads then a write then a safety violation for the same PLC",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "a short poll then a write is below the enumeration threshold",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the safety violation names a different logical asset than the destination",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the safety violation arrives after the ten-minute chain window",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the write targets a different controller than the enumeration",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "repeated reads of one register do not satisfy the distinct enumeration",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the destination PLC has no logical asset name in the inventory",
+          "observed": "no_match",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "rules/stateful/stateful_opcua_browse_write_method.yml",
+      "schema_errors": [],
+      "title": "OPC UA Browse Then Write Then Method Call",
+      "windows": [
+        {
+          "expected": "match",
+          "name": "a browse then a write then a method call from one client to one server",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "a browse and write without a method call is not the execution chain",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the write is against a different OPC UA server",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the method call arrives after the ten-minute chain window",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "a method call before the write is not an ordered chain",
+          "observed": "no_match",
+          "passed": true
         }
       ]
     },
@@ -226,11 +373,128 @@
           "passed": true
         }
       ]
+    },
+    {
+      "rule": "rules/stateful/stateful_role_scope.yml",
+      "schema_errors": [],
+      "title": "Service Used By An Asset Role That Is Not Authorized For It",
+      "windows": [
+        {
+          "expected": "match",
+          "name": "an HMI uses S7comm, which its role is not authorized for",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the EWS uses S7comm inside its approved change window",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "match",
+          "name": "the EWS uses S7comm outside the approved change window",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "an unknown source is left to the unattributed-source rule",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the HMI uses Modbus, which its role is authorized for",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the EWS uses OPC UA, which the writer allowlist grants its role",
+          "observed": "no_match",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "rules/stateful/stateful_s7_upload_download_mode.yml",
+      "schema_errors": [],
+      "title": "S7comm Upload Then Download Then Operating Mode Change",
+      "windows": [
+        {
+          "expected": "match",
+          "name": "an upload then a download then a mode change from one client to one PLC",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "an upload without a download or mode change is not the chain",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the download targets a different PLC than the upload",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "the mode change arrives after the thirty-minute chain window",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "a download without a preceding upload is not the ordered chain",
+          "observed": "no_match",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "rules/stateful/stateful_unattributed_source.yml",
+      "schema_errors": [],
+      "title": "Command From A Source Absent From The Asset Inventory",
+      "windows": [
+        {
+          "expected": "no_match",
+          "name": "a known inventory asset issuing a Modbus write is attributed",
+          "observed": "no_match",
+          "passed": true
+        },
+        {
+          "expected": "match",
+          "name": "an address outside the inventory issues a Modbus write",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "match",
+          "name": "a decoded message with no source address is unattributed",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "match",
+          "name": "a duplicate event from one unknown source is still unattributed",
+          "observed": "match",
+          "passed": true
+        },
+        {
+          "expected": "no_match",
+          "name": "a known inventory asset issuing an OPC UA write is attributed",
+          "observed": "no_match",
+          "passed": true
+        }
+      ]
     }
   ],
   "summary": {
-    "rules": 5,
-    "windows": 31,
-    "windows_passed": 31
+    "rules": 11,
+    "windows": 68,
+    "windows_passed": 68
   }
 }

@@ -8,8 +8,9 @@
 #
 # Timestamps are UTC. `scope.function_codes` and `scope.register_min/max` bound
 # what the window approves: a write inside the time window but outside the
-# declared scope is still outside the change. `change_id` is optional in the
-# telemetry; when an event carries one it must match the window's ticket.
+# declared scope is still outside the change. OPC UA has no function code, so a
+# window for it uses `scope.opcua_services` instead. `change_id` is optional in
+# the telemetry; when an event carries one it must match the window's ticket.
 version: 1
 windows:
   - id: CHG-2026-12-01-001
@@ -38,3 +39,15 @@ windows:
     reason: PLC logic update
     scope:
       function_codes: [26, 27, 28]
+  - id: CHG-2026-12-03-003
+    ticket: CHG-2026-12-03-003
+    starts: "2026-12-03T09:00:00Z"
+    ends: "2026-12-03T10:00:00Z"
+    timezone: UTC
+    src_ip: 172.23.0.4
+    dst_ip: 172.21.0.51
+    service: opcua
+    approved_by: Controls Engineering
+    reason: OPC UA node configuration and method invocation during a planned update
+    scope:
+      opcua_services: [WriteRequest, CallRequest]

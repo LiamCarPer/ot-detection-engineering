@@ -1,0 +1,41 @@
+cases:
+  - name: a coil write with no source address
+    expect: match
+    event:
+      timestamp: "2026-11-29T15:10:00Z"
+      direction: request
+      function_code: 5
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 7
+
+  - name: a register write with no source address
+    expect: match
+    event:
+      timestamp: "2026-11-29T15:11:00Z"
+      direction: request
+      function_code: 6
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 1024
+
+  - name: a write with a present source address is attributed
+    expect: no_match
+    event:
+      timestamp: "2026-11-29T15:12:00Z"
+      direction: request
+      function_code: 6
+      src_ip: 172.24.0.10
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 1024
+
+  - name: a read with no source address is not a write
+    expect: no_match
+    event:
+      timestamp: "2026-11-29T15:13:00Z"
+      direction: request
+      function_code: 3
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 100

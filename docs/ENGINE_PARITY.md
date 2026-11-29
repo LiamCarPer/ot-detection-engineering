@@ -54,6 +54,15 @@ not see:
    rule `isnotempty(exception_code)` matched every event without the field.
    The harness now ingests missing values as null.
 
+## Rules added after the run
+
+The 2026-11-25 run covers 30 single-event rules. Four unattributed-command
+rules were added on 2026-11-29, after the parity containers were removed during
+a disk-cleanup incident. They convert for all four targets and pass their
+fixtures and held-out positives, but they are **not parity-covered**; the
+evidence summary records them under `not_covered` with that reason. The 30/30
+result is not restated as 34/34.
+
 ## Limits
 
 - One corpus of 1,078 events from a lab, not a production feed.

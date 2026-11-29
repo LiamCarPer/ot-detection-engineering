@@ -46,10 +46,10 @@ the full capture's SHA-256 and byte count.
 | Sigma correlation | 0 fired (3 / 7 rules had input) |
 | Lab-trained baseline | 0 events over 1,041,580 test events |
 | Committed baseline (domain shift) | 159,785 new pairs, 73,800 new assets |
-| Stateful | 0 fired (2 / 5 rules had input) |
+| Stateful | 0 fired (2 / 5 rules present at the run had input) |
 | Conduit / firewall | not exercised (no iptables records in a PCAP) |
 | Native Suricata | 0 alerts |
-| Sigma rules with input | 9 / 30 |
+| Sigma rules with input | 9 / 30 rules present at the run |
 
 In this 25-hour window, the 21 unexercised Sigma rules are the DNP3, OPC UA,
 S7comm, SNMP, firewall, host, auth, PLC-diagnostic, sensor-health and
@@ -78,7 +78,7 @@ input coverage per rule. The committed 30-minute window is:
 | Flows / Modbus | 35,382 / 15,525 |
 | DNP3 / OPC UA / S7comm | 130 / 1,170 / 520 |
 | SNMP heartbeats | 83 |
-| Sigma rules with input | **22 / 30** (logsource input, not a positive path) |
+| Sigma rules with input | **22 / 30** rules present at the run (logsource input, not a positive path) |
 | Sigma / native FPs | **0 / 0** |
 | Lab-trained baseline | **0 / 38,276** |
 

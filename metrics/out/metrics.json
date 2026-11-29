@@ -3,7 +3,7 @@
     "techniques_total": 97,
     "techniques_covered": 32,
     "coverage_pct": 33.0,
-    "rules_total": 65,
+    "rules_total": 83,
     "techniques_validated": 32,
     "techniques_live": 10
   },
@@ -39,6 +39,17 @@
         "fn": 0,
         "fp": 0,
         "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "rule": "rules/sigma/ot/ot_dnp3_unattributed_control.yml",
+        "title": "DNP3 Control From An Unattributed Source",
+        "correlation": false,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 3,
         "precision": 1.0,
         "recall": 1.0
       },
@@ -274,6 +285,17 @@
         "recall": 1.0
       },
       {
+        "rule": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
+        "title": "Modbus Write From An Unattributed Source",
+        "correlation": false,
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
         "rule": "rules/sigma/ot/ot_modbus_unauthorized_write.yml",
         "title": "Modbus Write From Unauthorized Control Writer",
         "correlation": false,
@@ -314,6 +336,17 @@
         "fn": 0,
         "fp": 0,
         "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "rule": "rules/sigma/ot/ot_opcua_unattributed_command.yml",
+        "title": "OPC UA Command From An Unattributed Source",
+        "correlation": false,
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2,
         "precision": 1.0,
         "recall": 1.0
       },
@@ -384,6 +417,17 @@
         "recall": 1.0
       },
       {
+        "rule": "rules/sigma/ot/ot_s7comm_unattributed_command.yml",
+        "title": "S7comm Command From An Unattributed Source",
+        "correlation": false,
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
         "rule": "rules/sigma/ot/ot_snmp_config_change.yml",
         "title": "OT Device Configuration Change",
         "correlation": false,
@@ -418,10 +462,10 @@
       }
     ],
     "aggregate": {
-      "tp": 57,
+      "tp": 64,
       "fn": 0,
       "fp": 0,
-      "tn": 114,
+      "tn": 123,
       "precision": 1.0,
       "recall": 1.0,
       "false_positive_rate": 0.0
@@ -439,8 +483,8 @@
   },
   "heldout": {
     "single_event": {
-      "rules_total": 30,
-      "positives_total": 54,
+      "rules_total": 34,
+      "positives_total": 62,
       "negatives_total": 1024,
       "per_rule": [
         {
@@ -496,6 +540,31 @@
         {
           "rule": "rules/sigma/ot/ot_dnp3_restart_command.yml",
           "title": "DNP3 Cold Or Warm Restart Command",
+          "positives": 2,
+          "negatives": 1024,
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1024,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.0037
+          ]
+        },
+        {
+          "rule": "rules/sigma/ot/ot_dnp3_unattributed_control.yml",
+          "title": "DNP3 Control From An Unattributed Source",
           "positives": 2,
           "negatives": 1024,
           "tp": 2,
@@ -894,6 +963,31 @@
           ]
         },
         {
+          "rule": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
+          "title": "Modbus Write From An Unattributed Source",
+          "positives": 2,
+          "negatives": 1024,
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1024,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.0037
+          ]
+        },
+        {
           "rule": "rules/sigma/ot/ot_modbus_unauthorized_write.yml",
           "title": "Modbus Write From Unauthorized Control Writer",
           "positives": 2,
@@ -946,6 +1040,31 @@
         {
           "rule": "rules/sigma/ot/ot_opcua_method_call.yml",
           "title": "OPC UA Method Call Request",
+          "positives": 2,
+          "negatives": 1024,
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1024,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.0037
+          ]
+        },
+        {
+          "rule": "rules/sigma/ot/ot_opcua_unattributed_command.yml",
+          "title": "OPC UA Command From An Unattributed Source",
           "positives": 2,
           "negatives": 1024,
           "tp": 2,
@@ -1119,6 +1238,31 @@
           ]
         },
         {
+          "rule": "rules/sigma/ot/ot_s7comm_unattributed_command.yml",
+          "title": "S7comm Command From An Unattributed Source",
+          "positives": 2,
+          "negatives": 1024,
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1024,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.0037
+          ]
+        },
+        {
           "rule": "rules/sigma/ot/ot_snmp_config_change.yml",
           "title": "OT Device Configuration Change",
           "positives": 2,
@@ -1195,18 +1339,18 @@
         }
       ],
       "aggregate": {
-        "tp": 54,
+        "tp": 62,
         "fn": 0,
         "fp": 0,
-        "tn": 30720,
+        "tn": 34816,
         "precision": 1.0,
         "precision_ci95": [
-          0.9336,
+          0.9417,
           1.0
         ],
         "recall": 1.0,
         "recall_ci95": [
-          0.9336,
+          0.9417,
           1.0
         ],
         "false_positive_rate": 0.0,

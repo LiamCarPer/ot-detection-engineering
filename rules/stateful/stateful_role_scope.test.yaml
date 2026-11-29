@@ -1,0 +1,67 @@
+windows:
+  - name: an HMI uses S7comm, which its role is not authorized for
+    expect: match
+    events:
+      - timestamp: "2026-12-02T03:00:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.22.0.10
+        dst_ip: 172.21.0.11
+        function_code: 26
+
+  - name: the EWS uses S7comm inside its approved change window
+    expect: no_match
+    events:
+      - timestamp: "2026-12-02T01:30:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 26
+
+  - name: the EWS uses S7comm outside the approved change window
+    expect: match
+    events:
+      - timestamp: "2026-12-02T03:00:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.11
+        function_code: 26
+
+  - name: an unknown source is left to the unattributed-source rule
+    expect: no_match
+    events:
+      - timestamp: "2026-12-02T03:10:00Z"
+        product: ot_ndr
+        service: s7comm
+        direction: request
+        src_ip: 172.23.0.50
+        dst_ip: 172.21.0.11
+        function_code: 26
+
+  - name: the HMI uses Modbus, which its role is authorized for
+    expect: no_match
+    events:
+      - timestamp: "2026-12-02T03:20:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.22.0.10
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+
+  - name: the EWS uses OPC UA, which the writer allowlist grants its role
+    expect: no_match
+    events:
+      - timestamp: "2026-12-03T09:30:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest

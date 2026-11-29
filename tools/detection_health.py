@@ -1,9 +1,12 @@
 """Validate and report the operational health of the detection catalogue.
 
 The catalogue is the operating context around each rule: owner, severity, data
-source, expected volume, runbook, validation age and lifecycle status. This tool
-refuses a rule without an entry, an entry without a rule, a technique mismatch,
-or a `stable` rule that lacks a runbook, observed volume or recent validation.
+source, expected attack volume, observed benign input, runbook, validation age
+and lifecycle status. This tool refuses a rule without an entry, an entry without
+a rule, a technique mismatch, or a `stable` rule that lacks a runbook, observed
+volume or recent validation. It also separates health signals from detections:
+a watcher that reports a dead producer is an operational control, not an
+adversary detection, and counting it as one inflates the coverage story.
 
 It also joins the catalogue to the Phase 1 lab analysis (`rule_health.json`) so a
 catalogued volume cannot silently drift from the data it came from.
@@ -57,7 +60,7 @@ OUT_REPORT = OUT_DIR / "report.md"
 
 # The catalogue is audited against a fixed date so the report and --check are
 # deterministic. Bump this when the catalogue is re-reviewed.
-AS_OF = date(2026, 11, 24)
+AS_OF = date(2026, 11, 29)
 MAX_AGE_DAYS = 180
 YARA_ID_RE = re.compile(r"^\s*rule\s+(\w+)", re.MULTILINE)
 
@@ -141,6 +144,13 @@ def _volume_summary(volume: dict | None) -> str | None:
     return f"{volume['raw_alerts']} raw / {volume['episodes']} episodes ({kind})"
 
 
+def _benign_summary(volume: dict | None) -> str | None:
+    if not volume:
+        return None
+    kind = volume.get("volume_kind", "unknown")
+    return f"{volume['events']} events / {volume['alerts']} alerts ({kind})"
+
+
 def _parse_date(value: str | None) -> date | None:
     if not value:
         return None
@@ -204,7 +214,10 @@ def build_health(
         volume_by_type = {row["alert_type"]: row for row in raw.get("rules", [])}
 
     stable_total = stable_with_runbook = stable_with_volume = stale_total = 0
+    stable_with_benign = 0
+    stable_by_basis: Counter[str] = Counter()
     observed_volume_total = 0
+    benign_volume_total = 0
 
     for entry in entries:
         entry_id = str(entry["id"])
@@ -230,6 +243,9 @@ def build_health(
         volume = entry.get("expected_volume")
         if volume:
             observed_volume_total += 1
+        benign_volume = entry.get("benign_volume")
+        if benign_volume:
+            benign_volume_total += 1
         lab_types = entry.get("lab_alert_types", [])
         if lab_types and volume_by_type:
             observed_raw = sum(volume_by_type.get(t, {}).get("raw_alerts", 0) for t in lab_types)
@@ -257,8 +273,11 @@ def build_health(
                 issues.append("stable rule has no runbook")
             if volume:
                 stable_with_volume += 1
-            else:
-                issues.append("stable rule has no expected_volume")
+            if benign_volume:
+                stable_with_benign += 1
+            if not volume and not benign_volume:
+                issues.append("stable rule has no observed attack or benign volume")
+            stable_by_basis[str(entry.get("promotion_basis", "unspecified"))] += 1
             if last_validated is None:
                 issues.append("stable rule has no last_validated")
             elif age_days is not None and age_days > max_age_days:
@@ -296,12 +315,21 @@ def build_health(
                 "owner": entry["owner"],
                 "runbook": entry.get("runbook"),
                 "has_runbook": bool(entry.get("runbook")),
+                "signal_class": entry.get("signal_class", "detection"),
+                "promotion_basis": entry.get("promotion_basis"),
                 "expected_volume": _volume_summary(entry.get("expected_volume")),
                 "raw_alerts": entry["expected_volume"]["raw_alerts"]
                 if entry.get("expected_volume")
                 else None,
                 "episodes": entry["expected_volume"]["episodes"]
                 if entry.get("expected_volume")
+                else None,
+                "benign_volume": _benign_summary(entry.get("benign_volume")),
+                "benign_events": entry["benign_volume"]["events"]
+                if entry.get("benign_volume")
+                else None,
+                "benign_alerts": entry["benign_volume"]["alerts"]
+                if entry.get("benign_volume")
                 else None,
                 "last_validated": entry.get("last_validated"),
                 "age_days": (as_of - last_validated).days if last_validated else None,
@@ -320,13 +348,19 @@ def build_health(
             "stable": stable_total,
             "stable_with_runbook": stable_with_runbook,
             "stable_with_observed_volume": stable_with_volume,
+            "stable_with_benign_volume": stable_with_benign,
             "stable_stale": stale_total,
+            "stable_by_basis": dict(sorted(stable_by_basis.items())),
             "with_observed_volume": observed_volume_total,
+            "with_benign_volume": benign_volume_total,
             "gaps": len(gaps),
             "warnings": len(warnings),
         },
         "by_kind": dict(sorted(Counter(entry["kind"] for entry in entries).items())),
         "by_status": dict(sorted(Counter(entry["status"] for entry in entries).items())),
+        "by_signal_class": dict(
+            sorted(Counter(entry.get("signal_class", "detection") for entry in entries).items())
+        ),
         "by_severity": dict(sorted(Counter(entry["severity"] for entry in entries).items())),
         "schema_errors": schema_errors,
         "gaps": gaps,
@@ -352,9 +386,14 @@ def render_markdown(summary: dict) -> str:
         f"| Rules discovered in the repository | {totals['discovered_rules']} |",
         f"| Stable | {totals['stable']} |",
         f"| Stable with a runbook | {totals['stable_with_runbook']} |",
-        f"| Stable with observed lab volume | {totals['stable_with_observed_volume']} |",
-        f"| Rules with observed lab volume | {totals['with_observed_volume']} |",
+        f"| Stable with observed attack volume | {totals['stable_with_observed_volume']} |",
+        f"| Stable with benign input | {totals['stable_with_benign_volume']} |",
+        f"| Rules with observed attack volume | {totals['with_observed_volume']} |",
+        f"| Rules with benign input | {totals['with_benign_volume']} |",
         f"| Stable rules with stale validation | {totals['stable_stale']} |",
+        "| Stable by promotion basis | "
+        + ", ".join(f"`{k}` {v}" for k, v in totals["stable_by_basis"].items())
+        + " |",
         f"| Blocking gaps that must be fixed | {totals['gaps']} |",
         f"| Warnings on experimental rules | {totals['warnings']} |",
         "",
@@ -362,18 +401,23 @@ def render_markdown(summary: dict) -> str:
         "",
         "By severity: " + ", ".join(f"`{k}` {v}" for k, v in summary["by_severity"].items()),
         "",
+        "By signal class: "
+        + ", ".join(f"`{k}` {v}" for k, v in summary["by_signal_class"].items()),
+        "",
         "## Stable rules",
         "",
-        "| Rule | Severity | Runbook | Volume | Last validated | Age (days) |",
-        "| :-- | :-- | :-- | :-- | :-- | --: |",
+        "| Rule | Severity | Basis | Runbook | Attack volume | Benign input | "
+        "Last validated | Age (days) |",
+        "| :-- | :-- | :-- | :-- | :-- | :-- | :-- | --: |",
     ]
     for row in summary["per_rule"]:
         if row["status"] != "stable":
             continue
         lines.append(
-            f"| {row['title']} | {row['severity']} | "
+            f"| {row['title']} | {row['severity']} | {row['promotion_basis'] or '—'} | "
             f"{'[runbook](../../../' + row['runbook'] + ')' if row['runbook'] else '—'} | "
-            f"{row['expected_volume'] or '—'} | {row['last_validated'] or '—'} | "
+            f"{row['expected_volume'] or '—'} | {row['benign_volume'] or '—'} | "
+            f"{row['last_validated'] or '—'} | "
             f"{row['age_days'] if row['age_days'] is not None else '—'} |"
         )
 
@@ -416,7 +460,7 @@ def render_markdown(summary: dict) -> str:
         "",
         "1. Give it an owner and a data source.",
         "2. Write a runbook under `docs/runbooks/`.",
-        "3. Record observed volume from a lab run or a production baseline.",
+        "3. Record observed attack volume and, where visible, benign input.",
         "4. Set `last_validated` and `status: stable`.",
         "5. Run `make health` and commit the refreshed evidence.",
         "",

@@ -49,10 +49,14 @@ DECODERS: dict[str, str] = {
 
 # The decoders parse application bytes and do not see IP endpoints. Rules that
 # require a source identity need the transport envelope the collector would add.
-# Attach the lab insider address for the OPC UA proof; DNP3 uses link addresses
-# and the Modbus/S7 proofs exercise protocol-intrinsic rules that do not need an
-# IP.
-SOURCE_IP: dict[str, str] = {"opcua": "172.23.0.20"}
+# Attach the lab address each protocol would carry in the collector path so the
+# unattributed-command rules do not fire on a harness artifact. DNP3 uses link
+# addresses and needs no IP envelope.
+SOURCE_IP: dict[str, str] = {
+    "modbus": "172.22.0.10",
+    "opcua": "172.23.0.20",
+    "s7comm": "172.23.0.20",
+}
 
 
 def build(cargo: str) -> None:

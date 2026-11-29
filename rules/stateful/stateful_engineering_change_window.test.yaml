@@ -121,3 +121,47 @@ windows:
         dst_ip: 172.21.0.11
         function_code: 26
         pdu_reference: 1
+
+  - name: an OPC UA write inside its approved window and service scope
+    expect: no_match
+    events:
+      - timestamp: "2026-12-03T09:30:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest
+
+  - name: an OPC UA method call inside the window's approved service scope
+    expect: no_match
+    events:
+      - timestamp: "2026-12-03T09:45:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.51
+        opcua_service: CallRequest
+
+  - name: an OPC UA write outside the approved window
+    expect: match
+    events:
+      - timestamp: "2026-12-03T11:00:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.51
+        opcua_service: WriteRequest
+
+  - name: an OPC UA method call outside the approved window is a write
+    expect: match
+    events:
+      - timestamp: "2026-12-03T11:15:00Z"
+        product: ot_ndr
+        service: opcua
+        direction: request
+        src_ip: 172.23.0.4
+        dst_ip: 172.21.0.51
+        opcua_service: CallRequest

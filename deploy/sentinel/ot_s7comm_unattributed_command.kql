@@ -1,0 +1,3 @@
+// source: rules/sigma/ot/ot_s7comm_unattributed_command.yml
+OTTelemetry
+| where direction =~ "request" and (function_code in~ ("26", "27", "28", "29", "30", "31", "40", "41")) and isempty(src_ip)

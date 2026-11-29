@@ -1,0 +1,39 @@
+cases:
+  - name: a program download with no source address
+    expect: match
+    event:
+      timestamp: "2026-11-29T15:30:00Z"
+      direction: request
+      function_code: 26
+      function_name: Request Download
+      dst_ip: 172.21.0.11
+      pdu_reference: 1
+
+  - name: an operating mode change with no source address
+    expect: match
+    event:
+      timestamp: "2026-11-29T15:31:00Z"
+      direction: request
+      function_code: 40
+      function_name: PLC Control
+      dst_ip: 172.21.0.11
+      pdu_reference: 2
+
+  - name: a download with a present source address is attributed
+    expect: no_match
+    event:
+      timestamp: "2026-11-29T15:32:00Z"
+      direction: request
+      function_code: 26
+      src_ip: 172.23.0.4
+      dst_ip: 172.21.0.11
+      pdu_reference: 3
+
+  - name: a read with no source address is not a program transfer
+    expect: no_match
+    event:
+      timestamp: "2026-11-29T15:33:00Z"
+      direction: request
+      function_code: 4
+      dst_ip: 172.21.0.11
+      pdu_reference: 4

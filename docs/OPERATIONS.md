@@ -1,6 +1,9 @@
 # Operations: one rule end to end
 
-This is the operational path for a stable rule, not a tour of every rule. The
+The plant-side system around this path — roles, ticket unit, SLA, on-call,
+change board and the 151-alert queue simulation — is
+[`docs/PLANT_OPERATIONS.md`](PLANT_OPERATIONS.md). This page is the rule-level
+path for a stable rule, not a tour of every rule. The
 example is `ot_modbus_unauthorized_write` (T1692.001), the highest-volume
 unauthorized control write in the lab.
 
@@ -21,8 +24,8 @@ From `metadata/detection-catalog.yaml`:
 | Runbook | `docs/runbooks/modbus-unauthorized-write.md` |
 | Last validated | 2026-11-24 |
 
-`make health-check` refuses a stable rule without a runbook, observed volume or a
-recent validation date.
+`make health-check` refuses a stable rule without a runbook, observed attack or
+benign volume, or a recent validation date.
 
 ## 2. What fires
 

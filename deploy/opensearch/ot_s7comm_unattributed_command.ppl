@@ -1,0 +1,2 @@
+# source: rules/sigma/ot/ot_s7comm_unattributed_command.yml
+source=ot_ndr-s7comm-* | where direction="request" AND (function_code in (26, 27, 28, 29, 30, 31, 40, 41)) AND isnull(src_ip)

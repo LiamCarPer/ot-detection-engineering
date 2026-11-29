@@ -1,0 +1,30 @@
+# source: rules/sigma/ot/ot_modbus_unattributed_write.yml
+groups:
+- name: ot_modbus_unattributed_write
+  rules:
+  - alert: Modbus_Write_From_An_Unattributed_Source
+    annotations:
+      author: Liam Carvajal
+      description: 'Detects a Modbus write whose source address is missing. This makes
+        the
+
+        fail-open edge of the unauthorized-writer rule explicit: that rule requires
+
+        `src_ip|exists: true`, so a decoder that drops the address makes it silently
+
+        stop matching. A write with no attributable source is not an approved write.
+
+
+        The stateful unattributed-source rule covers the same gap across protocols
+        and
+
+        treats a source outside the asset inventory the same way.
+
+        '
+      summary: Modbus Write From An Unattributed Source
+    expr: sum(count_over_time({job=~".+", service="modbus"} | logfmt | direction=~`(?i)^request$`
+      and (function_code=5 or function_code=6 or function_code=15 or function_code=16)
+      and src_ip="" | line_format "{{.src_ip}} {{.dst_ip}} {{.function_code}} {{.register}}
+      {{.unit_id}}" [1m])) or vector(0) > 0
+    labels:
+      severity: high

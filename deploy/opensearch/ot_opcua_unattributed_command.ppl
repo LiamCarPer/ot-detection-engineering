@@ -1,0 +1,2 @@
+# source: rules/sigma/ot/ot_opcua_unattributed_command.yml
+source=ot_ndr-opcua-* | where direction="request" AND (opcua_service in ("WriteRequest", "CallRequest")) AND isnull(src_ip)

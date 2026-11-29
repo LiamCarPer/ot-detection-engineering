@@ -1,0 +1,33 @@
+# source: rules/sigma/ot/ot_dnp3_unattributed_control.yml
+groups:
+- name: ot_dnp3_unattributed_control
+  rules:
+  - alert: DNP3_Control_From_An_Unattributed_Source
+    annotations:
+      author: Liam Carvajal
+      description: 'Detects a DNP3 control operation whose link source is missing.
+        This makes the
+
+        fail-open edge of the unauthorized-control rule explicit: that rule requires
+
+        `link_source|exists: true`, so a decoder that drops the link address makes
+        it
+
+        silently stop matching. An unattributed control operation is not an authorized
+
+        one, so this rule treats the missing address as the finding.
+
+
+        It is a single-event companion to the stateful unattributed-source detection;
+
+        this rule covers the DNP3 link address, which is not always the IP address.
+
+        '
+      summary: DNP3 Control From An Unattributed Source
+    expr: sum(count_over_time({job=~".+", service="dnp3"} | logfmt | direction=~`(?i)^request$`
+      and (function_code=3 or function_code=4 or function_code=5 or function_code=6)
+      and link_source="" | line_format "{{.link_source}} {{.link_destination}} {{.function_code}}
+      {{.function_name}} {{.object_group}} {{.control_code}}" [1m])) or vector(0)
+      > 0
+    labels:
+      severity: high

@@ -6,6 +6,8 @@ allowlists:
   purpose: The DNP3 master allowed to poll and operate the outstation without an out-of-policy
     alert. The lab's engineering client is the approved master; a second master is
     a rogue-master finding.
+  services:
+  - dnp3
   members:
   - ip: 172.23.0.20
     role: insider_engineering_client
@@ -21,6 +23,8 @@ allowlists:
   purpose: 'Hosts allowed to issue large block reads. The HMI and the L2 historian
     collector poll the controllers; any other reader is enumeration. The sensor gateway
     is deliberately not in this set: it polls one register.'
+  services:
+  - modbus
   members:
   - ip: 172.22.0.10
     role: hmi
@@ -37,6 +41,8 @@ allowlists:
 - name: modbus_approved_process_readers
   purpose: Hosts allowed to read process state. The HMI and historian poll the controllers;
     the gateway reads HR5 for the process-level shadow.
+  services:
+  - modbus
   members:
   - ip: 172.21.0.2
     role: sensor_gateway
@@ -57,6 +63,8 @@ allowlists:
 - name: modbus_approved_writers
   purpose: Hosts allowed to write Modbus registers and coils. The operator HMI is
     the only standing writer; engineering changes use the change calendar.
+  services:
+  - modbus
   members:
   - ip: 172.22.0.10
     role: hmi
@@ -73,6 +81,8 @@ allowlists:
   purpose: 'Clients allowed to open an OPC UA secure channel. This is the connection
     allowlist, not a write allowlist: the engineering client may connect, but a write
     from it still alerts.'
+  services:
+  - opcua
   members:
   - ip: 172.23.0.20
     role: insider_engineering_client
@@ -87,6 +97,8 @@ allowlists:
   purpose: Clients allowed to write node values over OPC UA. The HMI and the EWS are
     the interactive clients; the engineering client's OPC UA use is the malicious-insider
     path this detection exists to catch.
+  services:
+  - opcua
   members:
   - ip: 172.22.0.10
     role: hmi
@@ -106,6 +118,8 @@ allowlists:
   purpose: Clients allowed to read and write Siemens controller memory without a connection
     alert. Program downloads are still detected by the Sigma rule and checked against
     the change window.
+  services:
+  - s7comm
   members:
   - ip: 172.23.0.20
     role: insider_engineering_client

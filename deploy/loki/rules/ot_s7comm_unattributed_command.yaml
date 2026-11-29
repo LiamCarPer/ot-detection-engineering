@@ -1,0 +1,33 @@
+# source: rules/sigma/ot/ot_s7comm_unattributed_command.yml
+groups:
+- name: ot_s7comm_unattributed_command
+  rules:
+  - alert: S7comm_Command_From_An_Unattributed_Source
+    annotations:
+      author: Liam Carvajal
+      description: 'Detects an S7comm upload, download or operating-mode change whose
+        source
+
+        address is missing. This makes the fail-open edge of the S7comm rules explicit:
+
+        they identify the client by `src_ip`, so a decoder that drops the address
+        makes
+
+        a program transfer look like no client at all. An unattributed program
+
+        transfer is not an approved engineering change.
+
+
+        Operates on decoded S7comm events (see docs/TELEMETRY.md) produced by
+
+        tools/s7comm-dpi.
+
+        '
+      summary: S7comm Command From An Unattributed Source
+    expr: sum(count_over_time({job=~".+", service="s7comm"} | logfmt | direction=~`(?i)^request$`
+      and (function_code=26 or function_code=27 or function_code=28 or function_code=29
+      or function_code=30 or function_code=31 or function_code=40 or function_code=41)
+      and src_ip="" | line_format "{{.src_ip}} {{.dst_ip}} {{.function_code}} {{.function_name}}
+      {{.pdu_reference}}" [1m])) or vector(0) > 0
+    labels:
+      severity: high

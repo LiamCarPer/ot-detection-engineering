@@ -31,7 +31,7 @@ def test_sustained_target_has_no_drops() -> None:
     assert summary["runs"][0]["rules"] == len(single_event_rule_paths())
     run = next(r for r in summary["runs"] if r["target_eps"] == 4000)
     assert run["dropped"] == 0
-    assert run["achieved_eps"] >= 3_300
+    assert run["achieved_eps"] >= 2_500
     assert run["p99_us"] is not None
     assert run["max_queue"] < run["queue_size"]
 

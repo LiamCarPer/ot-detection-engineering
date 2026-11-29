@@ -137,8 +137,10 @@ alert-level.
 
 - It is **lab data**, not plant traffic. The lab is a Dockerised water-treatment
   range.
-- There are **no analyst action timestamps**, so this does not compute MTTA or
-  "time saved." It computes queue reduction, not human performance.
+- There are **no analyst action timestamps**, so this does not compute observed
+  MTTA or "time saved." It computes queue reduction, not human performance. The
+  deterministic queue model in `analysis/out/queue-summary.md` applies documented
+  staffing assumptions to these episodes; it is a simulation, not observation.
 - The 60-second episode window is a **judgment call**. A low-and-slow attacker
   who repeats one signal every 61 seconds would not be collapsed; that is
   intentional, and it is why the raw counts remain in the report.
@@ -150,7 +152,7 @@ alert-level.
 - The runtime aggregate (581 alerts, 2026-10-25) is a different run and is cited
   only as corroboration of scale.
 
-## What Phase 2 uses
+## What the catalogue uses
 
 `analysis/out/rule_health.json` is the seed for the detection catalogue:
 

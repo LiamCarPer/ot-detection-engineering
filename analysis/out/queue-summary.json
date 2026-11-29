@@ -1,0 +1,240 @@
+{
+  "acknowledged": 24,
+  "assumptions": [
+    "One ticket per 60-second episode, matching analysis/out/summary.json; notification grouping is not the ticket unit.",
+    "Ticket open is the episode first seen plus the Alertmanager group_wait: 0 s for critical, 30 s otherwise.",
+    "One SOC-ANALYST-1 works the queue; OT-ENGINEER-1 is a named support role, but engineer queue capacity is not modelled.",
+    "Critical preempts non-critical work; a preempted ticket keeps its original acknowledgement time and resumes later.",
+    "Service times are fixed per severity and are not measured: critical 60 min, high/unmapped 30 min, medium 20 min, low 10 min.",
+    "Severity is the catalogue's rule severity for the alert type. HMI_LOGIN_FAILURE, OT_BRUTE_FORCE_SCAN, OT_PORT_SCAN and DETECTION_SERVICE_DOWN use explicit catalogue aliases; C2_BEACON has no repository rule and stays unmapped, with the high SLA applied.",
+    "MTTA is acknowledged_at minus ticket_opened_at. MTTR is resolved_at minus ticket_opened_at. Times are UTC and rounded to the nearest second."
+  ],
+  "case_study_episodes": 24,
+  "does_not_prove": [
+    "It does not observe analyst actions: the lab has no acknowledgement or resolution timestamps.",
+    "It is not a forecast of a real SOC, a plant's staffing level, or a 24/7 service.",
+    "It does not model parallel OT engineering, vendor support, incident command or shift fatigue.",
+    "It does not score detection quality, only queue arithmetic over a fixed snapshot."
+  ],
+  "first_ticket_opened_at": "2026-11-24T01:50:10.394101Z",
+  "label": "SIMULATION \u2014 deterministic model over the committed 151-alert snapshot; timestamps are modelled, not observed.",
+  "last_ticket_resolved_at": "2026-11-24T13:50:10.394101Z",
+  "model": {
+    "acknowledgement": "when SOC-ANALYST-1 starts the ticket",
+    "episode_window_seconds": 60,
+    "group_wait_seconds": {
+      "critical": 0,
+      "other": 30
+    },
+    "handover": "10-minute pause at 07:00 and 19:00 UTC",
+    "queue_policy": "critical, then high/unmapped, then medium, then low; FIFO within rank; an arriving critical preempts non-critical work",
+    "resolution": "when the modelled service time completes",
+    "service_minutes": {
+      "critical": 60,
+      "high": 30,
+      "low": 10,
+      "medium": 20,
+      "unmapped": 30
+    },
+    "shifts": "24/7 simulated watch, day 07:00-19:00 UTC, night 19:00-07:00 UTC",
+    "sla_seconds": {
+      "critical": {
+        "mtta_seconds": 300,
+        "mttr_seconds": 7200
+      },
+      "high": {
+        "mtta_seconds": 900,
+        "mttr_seconds": 28800
+      },
+      "low": {
+        "mtta_seconds": 14400,
+        "mttr_seconds": 259200
+      },
+      "medium": {
+        "mtta_seconds": 3600,
+        "mttr_seconds": 86400
+      },
+      "unmapped": {
+        "mtta_seconds": 900,
+        "mttr_seconds": 28800
+      }
+    },
+    "staffing": "one SOC-ANALYST-1 per shift; no surge analyst"
+  },
+  "mtta_seconds": {
+    "count": 24,
+    "mean": 23697.5,
+    "median": 24809.0,
+    "p95": 41252.0
+  },
+  "mttr_seconds": {
+    "count": 24,
+    "mean": 25797.5,
+    "median": 26609.0,
+    "p95": 42452.0
+  },
+  "provenance": {
+    "alerts": "analysis/data/lab-2026-11-24/alerts.jsonl",
+    "captured_at": "2026-11-24T01:49:40.394101Z",
+    "captured_until": "2026-11-24T01:52:20.686022Z",
+    "case_study": "analysis/out/summary.json",
+    "catalogue": "metadata/detection-catalog.yaml",
+    "generated_by": "analysis/queue/simulate.py",
+    "source_commit": "df9fae4799b56a7aad7338967421ee4b0430cdda",
+    "source_repository": "https://github.com/LiamCarPer/OT-Security-Lab",
+    "tickets": "analysis/queue/queue.jsonl"
+  },
+  "queue_depth_by_hour": [
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T01:00:00Z",
+      "open_at_end": 24,
+      "opened": 24,
+      "resolved": 0
+    },
+    {
+      "acknowledged": 1,
+      "hour": "2026-11-24T02:00:00Z",
+      "open_at_end": 23,
+      "opened": 0,
+      "resolved": 1
+    },
+    {
+      "acknowledged": 0,
+      "hour": "2026-11-24T03:00:00Z",
+      "open_at_end": 22,
+      "opened": 0,
+      "resolved": 1
+    },
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T04:00:00Z",
+      "open_at_end": 20,
+      "opened": 0,
+      "resolved": 2
+    },
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T05:00:00Z",
+      "open_at_end": 18,
+      "opened": 0,
+      "resolved": 2
+    },
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T06:00:00Z",
+      "open_at_end": 16,
+      "opened": 0,
+      "resolved": 2
+    },
+    {
+      "acknowledged": 1,
+      "hour": "2026-11-24T07:00:00Z",
+      "open_at_end": 15,
+      "opened": 0,
+      "resolved": 1
+    },
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T08:00:00Z",
+      "open_at_end": 13,
+      "opened": 0,
+      "resolved": 2
+    },
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T09:00:00Z",
+      "open_at_end": 11,
+      "opened": 0,
+      "resolved": 2
+    },
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T10:00:00Z",
+      "open_at_end": 9,
+      "opened": 0,
+      "resolved": 2
+    },
+    {
+      "acknowledged": 2,
+      "hour": "2026-11-24T11:00:00Z",
+      "open_at_end": 7,
+      "opened": 0,
+      "resolved": 2
+    },
+    {
+      "acknowledged": 3,
+      "hour": "2026-11-24T12:00:00Z",
+      "open_at_end": 4,
+      "opened": 0,
+      "resolved": 3
+    },
+    {
+      "acknowledged": 3,
+      "hour": "2026-11-24T13:00:00Z",
+      "open_at_end": 0,
+      "opened": 0,
+      "resolved": 4
+    }
+  ],
+  "raw_alerts": 151,
+  "resolved": 24,
+  "severity_counts": {
+    "critical": 2,
+    "high": 15,
+    "low": 1,
+    "medium": 5,
+    "unmapped": 1
+  },
+  "simulation": true,
+  "sla_breaches": {
+    "by_severity": [
+      {
+        "mtta_breaches": 1,
+        "mtta_seconds": 300,
+        "mttr_breaches": 0,
+        "mttr_seconds": 7200,
+        "severity": "critical",
+        "tickets": 2
+      },
+      {
+        "mtta_breaches": 14,
+        "mtta_seconds": 900,
+        "mttr_breaches": 4,
+        "mttr_seconds": 28800,
+        "severity": "high",
+        "tickets": 15
+      },
+      {
+        "mtta_breaches": 5,
+        "mtta_seconds": 3600,
+        "mttr_breaches": 0,
+        "mttr_seconds": 86400,
+        "severity": "medium",
+        "tickets": 5
+      },
+      {
+        "mtta_breaches": 1,
+        "mtta_seconds": 14400,
+        "mttr_breaches": 0,
+        "mttr_seconds": 259200,
+        "severity": "low",
+        "tickets": 1
+      },
+      {
+        "mtta_breaches": 1,
+        "mtta_seconds": 900,
+        "mttr_breaches": 1,
+        "mttr_seconds": 28800,
+        "severity": "unmapped",
+        "tickets": 1
+      }
+    ],
+    "mtta": 22,
+    "mttr": 5,
+    "total": 27
+  },
+  "snapshot": "lab-2026-11-24",
+  "ticket_unit": "one ticket per 60-second episode; not one per notification group",
+  "tickets": 24
+}

@@ -1,0 +1,49 @@
+title: Service Used By An Asset Role That Is Not Authorized For It
+id: 8176342e-dc14-4647-aaa5-212fae1f04aa
+status: experimental
+description: |
+  Detects a control-protocol request from a known inventory asset whose role is
+  not authorized to use that service. The allowed set is computed per role from
+  the inventory `services` field of the role's assets plus the `services` field
+  of every allowlist entry bound to that role; an approved change window is the
+  only exception.
+
+  This is asset-role context, not an allowlist. It does not ask whether the
+  source appears on a protocol allowlist, and it does not replace the
+  allowlist-generated filters. A known HMI using S7comm is the example: the HMI
+  is a known, approved Modbus writer, and its role is still not an S7 client.
+  An unknown source is deliberately not this rule's job; the unattributed-source
+  rule owns it.
+references:
+  - https://attack.mitre.org/techniques/T0843/
+  - https://attack.mitre.org/techniques/T1692/001/
+author: Liam Carvajal
+date: 2026-11-29
+stateful:
+  type: role_scope
+  inventory: metadata/assets.yaml
+  allowlists: metadata/allowlists.yaml
+  calendar: metadata/change-calendar.yaml
+  products:
+    - ot_ndr
+  services:
+    - modbus
+    - dnp3
+    - opcua
+    - s7comm
+  direction: request
+fields:
+  - timestamp
+  - src_ip
+  - dst_ip
+  - service
+  - function_code
+  - opcua_service
+falsepositives:
+  - A role that is narrower than the asset's real duties
+  - A new protocol service enabled on an asset before the inventory is updated
+  - An emergency change that was not added to the calendar
+level: high
+tags:
+  - attack.t0843
+  - attack.t1692.001

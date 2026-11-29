@@ -1,0 +1,64 @@
+title: Modbus Enumeration Then Write Leading To A Safety Violation
+id: 99ed1804-1962-4a62-a3b5-8d69f02540fa
+status: experimental
+description: |
+  Detects the enumeration -> write -> safety chain against one controller. One
+  source reads at least ten distinct Modbus registers, then writes to the same
+  controller, and the process monitor reports a safety-envelope violation for
+  that controller's logical asset, all inside ten minutes.
+
+  Each event is individually legitimate: the reads look like polling, the write
+  is a protocol-valid function code, and the safety violation is a process
+  event. The sequence is the signal. The destination is resolved through
+  metadata/assets.yaml to a logical asset; when the inventory does not name one,
+  the chain does not fire rather than guessing from the address.
+references:
+  - https://attack.mitre.org/techniques/T0846/
+  - https://attack.mitre.org/techniques/T0888/
+  - https://attack.mitre.org/techniques/T1692/001/
+author: Liam Carvajal
+date: 2026-11-29
+stateful:
+  type: sequence
+  window_seconds: 600
+  products:
+    - ot_ndr
+    - ot_process
+  inventory: metadata/assets.yaml
+  join:
+    - src_ip
+    - dst_ip
+  ordered: true
+  steps:
+    - match:
+        service: modbus
+        direction: request
+        function_code: [1, 2, 3, 4]
+      count: 10
+      distinct: register
+    - match:
+        service: modbus
+        direction: request
+        function_code: [5, 6, 15, 16]
+    - match:
+        product: ot_process
+        event_type: process_safety_violation
+      asset_join:
+        field: dst_ip
+        asset_field: asset
+fields:
+  - timestamp
+  - src_ip
+  - dst_ip
+  - function_code
+  - register
+  - asset
+falsepositives:
+  - A diagnostic tool that enumerates registers before a planned write
+  - A process upset that coincides with an unrelated maintenance write
+  - An asset missing its logical_asset name in metadata/assets.yaml
+level: critical
+tags:
+  - attack.t0846
+  - attack.t0888
+  - attack.t1692.001

@@ -36,7 +36,13 @@
                 "items": { "type": "integer" }
               },
               "register_min": { "type": "integer" },
-              "register_max": { "type": "integer" }
+              "register_max": { "type": "integer" },
+              "opcua_services": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
             }
           }
         }

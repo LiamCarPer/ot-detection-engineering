@@ -9,7 +9,9 @@
 # `services` field records protocol capability; an allowlist records
 # authorization. The HMI is an approved OPC UA writer even though its `services`
 # list does not mention OPC UA, because the two fields answer different
-# questions.
+# questions. Each entry's `services` list is the protocol authorization a role
+# gains from that allowlist; the role-scope stateful rule unions it with the
+# inventory capability of the role's assets.
 version: 1
 allowlists:
   - name: modbus_approved_writers
@@ -19,6 +21,7 @@ allowlists:
     roles: [hmi]
     members:
       - 172.22.0.10
+    services: [modbus]
     detection:
       sigma:
         - rules/sigma/ot/ot_modbus_unauthorized_write.yml
@@ -34,6 +37,7 @@ allowlists:
     members:
       - 172.22.0.10
       - 172.22.0.20
+    services: [modbus]
     detection:
       sigma:
         - rules/sigma/ot/ot_modbus_block_read.yml
@@ -48,6 +52,7 @@ allowlists:
       - 172.21.0.2
       - 172.22.0.10
       - 172.22.0.20
+    services: [modbus]
     detection:
       sigma:
         - rules/sigma/ot/ot_modbus_process_state_read.yml
@@ -61,6 +66,7 @@ allowlists:
     roles: [insider_engineering_client]
     members:
       - 172.23.0.20
+    services: [dnp3]
     detection:
       sigma:
         - rules/sigma/ot/ot_dnp3_request_from_unapproved_master.yml
@@ -75,6 +81,7 @@ allowlists:
     members:
       - 172.22.0.10
       - 172.23.0.4
+    services: [opcua]
     detection:
       sigma:
         - rules/sigma/ot/ot_opcua_write_request.yml
@@ -90,6 +97,7 @@ allowlists:
     roles: [insider_engineering_client]
     members:
       - 172.23.0.20
+    services: [opcua]
     detection:
       sigma: []
       native: [9000008, 9000009]
@@ -102,6 +110,7 @@ allowlists:
     roles: [insider_engineering_client]
     members:
       - 172.23.0.20
+    services: [s7comm]
     detection:
       sigma: []
       native: [9000028]

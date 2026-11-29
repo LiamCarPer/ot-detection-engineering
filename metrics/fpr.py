@@ -217,6 +217,11 @@ def stateful_family(events: list[dict]) -> dict[str, Any]:
         "rules": len(per_rule),
         "fired": sorted(title for title, fired in per_rule.items() if fired),
         "per_rule": per_rule,
+        "note": (
+            "The generated corpus contains no engineering-source write and most "
+            "ordered-chain inputs, so a per-rule zero is not a measured zero; "
+            "the stateful sidecar windows cover those rules."
+        ),
     }
 
 
@@ -384,11 +389,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             + ", ".join(sorted(correlation["not_exercised"]))
         )
     if not stateful["fired"]:
-        lines.append(
-            "- Stateful: 0 fired. The engineering-change rule needs an "
-            "engineering-source write, which this corpus does not contain; its "
-            "held-out windows cover it."
-        )
+        lines.append(f"- Stateful: 0 fired. {stateful['note']}")
     if not (correlation["fired"] or stateful["fired"] or noisy_baseline or noisy_conduit):
         lines.append("- No correlation, baseline, conduit or stateful rule fired on benign input.")
     lines += [

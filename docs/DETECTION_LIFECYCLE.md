@@ -385,7 +385,7 @@ The numbers are hardware-specific; see `docs/PERFORMANCE.md`.
 
 Every rule has an entry in `metadata/detection-catalog.yaml` with an owner,
 severity, data source, expected volume, runbook and lifecycle status. A rule
-without an entry, or a `stable` rule without a runbook and observed volume,
+without an entry, or a `stable` rule without a runbook and observed attack or benign volume,
 fails `make health-check`.
 
 The health report joins the catalogue to the lab analysis and flags stale
@@ -411,9 +411,44 @@ python scripts/build_attack_catalog.py --stix /tmp/ics-attack.json
 Review the diff: a technique that moved or was deprecated will surface as a
 failing tag check, which is the point.
 
+## Promotion to stable
+
+`stable` is an operating claim, not a confidence label. A rule is promoted only
+when all of the following are true:
+
+1. **Owner and runbook.** A named operational owner and a runbook under
+   `docs/runbooks/` with triage, false positives, containment, safety and
+   evidence-preservation steps.
+2. **Positive proof.** At least one positive test case and one near-miss
+   negative case for the rule that ships.
+3. **Observed attack volume.** An `expected_volume` block from a recorded
+   attack replay, or an explicit decision that the rule is only validated
+   against live benign input.
+4. **Observed benign input.** A `benign_volume` block from a capture that
+   contains the rule's logsource, with the number of alerts shown. A rule with
+   no benign input is not stable; a zero that was never exercised is not proof.
+5. **Recent validation.** `last_validated` is within the health window and the
+   evidence that number refers to is committed.
+
+The health report counts stable rules with attack volume and with benign input
+separately, so a promotion cannot hide a missing half. A rule that has a
+runbook but no benign capture stays experimental.
+
+## Health signals
+
+Some Sigma rules are operational controls, not adversary detections:
+`ot_detection_service_down` reports a dead producer and
+`ot_plc_logic_tampered` reports a PLC program hash mismatch. They are valuable,
+but counting them as detections inflates coverage. The catalogue marks them
+with `signal_class: health`; the health report counts them separately, and
+their runbooks describe the health response rather than an intrusion
+investigation. They can still be `critical` and still page, because a blind
+sensor is a critical control failure.
+
 ## Review checklist
 
 - [ ] Rule has complete metadata and a known ICS technique tag.
+- [ ] Stable promotion has a runbook, positive proof, observed volume and benign input (or a written exception).
 - [ ] Sidecar has at least one positive and one negative case.
 - [ ] `make check` passes (including deployment-bundle drift).
 - [ ] Backend conversion succeeds for every target.

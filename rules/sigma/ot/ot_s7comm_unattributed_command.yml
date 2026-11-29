@@ -1,0 +1,47 @@
+title: S7comm Command From An Unattributed Source
+id: 0f2e1ff6-2399-47ad-84fd-4f0af2490df3
+status: experimental
+description: |
+  Detects an S7comm upload, download or operating-mode change whose source
+  address is missing. This makes the fail-open edge of the S7comm rules explicit:
+  they identify the client by `src_ip`, so a decoder that drops the address makes
+  a program transfer look like no client at all. An unattributed program
+  transfer is not an approved engineering change.
+
+  Operates on decoded S7comm events (see docs/TELEMETRY.md) produced by
+  tools/s7comm-dpi.
+references:
+  - https://attack.mitre.org/techniques/T0843/
+author: Liam Carvajal
+date: 2026-11-29
+logsource:
+  product: ot_ndr
+  service: s7comm
+detection:
+  selection_direction:
+    direction: request
+  selection_function:
+    function_code:
+      - 26
+      - 27
+      - 28
+      - 29
+      - 30
+      - 31
+      - 40
+      - 41
+  selection_unattributed:
+    src_ip|exists: false
+  condition: selection_direction and selection_function and selection_unattributed
+fields:
+  - src_ip
+  - dst_ip
+  - function_code
+  - function_name
+  - pdu_reference
+falsepositives:
+  - A decoder that drops src_ip on some messages
+  - A protocol gateway that proxies S7 without preserving the client address
+level: high
+tags:
+  - attack.t0843

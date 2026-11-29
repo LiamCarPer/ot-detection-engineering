@@ -11,8 +11,13 @@ description: |
   `metadata/change-calendar.yaml`. Routine operator setpoint changes from an HMI
   are not engineering changes and are out of scope; they are covered by the
   unauthorized-writer and operating-envelope rules.
+
+  OPC UA has no function code, so a window for it lists the approved service
+  names in `scope.opcua_services`; this rule treats a request whose
+  `opcua_service` is in `opcua_services` as a write.
 references:
   - https://attack.mitre.org/techniques/T0843/
+  - https://attack.mitre.org/techniques/T1692/001/
 author: Liam Carvajal
 date: 2026-11-24
 stateful:
@@ -23,6 +28,7 @@ stateful:
   services:
     - modbus
     - s7comm
+    - opcua
   engineering_sources:
     - 172.23.0.4
   write_function_codes:
@@ -31,11 +37,15 @@ stateful:
     - 26
     - 27
     - 28
+  opcua_services:
+    - WriteRequest
+    - CallRequest
 fields:
   - src_ip
   - dst_ip
   - service
   - function_code
+  - opcua_service
   - timestamp
 falsepositives:
   - An emergency change that was not added to the calendar

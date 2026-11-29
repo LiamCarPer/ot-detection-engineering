@@ -71,6 +71,18 @@ Neither run exercises every rule.
 - **The change calendar is policy, not an integration.** The stateful
   change-window rule joins `metadata/change-calendar.yaml`. It is not connected to
   a live change-management system.
+- **Asset role scope is a model of authorization.** `stateful_role_scope` joins
+  the inventory's capability list and the allowlist's authorization list. A role
+  that is narrower than the asset's real duties will flag legitimate traffic; the
+  fix is to correct the inventory or record a change, not to suppress the rule.
+- **The SOC queue is simulated.** `analysis/queue/simulate.py` applies documented
+  shift, priority and service-time assumptions to the committed 24 episodes. The
+  MTTA and MTTR values are arithmetic, not observed analyst actions, and there is
+  no surge or engineer capacity in the model.
+- **Stable is a promotion basis, not production proof.** Of the 15 stable rules,
+  10 have both attack and benign evidence, 2 have attack evidence only, and 3 are
+  benign-only. The basis is recorded per rule in the catalogue and counted in the
+  health report. None has field precision or a production baseline.
 
 ## Protocol and platform limits
 

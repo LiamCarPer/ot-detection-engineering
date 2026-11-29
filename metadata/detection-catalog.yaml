@@ -29,7 +29,8 @@ rules:
   severity: high
   data_source: ot_ndr/dnp3
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -40,11 +41,17 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - DNP3_RESTART_COMMAND
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 130
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A planned restart during a maintenance window or firmware update
   - Commissioning of a new outstation
-  runbook: null
-  last_validated: '2026-09-13'
+  runbook: docs/runbooks/dnp3-restart-command.md
+  last_validated: '2026-11-26'
   version: 1
 - id: c56a5b89-e153-4ae5-aed9-2397f691b4d4
   rule: rules/sigma/ot/ot_dnp3_unauthorized_control.yml
@@ -56,6 +63,7 @@ rules:
   data_source: ot_ndr/dnp3
   owner: Liam Carvajal
   status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -66,6 +74,12 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - DNP3_UNAUTHORIZED_CONTROL
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 130
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A newly commissioned control master not yet added to the allowlist
   - An authorized master that changes its DNP3 link address
@@ -81,7 +95,8 @@ rules:
   severity: medium
   data_source: ot_ndr/dnp3
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -92,11 +107,17 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - DNP3_UNSOLICITED_DISABLED
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 130
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A planned maintenance procedure that temporarily disables unsolicited reporting
   - Commissioning of a new outstation
-  runbook: null
-  last_validated: '2026-09-13'
+  runbook: docs/runbooks/dnp3-unsolicited-disabled.md
+  last_validated: '2026-11-26'
   version: 1
 - id: f716e14d-c24f-46d2-b4e3-2e6072135595
   rule: rules/sigma/ot/ot_firewall_control_zone_egress.yml
@@ -126,6 +147,7 @@ rules:
   data_source: ot_firewall/iptables
   owner: Liam Carvajal
   status: stable
+  promotion_basis: attack-only
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -205,14 +227,21 @@ rules:
   severity: medium
   data_source: ot_ndr/modbus
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: benign-only
   expected_volume: null
   lab_alert_types: []
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 15525
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - Authorized asset inventory or network discovery tooling
   - Commissioning of a new PLC during a planned maintenance window
-  runbook: null
-  last_validated: '2026-09-13'
+  runbook: docs/runbooks/modbus-device-identification.md
+  last_validated: '2026-11-26'
   version: 1
 - id: 5a3e8c27-1d64-4f9b-b052-7c6d2e9a4f18
   rule: rules/sigma/ot/ot_modbus_exception_response.yml
@@ -278,6 +307,7 @@ rules:
   data_source: ot_ndr/modbus
   owner: Liam Carvajal
   status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -288,6 +318,12 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - UNAUTHORIZED_MODBUS_WRITE
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 15525
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A newly commissioned engineering workstation not yet added to the allowlist
   - An authorized asset migration that changes the source address of the HMI
@@ -304,6 +340,7 @@ rules:
   data_source: ot_ndr/opcua
   owner: Liam Carvajal
   status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -314,6 +351,12 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - OPCUA_BROWSE_REQUEST
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 1170
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - An OPC UA client populating its address space view on connect
   - An authorized asset inventory or commissioning tool
@@ -329,7 +372,8 @@ rules:
   severity: high
   data_source: ot_ndr/opcua
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -340,10 +384,16 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - OPCUA_METHOD_CALL
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 1170
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - An authorized OPC UA client invoking a legitimate method
-  runbook: null
-  last_validated: '2026-09-14'
+  runbook: docs/runbooks/opcua-method-call.md
+  last_validated: '2026-11-26'
   version: 1
 - id: be36ecf4-e509-4683-a287-d53d1315a7a0
   rule: rules/sigma/ot/ot_opcua_write_request.yml
@@ -354,7 +404,8 @@ rules:
   severity: high
   data_source: ot_ndr/opcua
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -365,10 +416,16 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - OPCUA_WRITE_REQUEST
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 1170
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - An authorized OPC UA client performing a planned setpoint change
-  runbook: null
-  last_validated: '2026-09-14'
+  runbook: docs/runbooks/opcua-write-request.md
+  last_validated: '2026-11-26'
   version: 1
 - id: 2569c23f-8db1-428e-b708-251d73855980
   rule: rules/sigma/ot/ot_process_safety_violation.yml
@@ -380,6 +437,7 @@ rules:
   data_source: ot_process/safety_monitor
   owner: Liam Carvajal
   status: stable
+  promotion_basis: attack-only
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -404,7 +462,8 @@ rules:
   severity: high
   data_source: ot_ndr/s7comm
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -415,10 +474,16 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - S7COMM_CHANGE_OPERATING_MODE
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 520
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A planned controller stop during maintenance or a firmware update
-  runbook: null
-  last_validated: '2026-09-14'
+  runbook: docs/runbooks/s7comm-plc-control.md
+  last_validated: '2026-11-26'
   version: 1
 - id: e252ae54-8784-4286-ad9f-2b007c508ee5
   rule: rules/sigma/ot/ot_s7comm_program_download.yml
@@ -430,6 +495,7 @@ rules:
   data_source: ot_ndr/s7comm
   owner: Liam Carvajal
   status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -440,6 +506,12 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - S7COMM_PROGRAM_DOWNLOAD
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 520
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A planned engineering change or firmware update
   runbook: docs/runbooks/s7comm-program-download.md
@@ -454,7 +526,8 @@ rules:
   severity: medium
   data_source: ot_ndr/s7comm
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: attack-and-benign
   expected_volume:
     volume_kind: attack-replay
     source: lab-2026-11-24
@@ -465,10 +538,16 @@ rules:
     window_seconds: 160
   lab_alert_types:
   - S7COMM_PROGRAM_UPLOAD
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 520
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A backup or an engineering tool reading blocks during maintenance
-  runbook: null
-  last_validated: '2026-09-14'
+  runbook: docs/runbooks/s7comm-program-upload.md
+  last_validated: '2026-11-26'
   version: 1
 - id: 1560f62b-dbef-4f8a-aa08-4e3aca2fcc77
   rule: rules/sigma/ot/ot_snmp_config_change.yml
@@ -1211,14 +1290,21 @@ rules:
   severity: high
   data_source: ot_ndr/modbus
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: benign-only
   expected_volume: null
   lab_alert_types: []
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 15525
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A commissioning or maintenance tool that legitimately pulses an output
   - A newly commissioned engineering workstation not yet added to the allowlist
-  runbook: null
-  last_validated: '2026-11-25'
+  runbook: docs/runbooks/modbus-coil-write.md
+  last_validated: '2026-11-26'
   version: 1
 - id: c4e8a0b3-5d72-4f19-8b6e-3a8d2f7c9e54
   rule: rules/sigma/ot/ot_modbus_block_read.yml
@@ -1229,14 +1315,21 @@ rules:
   severity: medium
   data_source: ot_ndr/modbus
   owner: Liam Carvajal
-  status: experimental
+  status: stable
+  promotion_basis: benign-only
   expected_volume: null
   lab_alert_types: []
+  benign_volume:
+    source: benign-protocols-30m
+    volume_kind: benign-capture
+    events: 15525
+    alerts: 0
+    window_seconds: 1799
   known_false_positives:
   - A historian or asset-inventory collector not yet on the reader allowlist
   - A commissioning tool reading a full block during a maintenance window
-  runbook: null
-  last_validated: '2026-11-25'
+  runbook: docs/runbooks/modbus-block-read.md
+  last_validated: '2026-11-26'
   version: 1
 - id: d5f9b1c4-6e83-4a20-9c7f-4b9e3a8d1f65
   rule: rules/stateful/stateful_dnp3_select_operate.yml
@@ -1303,6 +1396,7 @@ rules:
   data_source: ot_detection_health/watchdog
   owner: Liam Carvajal
   status: experimental
+  signal_class: health
   expected_volume: null
   lab_alert_types: []
   known_false_positives:
@@ -1375,11 +1469,204 @@ rules:
   data_source: ot_plc/diagnostics
   owner: Liam Carvajal
   status: experimental
+  signal_class: health
   expected_volume: null
   lab_alert_types: []
   known_false_positives:
   - A planned program deployment before the manifest is updated
   - A vendor firmware or program update outside the change window
-  runbook: null
+  runbook: docs/runbooks/plc-logic-integrity.md
   last_validated: '2026-11-25'
+  version: 1
+- id: 99ed1804-1962-4a62-a3b5-8d69f02540fa
+  rule: rules/stateful/stateful_modbus_enumeration_write_safety.yml
+  title: Modbus Enumeration Then Write Leading To A Safety Violation
+  kind: stateful
+  techniques:
+  - T0846
+  - T0888
+  - T1692.001
+  severity: critical
+  data_source: ot_ndr/modbus + ot_process/safety_monitor
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A diagnostic tool that enumerates registers before a planned write
+  - A process upset that coincides with an unrelated maintenance write
+  - An asset missing its logical_asset name in metadata/assets.yaml
+  runbook: docs/runbooks/modbus-unauthorized-write.md
+  last_validated: '2026-11-29'
+  version: 1
+- id: 693ae62f-e350-4316-8fd5-3a26c81d6d9a
+  rule: rules/stateful/stateful_opcua_browse_write_method.yml
+  title: OPC UA Browse Then Write Then Method Call
+  kind: stateful
+  techniques:
+  - T0846
+  - T1692.001
+  - T0871
+  severity: high
+  data_source: ot_ndr/opcua
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A legitimate engineering tool that browses, writes and calls in one session
+  - A vendor diagnostic routine that invokes a method as part of a setpoint change
+  runbook: docs/runbooks/opcua-method-call.md
+  last_validated: '2026-11-29'
+  version: 1
+- id: 80d5fdf9-0619-40da-8091-0b6d42690130
+  rule: rules/stateful/stateful_s7_upload_download_mode.yml
+  title: S7comm Upload Then Download Then Operating Mode Change
+  kind: stateful
+  techniques:
+  - T0843
+  - T0845
+  severity: critical
+  data_source: ot_ndr/s7comm
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A planned program migration that uploads, downloads and restarts in one change
+  - A vendor upgrade tool that performs all three steps as its normal workflow
+  runbook: docs/runbooks/s7comm-program-download.md
+  last_validated: '2026-11-29'
+  version: 1
+- id: bd58cdd5-0437-4616-8966-f4999502aaba
+  rule: rules/stateful/stateful_dnp3_restart_unsolicited.yml
+  title: DNP3 Restart Then Disable Unsolicited Responses
+  kind: stateful
+  techniques:
+  - T0816
+  - T0878
+  severity: high
+  data_source: ot_ndr/dnp3
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A planned outstation restart followed by a maintenance procedure that disables
+    unsolicited reporting
+  - A master that reinitializes an outstation and suppresses events while it re-synchronizes
+  runbook: docs/runbooks/dnp3-restart-command.md
+  last_validated: '2026-11-29'
+  version: 1
+- id: a29ab903-3c44-429c-9eaf-af3c75394efd
+  rule: rules/stateful/stateful_unattributed_source.yml
+  title: Command From A Source Absent From The Asset Inventory
+  kind: stateful
+  techniques:
+  - T1692.001
+  severity: high
+  data_source: ot_ndr (multi-protocol) + metadata/assets.yaml
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A newly commissioned asset that has not been added to the inventory yet
+  - A decoder that drops src_ip on some messages
+  - A vendor laptop temporarily connected for maintenance
+  runbook: null
+  last_validated: '2026-11-29'
+  version: 1
+- id: 8176342e-dc14-4647-aaa5-212fae1f04aa
+  rule: rules/stateful/stateful_role_scope.yml
+  title: Service Used By An Asset Role That Is Not Authorized For It
+  kind: stateful
+  techniques:
+  - T0843
+  - T1692.001
+  severity: high
+  data_source: ot_ndr (multi-protocol) + metadata/assets.yaml + metadata/allowlists.yaml
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A role that is narrower than the asset's real duties
+  - A new protocol service enabled on an asset before the inventory is updated
+  - An emergency change that was not added to the calendar
+  runbook: null
+  last_validated: '2026-11-29'
+  version: 1
+- id: b48c259e-ee8a-411d-a9a4-44ba94fb10e5
+  rule: rules/sigma/ot/ot_dnp3_unattributed_control.yml
+  title: DNP3 Control From An Unattributed Source
+  kind: sigma
+  techniques:
+  - T1692.001
+  severity: high
+  data_source: ot_ndr/dnp3
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A decoder that drops the link address on some frames
+  - A non-DNP3 frame that the decoder classifies as an application message
+  runbook: docs/runbooks/dnp3-unauthorized-control.md
+  last_validated: '2026-11-29'
+  version: 1
+- id: 8e0a7b7c-0098-41b6-8f9c-b9bf486fd656
+  rule: rules/sigma/ot/ot_modbus_unattributed_write.yml
+  title: Modbus Write From An Unattributed Source
+  kind: sigma
+  techniques:
+  - T1692.001
+  severity: high
+  data_source: ot_ndr/modbus
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A decoder that drops src_ip on some messages
+  - A sensor or gateway that writes without a routable source address
+  runbook: docs/runbooks/modbus-unauthorized-write.md
+  last_validated: '2026-11-29'
+  version: 1
+- id: a8861a84-67e9-4c58-b1ad-28642a2c3a78
+  rule: rules/sigma/ot/ot_opcua_unattributed_command.yml
+  title: OPC UA Command From An Unattributed Source
+  kind: sigma
+  techniques:
+  - T1692.001
+  - T0871
+  severity: high
+  data_source: ot_ndr/opcua
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A decoder that drops src_ip on some messages
+  - A gateway that proxies OPC UA without preserving the client address
+  runbook: docs/runbooks/opcua-write-request.md
+  last_validated: '2026-11-29'
+  version: 1
+- id: 0f2e1ff6-2399-47ad-84fd-4f0af2490df3
+  rule: rules/sigma/ot/ot_s7comm_unattributed_command.yml
+  title: S7comm Command From An Unattributed Source
+  kind: sigma
+  techniques:
+  - T0843
+  severity: high
+  data_source: ot_ndr/s7comm
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A decoder that drops src_ip on some messages
+  - A protocol gateway that proxies S7 without preserving the client address
+  runbook: docs/runbooks/s7comm-program-download.md
+  last_validated: '2026-11-29'
   version: 1

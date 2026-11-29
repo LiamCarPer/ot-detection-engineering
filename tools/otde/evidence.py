@@ -136,11 +136,13 @@ EXPECTED_COLLECTOR_RULES: dict[str, set[str]] = {
     "suricata/dnp3_benign": set(),
     # Zeek's modbus.log has no register value, so the parameter-band rule cannot
     # fire on it; its dnp3.log has no link address, so the control rule's link
-    # allowlist cannot be applied. The transport-level rule can, because Zeek
-    # does emit the conversation endpoints.
+    # allowlist cannot be applied. The transport-level and unattributed-control
+    # rules can: Zeek emits the conversation endpoints, and a missing link
+    # source is exactly what the unattributed rule is for.
     "zeek/modbus_attack": {"Modbus Write From Unauthorized Control Writer"},
     "zeek/modbus_benign": set(),
     "zeek/dnp3_attack": {
+        "DNP3 Control From An Unattributed Source",
         "DNP3 Request From An Unapproved Master Address",
     },
     "zeek/dnp3_benign": set(),

@@ -167,3 +167,66 @@ def test_committed_evidence_is_current() -> None:
     assert evidence["baselines"]["process_current"] is True
     assert evidence["baselines"]["asset_current"] is True
     assert evidence["baselines"]["calendar_valid"] is True
+
+
+def test_sequence_event_without_timestamp_fails_loudly() -> None:
+    rule = load_stateful_rule(
+        REPO_ROOT / "rules" / "stateful" / "stateful_opcua_browse_write_method.yml"
+    )
+    events = [
+        {
+            "product": "ot_ndr",
+            "service": "opcua",
+            "direction": "request",
+            "src_ip": "172.23.0.20",
+            "dst_ip": "172.21.0.51",
+            "opcua_service": "BrowseRequest",
+        }
+    ]
+    with pytest.raises(UnsupportedStatefulError, match="timestamp"):
+        match_stateful(rule, events)
+
+
+def test_sequence_requires_ordered_true() -> None:
+    rule = {
+        "title": "synthetic",
+        "stateful": {
+            "type": "sequence",
+            "ordered": False,
+            "steps": [{"match": {"service": "modbus"}}],
+        },
+    }
+    with pytest.raises(UnsupportedStatefulError, match="ordered"):
+        match_stateful(rule, [])
+
+
+def test_unattributed_source_flags_missing_and_unknown_addresses() -> None:
+    rule = load_stateful_rule(
+        REPO_ROOT / "rules" / "stateful" / "stateful_unattributed_source.yml"
+    )
+    event = {
+        "timestamp": "2026-11-29T14:00:00Z",
+        "product": "ot_ndr",
+        "service": "modbus",
+        "direction": "request",
+        "dst_ip": "172.21.0.10",
+        "function_code": 6,
+        "register": 1024,
+    }
+    assert match_stateful(rule, [event]) is True
+    assert match_stateful(rule, [{**event, "src_ip": "172.23.0.50"}]) is True
+    assert match_stateful(rule, [{**event, "src_ip": "172.23.0.4"}]) is False
+
+
+def test_role_scope_leaves_an_unknown_source_to_the_unattributed_rule() -> None:
+    rule = load_stateful_rule(REPO_ROOT / "rules" / "stateful" / "stateful_role_scope.yml")
+    event = {
+        "timestamp": "2026-12-02T03:00:00Z",
+        "product": "ot_ndr",
+        "service": "s7comm",
+        "direction": "request",
+        "src_ip": "172.23.0.50",
+        "dst_ip": "172.21.0.11",
+        "function_code": 26,
+    }
+    assert match_stateful(rule, [event]) is False

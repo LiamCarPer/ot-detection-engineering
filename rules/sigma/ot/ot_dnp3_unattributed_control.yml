@@ -1,0 +1,45 @@
+title: DNP3 Control From An Unattributed Source
+id: b48c259e-ee8a-411d-a9a4-44ba94fb10e5
+status: experimental
+description: |
+  Detects a DNP3 control operation whose link source is missing. This makes the
+  fail-open edge of the unauthorized-control rule explicit: that rule requires
+  `link_source|exists: true`, so a decoder that drops the link address makes it
+  silently stop matching. An unattributed control operation is not an authorized
+  one, so this rule treats the missing address as the finding.
+
+  It is a single-event companion to the stateful unattributed-source detection;
+  this rule covers the DNP3 link address, which is not always the IP address.
+references:
+  - https://attack.mitre.org/techniques/T1692/001/
+author: Liam Carvajal
+date: 2026-11-29
+logsource:
+  product: ot_ndr
+  service: dnp3
+detection:
+  selection_direction:
+    direction: request
+  selection_control:
+    function_code:
+      - 3
+      - 4
+      - 5
+      - 6
+  selection_unattributed:
+    link_source|exists: false
+  condition: >-
+    selection_direction and selection_control and selection_unattributed
+fields:
+  - link_source
+  - link_destination
+  - function_code
+  - function_name
+  - object_group
+  - control_code
+falsepositives:
+  - A decoder that drops the link address on some frames
+  - A non-DNP3 frame that the decoder classifies as an application message
+level: high
+tags:
+  - attack.t1692.001

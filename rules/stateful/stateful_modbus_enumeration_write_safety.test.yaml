@@ -1,0 +1,637 @@
+windows:
+  - name: ten distinct reads then a write then a safety violation for the same PLC
+    expect: match
+    events:
+      - timestamp: "2026-11-29T09:00:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:00:01Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 101
+      - timestamp: "2026-11-29T09:00:02Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 102
+      - timestamp: "2026-11-29T09:00:03Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 103
+      - timestamp: "2026-11-29T09:00:04Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 104
+      - timestamp: "2026-11-29T09:00:05Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 105
+      - timestamp: "2026-11-29T09:00:06Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 106
+      - timestamp: "2026-11-29T09:00:07Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 107
+      - timestamp: "2026-11-29T09:00:08Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 108
+      - timestamp: "2026-11-29T09:00:09Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 4
+        register: 109
+      - timestamp: "2026-11-29T09:01:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+      - timestamp: "2026-11-29T09:02:00Z"
+        product: ot_process
+        service: safety_monitor
+        event_type: process_safety_violation
+        asset: plc_intake
+        actor: external-write
+        response: none
+
+  - name: a short poll then a write is below the enumeration threshold
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T09:10:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:10:01Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 101
+      - timestamp: "2026-11-29T09:10:02Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 102
+      - timestamp: "2026-11-29T09:11:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+      - timestamp: "2026-11-29T09:12:00Z"
+        product: ot_process
+        service: safety_monitor
+        event_type: process_safety_violation
+        asset: plc_intake
+        actor: external-write
+        response: none
+
+  - name: the safety violation names a different logical asset than the destination
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T09:20:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 200
+      - timestamp: "2026-11-29T09:20:01Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 201
+      - timestamp: "2026-11-29T09:20:02Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 202
+      - timestamp: "2026-11-29T09:20:03Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 203
+      - timestamp: "2026-11-29T09:20:04Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 204
+      - timestamp: "2026-11-29T09:20:05Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 205
+      - timestamp: "2026-11-29T09:20:06Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 206
+      - timestamp: "2026-11-29T09:20:07Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 207
+      - timestamp: "2026-11-29T09:20:08Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 208
+      - timestamp: "2026-11-29T09:20:09Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 209
+      - timestamp: "2026-11-29T09:21:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+      - timestamp: "2026-11-29T09:22:00Z"
+        product: ot_process
+        service: safety_monitor
+        event_type: process_safety_violation
+        asset: plc_treatment
+        actor: external-write
+        response: none
+
+  - name: the safety violation arrives after the ten-minute chain window
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T09:30:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 300
+      - timestamp: "2026-11-29T09:30:01Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 301
+      - timestamp: "2026-11-29T09:30:02Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 302
+      - timestamp: "2026-11-29T09:30:03Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 303
+      - timestamp: "2026-11-29T09:30:04Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 304
+      - timestamp: "2026-11-29T09:30:05Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 305
+      - timestamp: "2026-11-29T09:30:06Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 306
+      - timestamp: "2026-11-29T09:30:07Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 307
+      - timestamp: "2026-11-29T09:30:08Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 308
+      - timestamp: "2026-11-29T09:30:09Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 309
+      - timestamp: "2026-11-29T09:31:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+      - timestamp: "2026-11-29T09:50:00Z"
+        product: ot_process
+        service: safety_monitor
+        event_type: process_safety_violation
+        asset: plc_intake
+        actor: external-write
+        response: none
+
+  - name: the write targets a different controller than the enumeration
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T09:40:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 400
+      - timestamp: "2026-11-29T09:40:01Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 401
+      - timestamp: "2026-11-29T09:40:02Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 402
+      - timestamp: "2026-11-29T09:40:03Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 403
+      - timestamp: "2026-11-29T09:40:04Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 404
+      - timestamp: "2026-11-29T09:40:05Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 405
+      - timestamp: "2026-11-29T09:40:06Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 406
+      - timestamp: "2026-11-29T09:40:07Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 407
+      - timestamp: "2026-11-29T09:40:08Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 408
+      - timestamp: "2026-11-29T09:40:09Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 409
+      - timestamp: "2026-11-29T09:41:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.11
+        function_code: 6
+        register: 1024
+      - timestamp: "2026-11-29T09:42:00Z"
+        product: ot_process
+        service: safety_monitor
+        event_type: process_safety_violation
+        asset: plc_intake
+        actor: external-write
+        response: none
+
+  - name: repeated reads of one register do not satisfy the distinct enumeration
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T09:45:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:01Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:02Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:03Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:04Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:05Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:06Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:07Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:08Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:45:09Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 3
+        register: 100
+      - timestamp: "2026-11-29T09:46:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.10
+        function_code: 6
+        register: 1024
+      - timestamp: "2026-11-29T09:47:00Z"
+        product: ot_process
+        service: safety_monitor
+        event_type: process_safety_violation
+        asset: plc_intake
+        actor: external-write
+        response: none
+
+  - name: the destination PLC has no logical asset name in the inventory
+    expect: no_match
+    events:
+      - timestamp: "2026-11-29T09:50:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 500
+      - timestamp: "2026-11-29T09:50:01Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 501
+      - timestamp: "2026-11-29T09:50:02Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 502
+      - timestamp: "2026-11-29T09:50:03Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 503
+      - timestamp: "2026-11-29T09:50:04Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 504
+      - timestamp: "2026-11-29T09:50:05Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 505
+      - timestamp: "2026-11-29T09:50:06Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 506
+      - timestamp: "2026-11-29T09:50:07Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 507
+      - timestamp: "2026-11-29T09:50:08Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 508
+      - timestamp: "2026-11-29T09:50:09Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 3
+        register: 509
+      - timestamp: "2026-11-29T09:51:00Z"
+        product: ot_ndr
+        service: modbus
+        direction: request
+        src_ip: 172.24.0.10
+        dst_ip: 172.21.0.12
+        function_code: 6
+        register: 1024
+      - timestamp: "2026-11-29T09:52:00Z"
+        product: ot_process
+        service: safety_monitor
+        event_type: process_safety_violation
+        asset: plc_intake
+        actor: external-write
+        response: none

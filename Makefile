@@ -9,7 +9,7 @@ BACKEND ?= loki
 RUST_DIR := tools
 CARGO ?= cargo
 
-.PHONY: help setup lint validate test rust security-preflight security-api-check security-sast security-sca security-actions security-secrets security-ai-check security-sbom yara yara-check demo convert convert-all deploy deploy-check suricata-check loki-check decoder decoder-check collector collector-check baseline baseline-check conduit conduit-check stateful stateful-check perf perf-check load-check fpr fpr-check lab-loki-check lab-benign-check lab-protocols-check lab-health-check lab-rules coverage emulate-validate purple purple-check purple-live case-study case-study-check health health-check metrics allowlists allowlists-check process-model process-model-check engine-parity parity-up lab-proof lab-proof-dry-run check clean
+.PHONY: help setup lint validate test rust security-preflight security-api-check security-sast security-sca security-actions security-secrets security-ai-check security-sbom yara yara-check demo convert convert-all deploy deploy-check suricata-check loki-check decoder decoder-check collector collector-check baseline baseline-check conduit conduit-check stateful stateful-check perf perf-check load-check fpr fpr-check lab-loki-check lab-benign-check lab-protocols-check lab-health-check lab-rules coverage emulate-validate purple purple-check purple-live case-study case-study-check queue queue-check health health-check metrics allowlists allowlists-check process-model process-model-check engine-parity parity-up lab-proof lab-proof-dry-run check clean
 
 help:
 	@echo "Targets:"
@@ -61,10 +61,12 @@ help:
 	@echo "  purple-check     Fail if the purple-team evidence has drifted"
 	@echo "  case-study       Regenerate the lab alert-flood analysis"
 	@echo "  case-study-check Fail if the committed analysis has drifted"
+	@echo "  queue            Regenerate the simulated SOC queue"
+	@echo "  queue-check      Fail if the simulated queue has drifted"
 	@echo "  health           Regenerate the detection catalogue health report"
 	@echo "  health-check     Fail if the catalogue or health report has drifted"
 	@echo "  metrics          Generate coverage, replay emulation, compute metrics"
-	@echo "  check            lint + validate + test + rust + proofs + deploy-check + purple-check + case-study-check + health-check"
+	@echo "  check            lint + validate + test + rust + proofs + deploy-check + purple-check + case-study-check + queue-check + health-check"
 
 $(VENV)/bin/activate: requirements.txt
 	python3 -m venv $(VENV)
@@ -250,6 +252,12 @@ case-study: setup
 case-study-check: setup
 	$(PY) analysis/lab_case_study.py --input analysis/data/lab-2026-11-24 --out analysis/out --check
 
+queue: setup
+	$(PY) analysis/queue/simulate.py
+
+queue-check: setup
+	$(PY) analysis/queue/simulate.py --check
+
 health: setup
 	$(PY) tools/detection_health.py
 
@@ -286,7 +294,7 @@ metrics: setup
 		--out deploy/evidence/purple
 	$(PY) metrics/compute.py
 
-check: lint validate test rust security-preflight yara-check decoder-check collector-check baseline-check conduit-check stateful-check perf-check fpr-check deploy-check purple-check case-study-check health-check allowlists-check process-model-check
+check: lint validate test rust security-preflight yara-check decoder-check collector-check baseline-check conduit-check stateful-check perf-check fpr-check deploy-check purple-check case-study-check queue-check health-check allowlists-check process-model-check
 
 clean:
 	rm -rf $(VENV) .pytest_cache .ruff_cache pipelines/out tools/target

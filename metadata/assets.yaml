@@ -76,11 +76,13 @@ assets:
     zone: control
     criticality: critical
     services: [modbus]
+    logical_asset: plc_intake
   - ip: 172.21.0.11
     role: plc
     zone: control
     criticality: critical
     services: [modbus, s7comm]
+    logical_asset: plc_treatment
   - ip: 172.21.0.12
     role: plc
     zone: control

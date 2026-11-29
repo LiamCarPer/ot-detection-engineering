@@ -1,0 +1,32 @@
+# source: rules/sigma/ot/ot_opcua_unattributed_command.yml
+groups:
+- name: ot_opcua_unattributed_command
+  rules:
+  - alert: OPC_UA_Command_From_An_Unattributed_Source
+    annotations:
+      author: Liam Carvajal
+      description: 'Detects an OPC UA WriteRequest or CallRequest whose source address
+        is missing.
+
+        This makes the fail-open edge of the OPC UA client rules explicit: those rules
+
+        require `src_ip|exists: true`, so a decoder that drops the address makes them
+
+        silently stop matching. A write or method call with no attributable client
+        is
+
+        not an approved operation.
+
+
+        Only plaintext (None/Sign) channels expose the service; SignAndEncrypt traffic
+
+        remains out of scope for this decoder view.
+
+        '
+      summary: OPC UA Command From An Unattributed Source
+    expr: sum(count_over_time({job=~".+", service="opcua"} | logfmt | direction=~`(?i)^request$`
+      and (opcua_service=~`(?i)^WriteRequest$` or opcua_service=~`(?i)^CallRequest$`)
+      and src_ip="" | line_format "{{.src_ip}} {{.dst_ip}} {{.opcua_service}} {{.secure_channel_id}}
+      {{.request_id}}" [1m])) or vector(0) > 0
+    labels:
+      severity: high

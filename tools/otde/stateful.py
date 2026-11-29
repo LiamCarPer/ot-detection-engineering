@@ -4,7 +4,10 @@ Some detections are not single-event signatures and not simple counts:
 
 - a process value that drifts away from a learned baseline for several samples;
 - a write that falls outside an approved engineering-change window;
-- a known asset that starts using a service or function code it never used.
+- a known asset that starts using a service or function code it never used;
+- an ordered chain such as enumerate, then write, then a safety violation;
+- a control request with no attributable identity in the asset inventory;
+- a known asset using a service its role is not authorized for.
 
 Sigma single-event and correlation rules cannot express those conditions
 cleanly, so they live in ``rules/stateful`` with a small, explicit evaluator.
@@ -58,6 +61,42 @@ def _load_calendar(path: Path) -> dict:
     if not path.exists():
         raise UnsupportedStatefulError(f"change calendar not found: {path}")
     return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def _load_yaml(path: Path, label: str) -> dict:
+    if not path.exists():
+        raise UnsupportedStatefulError(f"{label} not found: {path}")
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+
+def _inventory(path: Any) -> dict[str, dict[str, Any]]:
+    """Resolve the asset inventory by address.
+
+    ``metadata/assets.yaml`` is the only authority for identity. A rule that
+    needs to look up a logical asset name must fail closed when the address is
+    unknown or the inventory does not name the logical asset; inventing a name
+    from the address would make the rule look right while it guessed.
+    """
+    data = _load_yaml(REPO_ROOT / str(path), "asset inventory")
+    return {str(asset["ip"]): asset for asset in data.get("assets", [])}
+
+
+def _allowlist_entries(path: Any) -> list[dict[str, Any]]:
+    data = _load_yaml(REPO_ROOT / str(path), "allowlists")
+    return list(data.get("allowlists", []))
+
+
+def _scalar_in(actual: Any, expected: Any) -> bool:
+    """Compare an event value to a scalar or a list of accepted values.
+
+    Events arrive as JSON/JSONL, where a numeric function code can be an integer
+    or a string depending on the producer. Comparing the string form keeps the
+    rule readable without silently accepting a different code.
+    """
+    if actual is None:
+        return False
+    values = expected if isinstance(expected, (list, tuple, set)) else [expected]
+    return any(str(actual) == str(value) for value in values)
 
 
 def _value_drift(config: Mapping[str, Any], events: Sequence[Mapping[str, Any]]) -> bool:
@@ -134,6 +173,12 @@ def _window_matches(
                 return False
         except (TypeError, ValueError):
             return False
+    if "opcua_services" in scope:
+        # OPC UA has no function code: the approved operation is the service
+        # name on the request. A window for WriteRequest does not approve a
+        # CallRequest unless the window lists both.
+        if not _scalar_in(event.get("opcua_service"), scope["opcua_services"]):
+            return False
 
     ticket = window.get("ticket")
     change_id = event.get("change_id")
@@ -148,6 +193,11 @@ def _change_window(config: Mapping[str, Any], events: Sequence[Mapping[str, Any]
     calendar = _load_calendar(REPO_ROOT / str(config["calendar"]))
     windows = calendar.get("windows", [])
     write_codes = {int(code) for code in config.get("write_function_codes", [6, 16, 26, 27, 28])}
+    opcua_services = (
+        {str(service) for service in config["opcua_services"]}
+        if config.get("opcua_services")
+        else set()
+    )
     products = set(config.get("products", ["ot_ndr"]))
     services = set(config["services"]) if config.get("services") else None
     engineering_sources = (
@@ -168,12 +218,20 @@ def _change_window(config: Mapping[str, Any], events: Sequence[Mapping[str, Any]
             continue
         if event.get("direction") != "request":
             continue
-        try:
-            code = int(event.get("function_code"))
-        except (TypeError, ValueError):
-            continue
-        if code not in write_codes:
-            continue
+        if event.get("service") == "opcua":
+            # OPC UA is scoped by service name rather than a function code. A
+            # window that does not list opcua_services is not an OPC UA change.
+            if not opcua_services or not _scalar_in(
+                event.get("opcua_service"), sorted(opcua_services)
+            ):
+                continue
+        else:
+            try:
+                code = int(event.get("function_code"))
+            except (TypeError, ValueError):
+                continue
+            if code not in write_codes:
+                continue
         timestamp = event.get("timestamp")
         if not timestamp:
             raise UnsupportedStatefulError(
@@ -311,6 +369,224 @@ def _asset_protocol_baseline(
     return False
 
 
+def _sequence(config: Mapping[str, Any], events: Sequence[Mapping[str, Any]]) -> bool:
+    """Flag an ordered chain of events that share an identity key.
+
+    The window runs from the first matched event to the last, not from the first
+    event in the batch. Step one may aggregate several events (for example ten
+    distinct register reads for enumeration); every later step must start at or
+    after the previous matched event and inside the window. Later steps must
+    share every field named in ``join`` with step one. A last step may instead
+    declare ``asset_join``, which resolves one join field through the inventory
+    to a ``logical_asset`` and compares it to the process event.
+    """
+    if config.get("ordered", True) is not True:
+        raise UnsupportedStatefulError("a sequence only supports ordered: true")
+    steps = config.get("steps") or []
+    if not steps:
+        raise UnsupportedStatefulError("a sequence needs at least one step")
+    for step in steps:
+        if not isinstance(step, Mapping) or not step.get("match"):
+            raise UnsupportedStatefulError("every sequence step needs a match block")
+    window = float(config.get("window_seconds", 600))
+    products = set(config.get("products", []))
+    join = [str(field) for field in config.get("join", [])]
+    inventory = _inventory(config["inventory"]) if config.get("inventory") else {}
+
+    timeline: list[tuple[datetime, Mapping[str, Any]]] = []
+    for event in events:
+        if products and event.get("product") not in products:
+            continue
+        timestamp = event.get("timestamp")
+        if not timestamp:
+            raise UnsupportedStatefulError("a sequence event needs a timestamp to be ordered")
+        timeline.append((_parse_timestamp(timestamp), event))
+    timeline.sort(key=lambda item: item[0])
+    if not timeline:
+        return False
+
+    def matches(event: Mapping[str, Any], step: Mapping[str, Any]) -> bool:
+        return all(
+            _scalar_in(event.get(field), expected)
+            for field, expected in (step.get("match") or {}).items()
+        )
+
+    def key_for(event: Mapping[str, Any]) -> tuple[Any, ...] | None:
+        if not join:
+            return ()
+        values = tuple(event.get(field) for field in join)
+        return None if any(value is None for value in values) else values
+
+    def asset_matches(
+        event: Mapping[str, Any], step: Mapping[str, Any], key: tuple[Any, ...] | None
+    ) -> bool:
+        asset_join = step.get("asset_join")
+        if not asset_join:
+            return True
+        if isinstance(asset_join, str):
+            ip_field, asset_field = asset_join, "asset"
+        else:
+            ip_field = str(asset_join.get("field", "dst_ip"))
+            asset_field = str(asset_join.get("asset_field", "asset"))
+        if key is None or ip_field not in join:
+            return False
+        address = str(key[join.index(ip_field)])
+        logical = inventory.get(address, {}).get("logical_asset")
+        if not logical:
+            # No inventory name means the chain cannot be tied to a process
+            # asset. Do not infer one from the address.
+            return False
+        return str(event.get(asset_field)) == str(logical)
+
+    def search(
+        index: int,
+        key: tuple[Any, ...] | None,
+        start: datetime,
+        after: datetime,
+    ) -> bool:
+        if index == len(steps):
+            return True
+        step = steps[index]
+        need = max(1, int(step.get("count", 1)))
+        distinct = step.get("distinct")
+        chosen: list[tuple[datetime, Mapping[str, Any]]] = []
+        seen: set[str] = set()
+        for moment, event in timeline:
+            if moment < after:
+                continue
+            if (moment - start).total_seconds() > window:
+                break
+            if not matches(event, step):
+                continue
+            if step.get("asset_join"):
+                if not asset_matches(event, step, key):
+                    continue
+            else:
+                event_key = key_for(event)
+                if event_key is None:
+                    continue
+                if key is not None and event_key != key:
+                    continue
+            if distinct is not None:
+                value = event.get(distinct)
+                if value is None or str(value) in seen:
+                    continue
+                seen.add(str(value))
+            chosen.append((moment, event))
+            if len(chosen) >= need:
+                break
+        if len(chosen) < need:
+            return False
+        next_key = key
+        if index == 0:
+            keys = {key_for(event) for _, event in chosen}
+            if len(keys) != 1 or None in keys:
+                return False
+            next_key = next(iter(keys))
+        return search(index + 1, next_key, start, chosen[-1][0])
+
+    for start, event in timeline:
+        if not matches(event, steps[0]) or steps[0].get("asset_join"):
+            continue
+        if key_for(event) is None:
+            continue
+        if search(0, None, start, start):
+            return True
+    return False
+
+
+def _unattributed_source(
+    config: Mapping[str, Any], events: Sequence[Mapping[str, Any]]
+) -> bool:
+    """Flag a control request whose source is absent from the asset inventory.
+
+    Missing identity is not the same as an unapproved identity: a rule that
+    filters ``src_ip|exists: true`` is silently fail-open when the decoder drops
+    the address. This rule matches the missing address and the address the
+    inventory does not know. A known asset is somebody else's detection.
+    """
+    assets = _inventory(config.get("inventory", "metadata/assets.yaml"))
+    products = set(config.get("products", ["ot_ndr"]))
+    services = {str(service) for service in config.get("services", [])}
+    direction = str(config.get("direction", "request"))
+    functions = config.get("function_codes")
+    for event in events:
+        if event.get("product") not in products:
+            continue
+        if services and event.get("service") not in services:
+            continue
+        if event.get("direction", "request") != direction:
+            continue
+        if functions is not None and not _scalar_in(event.get("function_code"), functions):
+            continue
+        source = event.get("src_ip")
+        if not source or str(source) not in assets:
+            return True
+    return False
+
+
+def _role_services(
+    assets: Mapping[str, Mapping[str, Any]], entries: Sequence[Mapping[str, Any]]
+) -> dict[str, set[str]]:
+    """Resolve which services each role is authorized to use.
+
+    The inventory's ``services`` list records capability; an allowlist's
+    ``services`` list records authorization. The union is the policy: a role can
+    use what its assets can speak and what a role-bound allowlist grants it.
+    """
+    allowed: dict[str, set[str]] = defaultdict(set)
+    for asset in assets.values():
+        allowed[str(asset["role"])].update(str(service) for service in asset.get("services", []))
+    for entry in entries:
+        services = {str(service) for service in entry.get("services", [])}
+        for role in entry.get("roles", []):
+            allowed[str(role)].update(services)
+    return allowed
+
+
+def _role_scope(config: Mapping[str, Any], events: Sequence[Mapping[str, Any]]) -> bool:
+    """Flag a known asset using a service its role is not authorized for.
+
+    This is asset-role context, not an allowlist: it does not care whether the
+    source is on a protocol allowlist, only whether the role attached to that
+    address is allowed to speak the service. An approved change window is the
+    exception, because an engineering change is a temporary role expansion.
+    """
+    assets = _inventory(config.get("inventory", "metadata/assets.yaml"))
+    entries = _allowlist_entries(config.get("allowlists", "metadata/allowlists.yaml"))
+    calendar = _load_calendar(REPO_ROOT / str(config["calendar"]))
+    windows = calendar.get("windows", [])
+    products = set(config.get("products", ["ot_ndr"]))
+    services = {str(service) for service in config.get("services", [])}
+    direction = str(config.get("direction", "request"))
+    allowed = _role_services(assets, entries)
+    for event in events:
+        if event.get("product") not in products:
+            continue
+        if services and event.get("service") not in services:
+            continue
+        if event.get("direction", "request") != direction:
+            continue
+        source = event.get("src_ip")
+        asset = assets.get(str(source)) if source else None
+        if asset is None:
+            # An unknown identity is the unattributed-source rule's job.
+            continue
+        service = str(event.get("service") or "")
+        if service in allowed.get(str(asset["role"]), set()):
+            continue
+        timestamp = event.get("timestamp")
+        if not timestamp:
+            raise UnsupportedStatefulError(
+                "a role-scope violation needs a timestamp to check the change calendar"
+            )
+        moment = _parse_timestamp(timestamp)
+        if any(_window_matches(window, event, moment) for window in windows):
+            continue
+        return True
+    return False
+
+
 def match_stateful(
     rule: Mapping[str, Any], events: Sequence[Mapping[str, Any]]
 ) -> bool:
@@ -329,4 +605,10 @@ def match_stateful(
         return _dnp3_select_operate(config, events)
     if kind == "process_envelope":
         return _process_envelope(config, events)
+    if kind == "sequence":
+        return _sequence(config, events)
+    if kind == "unattributed_source":
+        return _unattributed_source(config, events)
+    if kind == "role_scope":
+        return _role_scope(config, events)
     raise UnsupportedStatefulError(f"unsupported stateful type: {kind!r}")
