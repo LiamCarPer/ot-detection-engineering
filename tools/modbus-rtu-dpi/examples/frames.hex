@@ -1,0 +1,17 @@
+# Example Modbus RTU frames for the modbus-rtu-dpi decoder.
+#
+# RTU frame: <unit 1> | <PDU> | <CRC-16/Modbus 2, little-endian>
+# The CRC covers the unit address and the PDU.
+
+# FC6 Write Single Register: unit 1, register 1024, value 1.
+010604000001493a
+
+# FC16 Write Multiple Registers: unit 1, start 3999, quantity 2, values 1 and 2.
+01100f9f000204000100022b72
+
+# FC3 Read Holding Registers: unit 1, start 0, quantity 10.
+01030000000ac5cd
+
+# FC6 Write Single Register with the high CRC octet corrupted: the PDU still
+# decodes, but the event must say "crc_valid":false.
+01060400000149c5

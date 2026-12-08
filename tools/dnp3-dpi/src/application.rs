@@ -33,6 +33,10 @@ pub const FUNCTION_WARM_RESTART: u8 = 14;
 pub const FUNCTION_ENABLE_UNSOLICITED: u8 = 20;
 /// Application disable-unsolicited function code.
 pub const FUNCTION_DISABLE_UNSOLICITED: u8 = 21;
+/// Application authenticate-request function code (IEEE 1815 secure authentication).
+pub const FUNCTION_AUTHENTICATE_REQUEST: u8 = 32;
+/// Application authenticate-response function code (IEEE 1815 secure authentication).
+pub const FUNCTION_AUTHENTICATE_RESPONSE: u8 = 33;
 /// Application response function code.
 pub const FUNCTION_RESPONSE: u8 = 129;
 /// Application unsolicited-response function code.
@@ -144,6 +148,8 @@ pub fn function_name(function: u8) -> &'static str {
         28 => "Get File Info",
         29 => "Authenticate File",
         30 => "Abort File",
+        32 => "Authenticate Request",
+        33 => "Authenticate Response",
         129 => "Response",
         130 => "Unsolicited Response",
         _ => "Reserved",

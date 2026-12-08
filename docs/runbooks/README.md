@@ -30,6 +30,16 @@ per-signal procedure; that document is the system around them.
 | [Modbus block read](modbus-block-read.md) | `ot_modbus_block_read` | T0802 | medium | stable |
 | [Modbus exception response](modbus-exception-response.md) | `ot_modbus_exception_response` | T0815 | low | experimental |
 | [Modbus device identification scan](modbus-device-identification.md) | `ot_modbus_device_identification_scan` | T0888 | medium | stable |
+| [DNP3 SAv5 aggressive mode](dnp3-sav5-aggressive-mode.md) | `ot_dnp3_sav5_aggressive_mode` | T1692.001 | medium | experimental |
+| [Modbus RTU write](modbus-rtu-write.md) | `ot_modbus_rtu_write` | T1692.001 | high | experimental |
+| [OPC UA unapproved secure channel](opcua-unapproved-secure-channel.md) | `ot_opcua_unapproved_secure_channel` | T0886 | high | experimental |
+
+## Host and authentication
+
+| Runbook | Rule | Technique | Severity | Rule status |
+| :-- | :-- | :-- | :-- | :-- |
+| [HMI login failure and burst](hmi-login-failure.md) | `ot_hmi_login_failure`, `ot_hmi_login_failure_burst` | T0859 | low / medium | experimental |
+| [Suspicious Modbus client from an endpoint](host-suspicious-modbus-client.md) | `ot_host_suspicious_modbus_client` | T0846 | high | experimental |
 
 ## Health signals
 

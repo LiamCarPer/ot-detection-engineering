@@ -301,3 +301,36 @@ fn object_range_parsing_does_not_read_past_the_application_bytes() {
     assert_eq!(header.objects[0].index, Some(7));
     assert_eq!(header.control_code, Some(3));
 }
+
+#[test]
+fn secure_authentication_function_names_are_defined() {
+    assert_eq!(application::function_name(32), "Authenticate Request");
+    assert_eq!(application::function_name(33), "Authenticate Response");
+}
+
+#[test]
+fn a_secure_authentication_request_exposes_group_120_variation_3() {
+    // Authenticate Request (function 32) carrying group 120 (Authentication),
+    // variation 3 (Aggressive Mode Request), qualifier 0x06 (all objects), and
+    // an octet-string challenge body. The decoder exposes metadata only; it
+    // does not validate or decrypt the challenge.
+    let user_data = [
+        0xC0, // transport FIR+FIN, sequence 0
+        0xC0, // application FIR+FIN, sequence 0
+        0x20, // Authenticate Request
+        0x78, 0x03, // group 120 (Authentication), variation 3
+        0x06, // qualifier: all objects, no range, no prefix
+        0x08, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+    ];
+    let bytes = build_frame(0x53, 1, 3, &user_data);
+    let event = event_for(&bytes);
+
+    assert_eq!(event.direction, Direction::Request);
+    assert_eq!(event.function_code, 32);
+    assert_eq!(event.function_name, "Authenticate Request");
+    assert_eq!(event.object_group, Some(120));
+    assert_eq!(event.object_variation, Some(3));
+    assert_eq!(event.object_qualifier, Some(0x06));
+    assert_eq!(event.object_count, None);
+    assert_eq!(event.object_index, None);
+}

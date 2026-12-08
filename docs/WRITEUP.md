@@ -56,8 +56,8 @@ The first honest measurements were uncomfortable:
 - **14/14 lab alert signals replayed across 8 steps**, 0 unexpected alerts and a
   passing benign window. The replay matches the lab's labels, not this
   repository's rules. The MTTD run is separate: 4/4 at 2.45 s, `n=4`, one run.
-- **83 catalogued rules, 15 stable, 12 with observed attack volume and 13 with
-  benign input.** The other 68 are experimental and carry at least one operating
+- **86 catalogued rules, 15 stable, 12 with observed attack volume and 13 with
+  benign input.** The other 71 are experimental and carry at least one operating
   gap; the health gate has 0 blocking gaps.
 - **32/97 ATT&CK for ICS coverage**, deliberately. Privilege Escalation is 0/2
   because there is no host/auth telemetry; padding it with network rules would be

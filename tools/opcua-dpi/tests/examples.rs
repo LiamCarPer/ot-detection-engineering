@@ -43,3 +43,37 @@ fn example_frames_cover_the_detection_rules() {
         );
     }
 }
+
+#[test]
+fn example_frames_include_a_sign_and_encrypt_open() {
+    let events = example_events();
+    let opn = events
+        .iter()
+        .find(|event| {
+            event.message_type == "OPN"
+                && event.security_policy_uri.as_deref() == Some("SignAndEncrypt")
+        })
+        .expect("a SignAndEncrypt OPN example is present");
+
+    assert_eq!(opn.chunk_type, "F");
+    assert_eq!(opn.secure_channel_id, Some(1));
+    assert_eq!(opn.sequence_number, Some(1));
+    assert!(
+        opn.opcua_service.is_none(),
+        "an encrypted body must not yield a plaintext service"
+    );
+    assert!(opn
+        .to_json()
+        .contains("\"security_policy_uri\":\"SignAndEncrypt\""));
+}
+
+#[test]
+fn example_frames_keep_the_none_policy_open() {
+    let none = example_events()
+        .into_iter()
+        .find(|event| {
+            event.message_type == "OPN" && event.security_policy_uri.as_deref() == Some("None")
+        })
+        .expect("the SecurityPolicy None example is still present");
+    assert_eq!(none.secure_channel_id, Some(1));
+}

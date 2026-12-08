@@ -1,0 +1,3 @@
+// source: rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml
+OTTelemetry
+| where direction =~ "request" and function_code == 32 and (object_group == 120 and object_variation == 3)

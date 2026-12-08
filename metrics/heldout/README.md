@@ -10,7 +10,7 @@ sample.
 
 | File | Contents | Labels |
 | :--- | :--- | :--- |
-| `positives.jsonl` | 54 events: 2 each for 24 rules, 1 each for six rules | `rule` is the rule the event must fire |
+| `positives.jsonl` | 68 events: 2 each for 31 rules, 1 each for six rules | `rule` is the rule the event must fire |
 | `negatives.jsonl` | 1,000 generated benign events, seed `20260202` | none; every rule must stay silent |
 | `near-misses.jsonl` | 24 events | none; each differs from its rule in the decisive field |
 | `windows.jsonl` | 28 correlation windows (13 positive, 15 negative) across seven rules | `expect` is `match` or `no_match` |

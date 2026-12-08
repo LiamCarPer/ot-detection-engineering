@@ -5,22 +5,22 @@
     "conduit": 3,
     "correlation": 7,
     "native": 21,
-    "sigma": 34,
+    "sigma": 37,
     "stateful": 11,
     "yara": 4
   },
   "by_severity": {
     "critical": 7,
-    "high": 53,
+    "high": 55,
     "low": 3,
-    "medium": 20
+    "medium": 21
   },
   "by_signal_class": {
-    "detection": 81,
+    "detection": 84,
     "health": 2
   },
   "by_status": {
-    "experimental": 68,
+    "experimental": 71,
     "stable": 15
   },
   "catalog_version": 1,
@@ -1768,13 +1768,76 @@
       "signal_class": "detection",
       "status": "experimental",
       "title": "S7comm Command From An Unattributed Source"
+    },
+    {
+      "age_days": -9,
+      "benign_alerts": null,
+      "benign_events": null,
+      "benign_volume": null,
+      "episodes": null,
+      "expected_volume": null,
+      "has_runbook": true,
+      "health": "warn",
+      "id": "240ea8e3-3115-4f90-a8fb-f1b29ea97dc9",
+      "kind": "sigma",
+      "last_validated": "2026-12-08",
+      "owner": "Liam Carvajal",
+      "promotion_basis": null,
+      "raw_alerts": null,
+      "runbook": "docs/runbooks/dnp3-sav5-aggressive-mode.md",
+      "severity": "medium",
+      "signal_class": "detection",
+      "status": "experimental",
+      "title": "DNP3 Secure Authentication Aggressive Mode Request"
+    },
+    {
+      "age_days": -9,
+      "benign_alerts": null,
+      "benign_events": null,
+      "benign_volume": null,
+      "episodes": null,
+      "expected_volume": null,
+      "has_runbook": true,
+      "health": "warn",
+      "id": "c1462a1b-8312-4346-beba-c28aa3b0f7c6",
+      "kind": "sigma",
+      "last_validated": "2026-12-08",
+      "owner": "Liam Carvajal",
+      "promotion_basis": null,
+      "raw_alerts": null,
+      "runbook": "docs/runbooks/modbus-rtu-write.md",
+      "severity": "high",
+      "signal_class": "detection",
+      "status": "experimental",
+      "title": "Modbus RTU Write From An Unapproved Source"
+    },
+    {
+      "age_days": -9,
+      "benign_alerts": null,
+      "benign_events": null,
+      "benign_volume": null,
+      "episodes": null,
+      "expected_volume": null,
+      "has_runbook": true,
+      "health": "warn",
+      "id": "7443332a-c11c-4926-ab54-33c915976fc5",
+      "kind": "sigma",
+      "last_validated": "2026-12-08",
+      "owner": "Liam Carvajal",
+      "promotion_basis": null,
+      "raw_alerts": null,
+      "runbook": "docs/runbooks/opcua-unapproved-secure-channel.md",
+      "severity": "high",
+      "signal_class": "detection",
+      "status": "experimental",
+      "title": "OPC UA Secure Channel From An Unapproved Client"
     }
   ],
   "schema_errors": [],
   "totals": {
-    "discovered_rules": 83,
+    "discovered_rules": 86,
     "gaps": 0,
-    "rules": 83,
+    "rules": 86,
     "stable": 15,
     "stable_by_basis": {
       "attack-and-benign": 10,
@@ -1785,7 +1848,7 @@
     "stable_with_benign_volume": 13,
     "stable_with_observed_volume": 12,
     "stable_with_runbook": 15,
-    "warnings": 68,
+    "warnings": 71,
     "with_benign_volume": 13,
     "with_observed_volume": 12
   },
@@ -2129,6 +2192,21 @@
       "id": "0f2e1ff6-2399-47ad-84fd-4f0af2490df3",
       "issue": "no observed volume",
       "title": "S7comm Command From An Unattributed Source"
+    },
+    {
+      "id": "240ea8e3-3115-4f90-a8fb-f1b29ea97dc9",
+      "issue": "no observed volume",
+      "title": "DNP3 Secure Authentication Aggressive Mode Request"
+    },
+    {
+      "id": "c1462a1b-8312-4346-beba-c28aa3b0f7c6",
+      "issue": "no observed volume",
+      "title": "Modbus RTU Write From An Unapproved Source"
+    },
+    {
+      "id": "7443332a-c11c-4926-ab54-33c915976fc5",
+      "issue": "no observed volume",
+      "title": "OPC UA Secure Channel From An Unapproved Client"
     }
   ]
 }

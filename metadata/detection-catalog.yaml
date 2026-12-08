@@ -1670,3 +1670,58 @@ rules:
   runbook: docs/runbooks/s7comm-program-download.md
   last_validated: '2026-11-29'
   version: 1
+- id: 240ea8e3-3115-4f90-a8fb-f1b29ea97dc9
+  rule: rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml
+  title: DNP3 Secure Authentication Aggressive Mode Request
+  kind: sigma
+  techniques:
+  - T1692.001
+  severity: medium
+  data_source: ot_ndr/dnp3
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A planned SAv5 key change or master enrollment
+  - A vendor commissioning tool that exercises aggressive mode
+  runbook: docs/runbooks/dnp3-sav5-aggressive-mode.md
+  last_validated: '2026-12-08'
+  version: 1
+- id: c1462a1b-8312-4346-beba-c28aa3b0f7c6
+  rule: rules/sigma/ot/ot_modbus_rtu_write.yml
+  title: Modbus RTU Write From An Unapproved Source
+  kind: sigma
+  techniques:
+  - T1692.001
+  severity: high
+  data_source: ot_ndr/modbus_rtu
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A newly commissioned RTU gateway or engineering workstation not yet added to the
+    writer allowlist
+  - A gateway that attributes several serial masters to one transport address
+  runbook: docs/runbooks/modbus-rtu-write.md
+  last_validated: '2026-12-08'
+  version: 1
+- id: 7443332a-c11c-4926-ab54-33c915976fc5
+  rule: rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml
+  title: OPC UA Secure Channel From An Unapproved Client
+  kind: sigma
+  techniques:
+  - T0886
+  severity: high
+  data_source: ot_ndr/opcua
+  owner: Liam Carvajal
+  status: experimental
+  expected_volume: null
+  lab_alert_types: []
+  known_false_positives:
+  - A new OPC UA client, historian or gateway not yet added to the connector allowlist
+  - A client certificate or address change during a planned migration
+  runbook: docs/runbooks/opcua-unapproved-secure-channel.md
+  last_validated: '2026-12-08'
+  version: 1

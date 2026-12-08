@@ -79,10 +79,10 @@ make health-check
 sed -n '1,40p' deploy/evidence/health/report.md
 ```
 
-What to say: **83 rules, 15 stable, 12 with observed attack volume and 13 with
-benign input.** The other 68 are experimental and carry at least one operating
+What to say: **86 rules, 15 stable, 12 with observed attack volume and 13 with
+benign input.** The other 71 are experimental and carry at least one operating
 gap; the health gate has 0 blocking gaps. Every stable rule has a runbook and a
-validation date; the 68 experimental rules are explicitly flagged, not hidden. The catalogue joins to the lab analysis so an
+validation date; the 71 experimental rules are explicitly flagged, not hidden. The catalogue joins to the lab analysis so an
 expected volume cannot silently drift.
 
 Point at `metadata/detection-catalog.yaml` and `docs/runbooks/`.
@@ -109,7 +109,7 @@ make check
 What to say: the loop is the product: threat model → telemetry → detection →
 fixture and held-out tests → conversion → purple team → catalogue and runbooks →
 performance. The repo is explicit about the limits: generated benign data, a
-Dockerised lab, 68 experimental rules, and no production SOC.
+Dockerised lab, 71 experimental rules, and no production SOC.
 
 ## If you have ten minutes
 

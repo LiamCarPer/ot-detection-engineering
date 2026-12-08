@@ -1,0 +1,44 @@
+title: DNP3 Secure Authentication Aggressive Mode Request
+id: 240ea8e3-3115-4f90-a8fb-f1b29ea97dc9
+status: experimental
+description: |
+  Detects a DNP3 Secure Authentication v5 (SAv5) Authenticate Request
+  (function code 32) carrying an Aggressive Mode Request object (group 120,
+  variation 3). An aggressive-mode request starts a key change or session-key
+  negotiation without a prior challenge; from an unexpected master it is a
+  credential or key-management action worth review.
+
+  This is SAv5 authentication metadata, not decryption and not MAC validation.
+  The decoder exposes the first object group and variation only. It does not
+  hold session keys, verify the MAC, or prove that a later control command was
+  authenticated. See docs/PROTOCOL_COVERAGE.md for the visibility limit.
+references:
+  - https://attack.mitre.org/techniques/T1692/001/
+author: Liam Carvajal
+date: 2026-12-08
+logsource:
+  product: ot_ndr
+  service: dnp3
+detection:
+  selection_direction:
+    direction: request
+  selection_function:
+    function_code: 32
+  selection_object:
+    object_group: 120
+    object_variation: 3
+  condition: selection_direction and selection_function and selection_object
+fields:
+  - link_source
+  - link_destination
+  - function_code
+  - function_name
+  - object_group
+  - object_variation
+  - src_ip
+falsepositives:
+  - A planned SAv5 key change or master enrollment
+  - A vendor commissioning tool that exercises aggressive mode
+level: medium
+tags:
+  - attack.t1692.001

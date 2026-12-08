@@ -1,0 +1,2 @@
+# source: rules/sigma/ot/ot_modbus_rtu_write.yml
+source=ot_ndr-modbus_rtu-* | where direction="request" AND (function_code in (5, 6, 15, 16)) AND crc_status="valid" AND isnotnull(src_ip) AND NOT src_ip="172.22.0.10"

@@ -488,13 +488,19 @@
           "name": "a known inventory asset issuing an OPC UA write is attributed",
           "observed": "no_match",
           "passed": true
+        },
+        {
+          "expected": "match",
+          "name": "a serial RTU write with no transport identity is unattributed",
+          "observed": "match",
+          "passed": true
         }
       ]
     }
   ],
   "summary": {
     "rules": 11,
-    "windows": 68,
-    "windows_passed": 68
+    "windows": 69,
+    "windows_passed": 69
   }
 }

@@ -1,0 +1,3 @@
+// source: rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml
+OTTelemetry
+| where message_type =~ "OPN" and isnotempty(security_policy_uri) and isnotempty(src_ip) and (not((src_ip in~ ("172.22.0.10", "172.23.0.4", "172.23.0.20"))))

@@ -1,0 +1,37 @@
+# source: rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml
+groups:
+- name: ot_opcua_unapproved_secure_channel
+  rules:
+  - alert: OPC_UA_Secure_Channel_From_An_Unapproved_Client
+    annotations:
+      author: Liam Carvajal
+      description: 'Detects an OPC UA OpenSecureChannel (OPN) request from a client
+        that is not
+
+        an approved connector. The OPN carries the security policy URI, so this rule
+
+        sees the channel metadata even when the channel uses SignAndEncrypt. It does
+
+        not decrypt the service body, and a plaintext channel is not required: the
+
+        detection is about who opened the channel and with which policy, not about
+
+        the services that follow.
+
+
+        The connector allowlist is not the write allowlist. The engineering client
+        at
+
+        172.23.0.20 may open a secure channel, but a write from it still alerts under
+
+        ot_opcua_write_request.
+
+        '
+      summary: OPC UA Secure Channel From An Unapproved Client
+    expr: sum(count_over_time({job=~".+", service="opcua"} | logfmt | message_type=~`(?i)^OPN$`
+      and security_policy_uri!="" and src_ip!="" and src_ip!~`(?i)^172\.22\.0\.10$`
+      and src_ip!~`(?i)^172\.23\.0\.4$` and src_ip!~`(?i)^172\.23\.0\.20$` | line_format
+      "{{.src_ip}} {{.dst_ip}} {{.message_type}} {{.secure_channel_id}} {{.security_policy_uri}}
+      {{.request_id}}" [1m])) or vector(0) > 0
+    labels:
+      severity: high

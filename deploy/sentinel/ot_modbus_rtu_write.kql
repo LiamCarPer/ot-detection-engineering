@@ -1,0 +1,3 @@
+// source: rules/sigma/ot/ot_modbus_rtu_write.yml
+OTTelemetry
+| where direction =~ "request" and (function_code in~ ("5", "6", "15", "16")) and crc_status =~ "valid" and isnotempty(src_ip) and (not(src_ip =~ "172.22.0.10"))

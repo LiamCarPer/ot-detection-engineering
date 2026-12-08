@@ -1,0 +1,56 @@
+title: Modbus RTU Write From An Unapproved Source
+id: c1462a1b-8312-4346-beba-c28aa3b0f7c6
+status: experimental
+description: |
+  Detects a CRC-valid Modbus RTU write (function code 5, 6, 15 or 16) from a
+  source that is not the approved RTU writer. RTU carries no source address of
+  its own; the source is the transport endpoint or the gateway's attribution of
+  the serial master.
+
+  This rule is for RTU frames carried in TCP/PCAP or gateway captures. A
+  serial-only deployment needs a gateway that supplies src_ip; without that
+  attribution the stateful unattributed-source rule owns the frame, not this
+  rule. Only frames with a valid RTU CRC are considered, so a CRC failure or a
+  decode error does not become a write alert.
+references:
+  - https://attack.mitre.org/techniques/T1692/001/
+author: Liam Carvajal
+date: 2026-12-08
+logsource:
+  product: ot_ndr
+  service: modbus_rtu
+detection:
+  selection_direction:
+    direction: request
+  selection_function:
+    function_code:
+      - 5
+      - 6
+      - 15
+      - 16
+  selection_crc:
+    crc_status: valid
+  filter_authorized_writer:
+    src_ip: 172.22.0.10
+  filter_identified_writer:
+    src_ip|exists: true
+  condition: >-
+    selection_direction and selection_function and selection_crc
+    and filter_identified_writer and not filter_authorized_writer
+fields:
+  - src_ip
+  - dst_ip
+  - function_code
+  - function_name
+  - unit_id
+  - register
+  - quantity
+  - value
+  - crc_valid
+falsepositives:
+  - A newly commissioned RTU gateway or engineering workstation not yet added to
+    the writer allowlist
+  - A gateway that attributes several serial masters to one transport address
+level: high
+tags:
+  - attack.t1692.001

@@ -24,3 +24,11 @@
 # to address 3. It has no transport or application layer, so it produces no
 # JSON event but exercises the corrected link-function name.
 0564058b030001008f9b
+
+# Confirmed user data (link function 3, control 0x53): Authenticate Request
+# (application function 32) carrying object group 120 (Authentication),
+# variation 3 (Aggressive Mode Request), qualifier 0x06 (all objects), with an
+# 8-octet octet-string challenge body. The decoder exposes the authentication
+# object metadata only; it does not validate or decrypt the challenge, which is
+# out of scope for passive inspection.
+0564145301000300f02bc0c020780306080102030405060708aebe

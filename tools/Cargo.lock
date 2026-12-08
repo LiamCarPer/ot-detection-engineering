@@ -11,6 +11,13 @@ name = "modbus-dpi"
 version = "0.1.0"
 
 [[package]]
+name = "modbus-rtu-dpi"
+version = "0.1.0"
+dependencies = [
+ "modbus-dpi",
+]
+
+[[package]]
 name = "opcua-dpi"
 version = "0.1.0"
 

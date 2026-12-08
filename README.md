@@ -27,7 +27,7 @@ prove.
 
 ## The 90-second version
 
-- **What it detects.** 32 ATT&CK for ICS techniques across 34 single-event Sigma
+- **What it detects.** 32 ATT&CK for ICS techniques across 37 single-event Sigma
   rules, 7 correlation rules, 4 YARA rules, 21 native Suricata signatures, 11
   stateful detections and 6 baseline/conduit rules, chosen for a segmented
   water-treatment plant and mapped to a committed threat model.
@@ -72,9 +72,9 @@ severity, data source, expected volume, runbook and lifecycle status. `make
 health` refuses a rule without an entry, an entry without a rule, a technique
 mismatch, or a `stable` rule without a runbook or observed attack/benign volume.
 
-Current: **83 rules, 15 stable, 68 experimental with at least one operating gap,
+Current: **86 rules, 15 stable, 71 experimental with at least one operating gap,
 12 with observed attack volume and 13 with benign input**. The word “gap” is
-overloaded: the health gate has 0 blocking gaps, while 68 experimental rules
+overloaded: the health gate has 0 blocking gaps, while 71 experimental rules
 still need a runbook or volume history before promotion. Of the stable set, 10
 have both attack and benign evidence, 2 have attack evidence only and 3 are
 benign-only; the basis is recorded per rule.
@@ -112,20 +112,20 @@ by `tests/test_claims.py`.
 
 | Metric | Value | Scope |
 | :--- | ---: | :--- |
-| Detection content | 83 catalogued rules: 34 Sigma + 7 correlation + 4 YARA + 21 native + 11 stateful + 3 baseline + 3 conduit | Every rule is in the detection catalogue. |
+| Detection content | 86 catalogued rules: 37 Sigma + 7 correlation + 4 YARA + 21 native + 11 stateful + 3 baseline + 3 conduit | Every rule is in the detection catalogue. |
 | Emulation detection rate (MTTD run) | 100% (4 / 4 expectations) | 2026-09-13 run, two steps; the lab's `mitre_id` is cross-checked against the plan. |
 | Mean MTTD (live lab) | 2.45 s | Time from action start to first matching alert, 2026-09-13 run (`n=4`, one run). |
 | Purple-team live | **12 / 12** Sigma expectations (7 steps, 3 runs) | 2026-11-26; 0 unexpected; benign windows clean; non-process MTTD mean **2.53 s**, the process step's **125 s** is fill-cycle phase wait. |
 | Purple-team replay | 14 / 14 expectations (8 steps) | 2026-11-24 replay of the lab's `alert_type` snapshot; 0 unexpected; benign window passed; a lab alert-signal mapping test, not rule execution and not MTTD. |
-| Performance | 7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~2,800 events/s achieved at a 4,000 target with 0 drops, 20,000 saturates and drops | Release build on the recorded host; small example frames; per-frame p99, see `docs/PERFORMANCE.md`. |
+| Performance | 7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~2,400 events/s achieved at a 4,000 target with 0 drops, 20,000 saturates and drops | Release build on the recorded host; small example frames; per-frame p99, see `docs/PERFORMANCE.md`. |
 | Rule fixture agreement | precision 1.0, recall 1.0 | Rule matches against its own committed fixtures. A regression check, not field precision. |
-| Sigma single-event FPR | 0 / 1,000 (95% Wilson upper bound 0.38%) | Generated benign events across every stream the Sigma rules consume. The corpus has 37 behavioural shapes, so the binomial bound overstates effective N. |
+| Sigma single-event FPR | 0 / 1,000 (95% Wilson upper bound 0.38%) | Generated benign events across every stream the Sigma rules consume. The corpus has 39 behavioural shapes, so the binomial bound overstates effective N. |
 | All-family FPR (generated) | Sigma, baseline, conduit, native and YARA 0; correlation 0 fired but 0/7 exercised; stateful 0 fired | Same corpus plus the committed benign captures and fixtures; correlation zeros are labelled unexercised. See [`deploy/evidence/fpr/report.md`](deploy/evidence/fpr/report.md). |
 | Lab benign capture (25.45 h) | 0 Sigma/native FPs on 1,136,470 events; lab-trained baseline 0 / 1,041,580 test events | 9 of the 30 rules present at the run had input in this flow/Modbus window; the 0.5 h protocol window adds DNP3, OPC UA, S7comm and SNMP. See [`docs/BENIGN_CAPTURE.md`](docs/BENIGN_CAPTURE.md). |
 | Benign protocol window (0.5 h) | 0 Sigma/native FPs on 52,811 events; lab baseline 0 / 38,276 | 22 of the 30 rules present at the run had input, including DNP3, OPC UA, S7comm and SNMP heartbeat input (no trap event). |
 | Approved-write window (10 min) | 0 Sigma/native FPs on 12,916 events; lab baseline 0 | Approved HMI writes to HR1; the PLC does not return a benign Modbus exception. |
-| Held-out single-event recall | 62 / 62 (95% CI 0.9417–1.0) | Labeled positives authored separately from the rule fixtures. |
-| Held-out single-event precision | 62 / 62 (95% CI 0.9417–1.0) | Same positives against 1,024 held-out negatives per rule. |
+| Held-out single-event recall | 68 / 68 (95% CI 0.9465–1.0) | Labeled positives authored separately from the rule fixtures. |
+| Held-out single-event precision | 68 / 68 (95% CI 0.9465–1.0) | Same positives against 1,024 held-out negatives per rule. |
 | Held-out correlation recall | 13 / 13 positive windows (95% CI 0.7719–1.0) | Window-level across seven correlation rules. |
 | Held-out YARA recall | 8 / 8 artifacts (95% CI 0.676–1.0) | Two labeled artifacts per rule against eight shared negatives. |
 
@@ -234,7 +234,7 @@ through the same matcher as the rule tests. The results are in
   actuator.
 - **The benign corpus is generated.** The Sigma single-event claim is `0/1,000`
   with a 95% Wilson upper bound of **0.38%**, not "0.0 FPR". The corpus cycles
-  37 behavioural shapes, so the interval overstates the effective sample size.
+  39 behavioural shapes, so the interval overstates the effective sample size.
   Behaviour-baseline, conduit, correlation and stateful rules are measured on
   the same corpus in [`deploy/evidence/fpr/report.md`](deploy/evidence/fpr/report.md); they are not
   included in the Sigma-only bound.
@@ -248,6 +248,8 @@ The detailed limits are in [docs/SCOPE.md](docs/SCOPE.md), and every claim is in
 
 ## Further reading
 
+- [Protocol coverage](docs/PROTOCOL_COVERAGE.md) — what is decoded, what is scoped out, and why.
+- [Host and identity telemetry](docs/HOST_IDENTITY.md) — the contracts and the live-evidence gap.
 - [Plant threat model](docs/PLANT_THREAT_MODEL.md) — zones, adversary paths and the owner gaps.
 - [ATT&CK mapping notes](docs/ATTACK_MAPPING.md) — the tags that need a written justification.
 - [Purple team](docs/PURPLE_TEAM.md) — coverage, MTTD and the lab-only gaps.

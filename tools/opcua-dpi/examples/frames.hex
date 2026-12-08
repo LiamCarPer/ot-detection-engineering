@@ -17,3 +17,10 @@
 # MSG carrying a BrowseRequest (service NodeId 527, four-byte encoding):
 # address-space discovery.
 4D534746200000000100000001000000020000000400000001000F0201000000
+
+# OPN (OpenSecureChannel) with SecurityPolicy SignAndEncrypt. A real policy URI
+# names the algorithm suite; here the field is the literal "SignAndEncrypt" so
+# the committed example pins the metadata the decoder must expose. The sender
+# certificate and receiver thumbprint are placeholder byte strings, and the body
+# is empty because an encrypted service cannot be inspected passively.
+4F504E464A000000010000000E0000005369676E416E64456E637279707408000000010203040506070814000000A0A1A2A3A4A5A6A7A8A9AAABACADAEAEB0B1B2B30100000001000000

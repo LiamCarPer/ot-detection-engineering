@@ -5,6 +5,7 @@
     "services": [
       "dnp3",
       "modbus",
+      "modbus_rtu",
       "opcua",
       "s7comm"
     ]

@@ -1,0 +1,18 @@
+[package]
+name = "modbus-rtu-dpi"
+version = "0.1.0"
+edition = "2021"
+description = "Modbus RTU deep packet inspection: validate the CRC-16/Modbus frame and emit normalized OT detection events."
+license = "MIT"
+repository = "https://github.com/LiamCarPer/ot-detection-engineering"
+
+[lib]
+name = "modbus_rtu_dpi"
+path = "src/lib.rs"
+
+[[bin]]
+name = "modbus-rtu-dpi"
+path = "src/main.rs"
+
+[dependencies]
+modbus-dpi = { path = "../modbus-dpi" }

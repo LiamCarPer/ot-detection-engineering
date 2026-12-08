@@ -155,8 +155,8 @@ def test_drift_needs_the_consecutive_sample_count() -> None:
             "tank_level_pct": value,
         }
 
-    assert match_stateful(rule, [event(0, 95), event(1, 96)]) is False
-    assert match_stateful(rule, [event(0, 95), event(1, 96), event(2, 97)]) is True
+    assert match_stateful(rule, [event(0, 98), event(1, 99)]) is False
+    assert match_stateful(rule, [event(0, 98), event(1, 99), event(2, 100)]) is True
 
 
 def test_committed_evidence_is_current() -> None:

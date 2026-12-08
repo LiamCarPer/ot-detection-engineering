@@ -73,6 +73,7 @@ allowlists:
   used_by:
     sigma:
     - rules/sigma/ot/ot_modbus_coil_write.yml (filter_authorized_writer)
+    - rules/sigma/ot/ot_modbus_rtu_write.yml (filter_authorized_writer)
     - rules/sigma/ot/ot_modbus_unauthorized_write.yml (filter_authorized_writer)
     native:
     - rules/native/suricata/modbus_dpi.rules (sid:9000001)
@@ -93,6 +94,29 @@ allowlists:
     native:
     - rules/native/suricata/opcua_dpi.rules (sid:9000008)
     - rules/native/suricata/opcua_dpi.rules (sid:9000009)
+- name: opcua_approved_secure_channels
+  purpose: 'Clients allowed to open an OPC UA secure channel without an unapproved-channel
+    alert. This is a channel allowlist, not a write allowlist: the engineering client
+    may connect, but its writes still alert.'
+  services:
+  - opcua
+  members:
+  - ip: 172.22.0.10
+    role: hmi
+    zone: supervisory
+    criticality: high
+  - ip: 172.23.0.4
+    role: ews
+    zone: ops
+    criticality: high
+  - ip: 172.23.0.20
+    role: insider_engineering_client
+    zone: ops
+    criticality: high
+  used_by:
+    sigma:
+    - rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml (filter_authorized_connectors)
+    native: []
 - name: opcua_approved_writers
   purpose: Clients allowed to write node values over OPC UA. The HMI and the EWS are
     the interactive clients; the engineering client's OPC UA use is the malicious-insider

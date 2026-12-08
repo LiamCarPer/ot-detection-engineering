@@ -62,3 +62,15 @@ windows:
         src_ip: 172.23.0.4
         dst_ip: 172.21.0.51
         opcua_service: WriteRequest
+
+  - name: a serial RTU write with no transport identity is unattributed
+    expect: match
+    events:
+      - timestamp: "2026-11-29T14:50:00Z"
+        product: ot_ndr
+        service: modbus_rtu
+        direction: request
+        unit_id: 9
+        function_code: 6
+        register: 1024
+        crc_valid: true

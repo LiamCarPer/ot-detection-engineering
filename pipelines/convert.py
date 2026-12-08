@@ -106,6 +106,10 @@ class OtLogQLBackend(LogQLBackend):
     distinguish absent from empty must not rely on the Loki artifact alone.
     """
 
+    # LogQL has no boolean type: parsed JSON booleans are labels with the
+    # strings "true"/"false". Render a Sigma boolean as the matching literal.
+    bool_values = {True: "true", False: "false"}
+
     def convert_condition_field_eq_val_exists(self, cond, state):
         self.set_expression_templates(False)
         if cond.value:

@@ -1,0 +1,65 @@
+cases:
+  - name: unapproved OPN with SignAndEncrypt
+    expect: match
+    event:
+      product: ot_ndr
+      service: opcua
+      timestamp: "2026-12-08T08:30:00Z"
+      message_type: OPN
+      chunk_type: F
+      src_ip: 172.24.0.10
+      secure_channel_id: 2
+      security_policy_uri: http://opcfoundation.org/UA/SecurityPolicy#Basic256Sha256
+      request_id: 1
+
+  - name: the approved engineering client opens a channel
+    expect: no_match
+    event:
+      product: ot_ndr
+      service: opcua
+      timestamp: "2026-12-08T08:30:05Z"
+      message_type: OPN
+      chunk_type: F
+      src_ip: 172.23.0.20
+      secure_channel_id: 3
+      security_policy_uri: http://opcfoundation.org/UA/SecurityPolicy#Basic256Sha256
+      request_id: 2
+
+  - name: an OPN without a source identity is not attributed
+    expect: no_match
+    event:
+      product: ot_ndr
+      service: opcua
+      timestamp: "2026-12-08T08:30:10Z"
+      message_type: OPN
+      chunk_type: F
+      secure_channel_id: 4
+      security_policy_uri: None
+      request_id: 3
+
+  - name: a write on an established channel is not an OPN
+    expect: no_match
+    event:
+      product: ot_ndr
+      service: opcua
+      timestamp: "2026-12-08T08:30:15Z"
+      message_type: MSG
+      chunk_type: F
+      src_ip: 172.24.0.10
+      secure_channel_id: 2
+      request_id: 4
+      service_id: 673
+      opcua_service: WriteRequest
+      direction: request
+
+  - name: an OPN with no security policy is not a channel decision
+    expect: no_match
+    event:
+      product: ot_ndr
+      service: opcua
+      timestamp: "2026-12-08T08:30:20Z"
+      message_type: OPN
+      chunk_type: F
+      src_ip: 172.24.0.10
+      secure_channel_id: 5
+      request_id: 5

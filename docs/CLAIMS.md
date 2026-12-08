@@ -23,12 +23,12 @@ not current and must not be used.
 | Figure | Current value |
 | :-- | :-- |
 | ATT&CK for ICS coverage | **32 / 97 techniques (33.0%)** tagged, **32 validated**, **10 live-lab proven** |
-| Detection content | **34 Sigma + 7 correlation + 4 YARA + 21 native + 11 stateful**, plus 3 baseline + 3 conduit = 83 catalogued rules |
+| Detection content | **37 Sigma + 7 correlation + 4 YARA + 21 native + 11 stateful**, plus 3 baseline + 3 conduit = 86 catalogued rules |
 | Benign baseline (generated) | **Sigma single-event: 0 / 1,000 generated events**, 95% Wilson upper bound **0.38%**; all-family report in `deploy/evidence/fpr/report.md` |
 | Lab benign capture | **25.45 h, 1,136,470 events, 0 Sigma/native FPs** from the 9 / 30 rules present at the run with input; lab-trained baseline **0 / 1,041,580**; a 10-minute sample PCAP is committed |
 | Benign protocol window | **0.5 h, 52,811 events, 0 Sigma/native FPs**; **22 / 30** rules present at the run had input, including DNP3, OPC UA, S7comm and SNMP heartbeat input; no SNMP trap event occurred. Lab-trained baseline **0 / 38,276** |
 | Approved-write window | **10 min, 12,916 events, 0 Sigma/native FPs**; approved HMI writes to HR1 do not fire the writer rules; the PLC does not produce a benign Modbus exception. Lab-trained baseline **0** |
-| Held-out single-event | **62 / 62** positives (28 rules × 2, six × 1), **0** false positives over 1,024 shared negatives evaluated by each rule |
+| Held-out single-event | **68 / 68** positives (31 rules × 2, six × 1), **0** false positives over 1,024 shared negatives evaluated by each rule |
 | Held-out correlation | **13 / 13** positive windows, **0** false positives over 15 negative windows |
 | Held-out YARA | **8 / 8** artifacts, **0** false positives over 8 shared negatives |
 | Purple team (MTTD run) | **4 / 4** expectations, mean MTTD **2.45 s** (`n=4`, one run) |
@@ -37,11 +37,11 @@ not current and must not be used.
 | Suppression | **151 alerts → 21 notifications (86.09%)** under the five-label grouping model; C2/C3/C4/C5 preserved |
 | Sensor health | **Detection Service Stopped firing live** in the lab ruler |
 | Alert-flood case study | **151 alerts → 24 episodes → 5 operational events** |
-| Detection catalogue | **83 rules, 15 stable, 68 experimental, 12 with observed attack volume, 13 with benign input, 0 blocking gaps** |
+| Detection catalogue | **86 rules, 15 stable, 71 experimental, 12 with observed attack volume, 13 with benign input, 0 blocking gaps** |
 | Simulated SOC queue | **151 alerts → 24 tickets; MTTA mean 6.58 h** (median 6.89 h, p95 11.46 h), MTTR mean 7.17 h, **22 MTTA / 5 MTTR / 27 total SLA breaches** under a one-analyst model; deterministic simulation, not observed analyst action |
-| Performance | **7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~2,800 events/s achieved at a 4,000 target, 0 drops** on the recorded host |
-| Engine parity | **30 / 30 single-event rules at the run** execute in Splunk Free, OpenSearch PPL and Kusto and return exactly the matcher's event set; four rules added later are not parity-covered |
-| Detection allowlists | **7 sets generated from the asset inventory**; every Sigma filter and native exclusion is bound to one |
+| Performance | **7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~2,400 events/s achieved at a 4,000 target, 0 drops** on the recorded host |
+| Engine parity | **30 / 30 single-event rules at the run** execute in Splunk Free, OpenSearch PPL and Kusto and return exactly the matcher's event set; seven rules added later are not parity-covered |
+| Detection allowlists | **8 sets generated from the asset inventory**; every Sigma filter and native exclusion is bound to one |
 | Process safety | **Independent mass balance catches an unsafe command through a 60% spoofed level** where a shadow monitor does not |
 | Lab proof | **One command** runs the live health, live rules, live purple, engine parity and benign capture, and refuses to attack a running capture |
 | Test suite | The count is not a quality claim; see the CI run |
@@ -76,7 +76,7 @@ not current and must not be used.
 | The benign baseline is deterministic and reproducible | Verified | `metrics/baseline/` | `tests/test_baseline_corpus.py` |
 | The benign baseline is 0 / 1,000 for the single-event Sigma family, with a 95% Wilson upper bound of 0.38% | Verified (modelled) | `metrics/baseline/README.md`, `deploy/evidence/fpr/report.md` | `make fpr` |
 | Every detection family is measured on the benign corpus: baseline, conduit, correlation, stateful, native and YARA are silent | Verified (modelled) | `deploy/evidence/fpr/report.md` | `make fpr-check` |
-| Held-out single-event precision and recall are 62 / 62 with 0 false positives over 1,024 shared negatives evaluated by each rule | Verified (authored/generated set) | `metrics/heldout/README.md` | `make metrics`, `tests/test_heldout.py` |
+| Held-out single-event precision and recall are 68 / 68 with 0 false positives over 1,024 shared negatives evaluated by each rule | Verified (authored/generated set) | `metrics/heldout/README.md` | `make metrics`, `tests/test_heldout.py` |
 | Held-out correlation recall is 13 / 13 positive windows with 0 false positives over 15 negatives | Verified (authored set) | `metrics/heldout/README.md` | `make metrics`, `tests/test_heldout.py` |
 | Held-out YARA recall is 8 / 8 artifacts with 0 false positives over 8 shared negatives | Verified (authored set) | `metrics/heldout/README.md` | `make metrics`, `tests/test_heldout.py` |
 | No held-out event duplicates a rule fixture | Verified | `tests/test_heldout.py` | `make test` |
@@ -122,9 +122,10 @@ These are deliberately not claimed. They are also listed in
 | Production triage / MTTA | The queue model is deterministic and uses documented service-time assumptions; it is not observed analyst action. It shows queue shape, not human performance. |
 | MTTD on the replay | The 2026-11-24 snapshot has alert timestamps but not action start timestamps; MTTD comes from the 2026-09-13 run and the 2026-11-26 live run. |
 | C2-beacon and OT-port-scan coverage | The lab emits those alerts, but the repository has no matching rule; they are not scored in the purple plan. HMI login failure and its burst now have rules. |
+| Protocol breadth | S7comm Plus, PROFINET, EtherNet/IP and IEC 61850 have no decoder, fixture or rule. Modbus RTU and DNP3 SAv5 are fixture/decoder-proven, not live-proven; OPC UA SignAndEncrypt exposes OPN metadata only. See `docs/PROTOCOL_COVERAGE.md`. |
 | Lab-capture protocol coverage | The 25.45-hour window contains Modbus reads and flows. The 0.5-hour protocol window adds DNP3/OPC UA/S7/SNMP input; Modbus writes and the three SNMP event types are still unexercised. The rules with no input are named in `docs/BENIGN_CAPTURE.md`; the 25-hour run predates the four unattributed rules. |
 | Baseline portability | The committed baseline is learned from the generated seed and flags every lab asset and pair as new. The lab result uses a baseline trained on the first two hours; a deployment must learn its own baseline. |
-| Operational maturity of most rules | 68 of 83 rules are `experimental`; 15 are stable with runbooks, 12 have observed attack volume and 13 have benign input. |
+| Operational maturity of most rules | 71 of 86 rules are `experimental`; 15 are stable with runbooks, 12 have observed attack volume and 13 have benign input. |
 | Production-scale performance | The benchmark is a desktop with small example frames and no pcap sensor replay. The bounded-queue matcher load covers 4,000/20,000 EPS; a production sensor and restart are still untested. |
 
 ## How to audit this file

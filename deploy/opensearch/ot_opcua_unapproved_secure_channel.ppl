@@ -1,0 +1,2 @@
+# source: rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml
+source=ot_ndr-opcua-* | where message_type="OPN" AND isnotnull(security_policy_uri) AND isnotnull(src_ip) AND NOT (src_ip in ("172.22.0.10", "172.23.0.4", "172.23.0.20"))

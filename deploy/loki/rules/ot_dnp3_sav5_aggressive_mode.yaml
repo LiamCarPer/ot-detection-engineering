@@ -1,0 +1,34 @@
+# source: rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml
+groups:
+- name: ot_dnp3_sav5_aggressive_mode
+  rules:
+  - alert: DNP3_Secure_Authentication_Aggressive_Mode_Request
+    annotations:
+      author: Liam Carvajal
+      description: 'Detects a DNP3 Secure Authentication v5 (SAv5) Authenticate Request
+
+        (function code 32) carrying an Aggressive Mode Request object (group 120,
+
+        variation 3). An aggressive-mode request starts a key change or session-key
+
+        negotiation without a prior challenge; from an unexpected master it is a
+
+        credential or key-management action worth review.
+
+
+        This is SAv5 authentication metadata, not decryption and not MAC validation.
+
+        The decoder exposes the first object group and variation only. It does not
+
+        hold session keys, verify the MAC, or prove that a later control command was
+
+        authenticated. See docs/PROTOCOL_COVERAGE.md for the visibility limit.
+
+        '
+      summary: DNP3 Secure Authentication Aggressive Mode Request
+    expr: sum(count_over_time({job=~".+", service="dnp3"} | logfmt | direction=~`(?i)^request$`
+      and function_code=32 and object_group=120 and object_variation=3 | line_format
+      "{{.link_source}} {{.link_destination}} {{.function_code}} {{.function_name}}
+      {{.object_group}} {{.object_variation}} {{.src_ip}}" [1m])) or vector(0) > 0
+    labels:
+      severity: medium

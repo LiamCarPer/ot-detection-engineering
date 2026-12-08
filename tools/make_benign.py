@@ -116,6 +116,30 @@ def _templates() -> list[dict[str, Any]]:
             "unit_id": 1,
         },
         {
+            **{"product": "ot_ndr", "service": "modbus_rtu"},
+            "direction": "request",
+            "function_code": 3,
+            "src_ip": "172.22.0.10",
+            "dst_ip": "172.21.0.10",
+            "unit_id": 1,
+            "register": 0,
+            "quantity": 10,
+            "crc_valid": True,
+            "crc_status": "valid",
+        },
+        {
+            **{"product": "ot_ndr", "service": "modbus_rtu"},
+            "direction": "request",
+            "function_code": 6,
+            "src_ip": "172.22.0.10",
+            "dst_ip": "172.21.0.10",
+            "unit_id": 1,
+            "register": 1024,
+            "value": 1,
+            "crc_valid": True,
+            "crc_status": "valid",
+        },
+        {
             **dnp3,
             "direction": "request",
             "function_code": 1,
@@ -493,6 +517,19 @@ def _vary(event: dict[str, Any], rng: random.Random) -> dict[str, Any]:
                 varied["dst_ip"] = rng.choice(
                     ["172.21.0.10", "172.21.0.11", "172.21.0.12"]
                 )
+    elif service == "modbus_rtu":
+        varied["unit_id"] = rng.choice([1, 2])
+        if direction == "request":
+            if varied.get("function_code") in (6, 16):
+                varied["register"] = rng.randint(100, 3_899)
+                if "value" in varied:
+                    varied["value"] = rng.randint(0, 1)
+            else:
+                varied["register"] = rng.randint(0, 999)
+            varied["src_ip"] = "172.22.0.10"
+            varied["dst_ip"] = rng.choice(["172.21.0.10", "172.21.0.11"])
+            varied["crc_valid"] = True
+            varied["crc_status"] = "valid"
     elif service == "dnp3":
         if direction == "request":
             varied["link_source"] = rng.choice([1, 2])

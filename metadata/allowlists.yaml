@@ -26,6 +26,7 @@ allowlists:
       sigma:
         - rules/sigma/ot/ot_modbus_unauthorized_write.yml
         - rules/sigma/ot/ot_modbus_coil_write.yml
+        - rules/sigma/ot/ot_modbus_rtu_write.yml
       native: [9000001, 9000002]
 
   - name: modbus_approved_block_readers
@@ -101,6 +102,22 @@ allowlists:
     detection:
       sigma: []
       native: [9000008, 9000009]
+
+  - name: opcua_approved_secure_channels
+    purpose: >-
+      Clients allowed to open an OPC UA secure channel without an
+      unapproved-channel alert. This is a channel allowlist, not a write
+      allowlist: the engineering client may connect, but its writes still alert.
+    roles: [hmi, ews, insider_engineering_client]
+    members:
+      - 172.22.0.10
+      - 172.23.0.4
+      - 172.23.0.20
+    services: [opcua]
+    detection:
+      sigma:
+        - rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml
+      native: []
 
   - name: s7comm_approved_clients
     purpose: >-

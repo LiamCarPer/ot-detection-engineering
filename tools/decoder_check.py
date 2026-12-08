@@ -43,6 +43,7 @@ EVIDENCE_PATH = EVIDENCE_DIR / "summary.json"
 DECODERS: dict[str, str] = {
     "dnp3": "dnp3-dpi",
     "modbus": "modbus-dpi",
+    "modbus_rtu": "modbus-rtu-dpi",
     "s7comm": "s7comm-dpi",
     "opcua": "opcua-dpi",
 }
@@ -54,6 +55,9 @@ DECODERS: dict[str, str] = {
 # addresses and needs no IP envelope.
 SOURCE_IP: dict[str, str] = {
     "modbus": "172.22.0.10",
+    # The RTU proof is deliberately attributed to an unapproved source so the
+    # writer rule, not just the decoder, is exercised.
+    "modbus_rtu": "172.24.0.10",
     "opcua": "172.23.0.20",
     "s7comm": "172.23.0.20",
 }

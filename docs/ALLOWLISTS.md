@@ -22,6 +22,7 @@ criticality for review and for the site's firewall or EDR.
 | `dnp3_approved_masters` | Engineering client | A second master is a rogue-master finding |
 | `opcua_approved_writers` | HMI, EWS | Interactive OPC UA clients; the engineering client's OPC UA use is the insider path |
 | `opcua_approved_connectors` | Engineering client | Allowed to open a channel, not to write |
+| `opcua_approved_secure_channels` | HMI, EWS, engineering client | Channel allowlist for the OPC UA OPN rule; writes are still separate |
 | `s7comm_approved_clients` | Engineering client | Connection allowlist; downloads still go to the change window |
 
 ## What the check enforces

@@ -3,8 +3,8 @@
     "techniques_total": 97,
     "techniques_covered": 32,
     "coverage_pct": 33.0,
-    "rules_total": 83,
-    "techniques_validated": 32,
+    "rules_total": 86,
+    "techniques_validated": 0,
     "techniques_live": 10
   },
   "rule_validation": {
@@ -39,6 +39,17 @@
         "fn": 0,
         "fp": 0,
         "tn": 2,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "rule": "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+        "title": "DNP3 Secure Authentication Aggressive Mode Request",
+        "correlation": false,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 3,
         "precision": 1.0,
         "recall": 1.0
       },
@@ -285,6 +296,17 @@
         "recall": 1.0
       },
       {
+        "rule": "rules/sigma/ot/ot_modbus_rtu_write.yml",
+        "title": "Modbus RTU Write From An Unapproved Source",
+        "correlation": false,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
         "rule": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
         "title": "Modbus Write From An Unattributed Source",
         "correlation": false,
@@ -336,6 +358,17 @@
         "fn": 0,
         "fp": 0,
         "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      {
+        "rule": "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+        "title": "OPC UA Secure Channel From An Unapproved Client",
+        "correlation": false,
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4,
         "precision": 1.0,
         "recall": 1.0
       },
@@ -462,10 +495,10 @@
       }
     ],
     "aggregate": {
-      "tp": 64,
+      "tp": 67,
       "fn": 0,
       "fp": 0,
-      "tn": 123,
+      "tn": 134,
       "precision": 1.0,
       "recall": 1.0,
       "false_positive_rate": 0.0
@@ -483,8 +516,8 @@
   },
   "heldout": {
     "single_event": {
-      "rules_total": 34,
-      "positives_total": 62,
+      "rules_total": 37,
+      "positives_total": 68,
       "negatives_total": 1024,
       "per_rule": [
         {
@@ -540,6 +573,31 @@
         {
           "rule": "rules/sigma/ot/ot_dnp3_restart_command.yml",
           "title": "DNP3 Cold Or Warm Restart Command",
+          "positives": 2,
+          "negatives": 1024,
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1024,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.0037
+          ]
+        },
+        {
+          "rule": "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+          "title": "DNP3 Secure Authentication Aggressive Mode Request",
           "positives": 2,
           "negatives": 1024,
           "tp": 2,
@@ -963,6 +1021,31 @@
           ]
         },
         {
+          "rule": "rules/sigma/ot/ot_modbus_rtu_write.yml",
+          "title": "Modbus RTU Write From An Unapproved Source",
+          "positives": 2,
+          "negatives": 1024,
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1024,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.0037
+          ]
+        },
+        {
           "rule": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
           "title": "Modbus Write From An Unattributed Source",
           "positives": 2,
@@ -1040,6 +1123,31 @@
         {
           "rule": "rules/sigma/ot/ot_opcua_method_call.yml",
           "title": "OPC UA Method Call Request",
+          "positives": 2,
+          "negatives": 1024,
+          "tp": 2,
+          "fn": 0,
+          "fp": 0,
+          "tn": 1024,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "recall": 1.0,
+          "recall_ci95": [
+            0.3424,
+            1.0
+          ],
+          "false_positive_rate": 0.0,
+          "false_positive_rate_ci95": [
+            0.0,
+            0.0037
+          ]
+        },
+        {
+          "rule": "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+          "title": "OPC UA Secure Channel From An Unapproved Client",
           "positives": 2,
           "negatives": 1024,
           "tp": 2,
@@ -1339,18 +1447,18 @@
         }
       ],
       "aggregate": {
-        "tp": 62,
+        "tp": 68,
         "fn": 0,
         "fp": 0,
-        "tn": 34816,
+        "tn": 37888,
         "precision": 1.0,
         "precision_ci95": [
-          0.9417,
+          0.9465,
           1.0
         ],
         "recall": 1.0,
         "recall_ci95": [
-          0.9417,
+          0.9465,
           1.0
         ],
         "false_positive_rate": 0.0,

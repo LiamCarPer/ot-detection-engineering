@@ -1,0 +1,40 @@
+# source: rules/sigma/ot/ot_modbus_rtu_write.yml
+groups:
+- name: ot_modbus_rtu_write
+  rules:
+  - alert: Modbus_RTU_Write_From_An_Unapproved_Source
+    annotations:
+      author: Liam Carvajal
+      description: 'Detects a CRC-valid Modbus RTU write (function code 5, 6, 15 or
+        16) from a
+
+        source that is not the approved RTU writer. RTU carries no source address
+        of
+
+        its own; the source is the transport endpoint or the gateway''s attribution
+        of
+
+        the serial master.
+
+
+        This rule is for RTU frames carried in TCP/PCAP or gateway captures. A
+
+        serial-only deployment needs a gateway that supplies src_ip; without that
+
+        attribution the stateful unattributed-source rule owns the frame, not this
+
+        rule. Only frames with a valid RTU CRC are considered, so a CRC failure or
+        a
+
+        decode error does not become a write alert.
+
+        '
+      summary: Modbus RTU Write From An Unapproved Source
+    expr: sum(count_over_time({job=~".+", service="modbus_rtu"} | logfmt | direction=~`(?i)^request$`
+      and (function_code=5 or function_code=6 or function_code=15 or function_code=16)
+      and crc_status=~`(?i)^valid$` and src_ip!="" and src_ip!~`(?i)^172\.22\.0\.10$`
+      | line_format "{{.src_ip}} {{.dst_ip}} {{.function_code}} {{.function_name}}
+      {{.unit_id}} {{.register}} {{.quantity}} {{.value}} {{.crc_valid}}" [1m])) or
+      vector(0) > 0
+    labels:
+      severity: high

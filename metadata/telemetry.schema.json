@@ -30,6 +30,7 @@
     "service": {
       "enum": [
         "modbus",
+        "modbus_rtu",
         "dnp3",
         "s7comm",
         "opcua",
@@ -216,7 +217,10 @@
     },
     "inlet_valve": {
       "type": "integer",
-      "enum": [0, 1]
+      "enum": [
+        0,
+        1
+      ]
     },
     "inlet_flow": {
       "type": "number"
@@ -339,7 +343,10 @@
     },
     "initiated": {
       "type": "string",
-      "enum": ["true", "false"]
+      "enum": [
+        "true",
+        "false"
+      ]
     },
     "request": {
       "type": "string"
@@ -355,6 +362,20 @@
     },
     "plc": {
       "type": "string"
+    },
+    "transport": {
+      "enum": [
+        "rtu"
+      ]
+    },
+    "crc_valid": {
+      "type": "boolean"
+    },
+    "crc_status": {
+      "enum": [
+        "valid",
+        "invalid"
+      ]
     }
   },
   "additionalProperties": false

@@ -97,13 +97,13 @@ every single-event Sigma rule, with a bounded queue.
 
 | Target | Achieved | Drops | p99 | Max queue |
 | ---: | ---: | ---: | ---: | ---: |
-| 4,000 events/s | **~2,822 events/s achieved** | 0 | ~2.24 s | 5,869 |
-| 20,000 events/s | ~2,814 events/s | ~77,656 (77.7%) | ~3.94 s | 10,000 |
+| 4,000 events/s | **~2,383 events/s achieved** | 0 | ~3.54 s | 8,585 |
+| 20,000 events/s | ~2,356 events/s | ~75,119 (75.1%) | ~5.04 s | 10,000 |
 
-At a 4,000 EPS target the producer achieves ~2,822 EPS with no drops; the
+At a 4,000 EPS target the producer achieves ~2,383 EPS with no drops; the
 Python producer loop, not the bounded queue, is the limit at this rate. At
 20,000 EPS the consumer saturates, the queue fills, and the producer drops
-~77.7% rather than growing without bound. This is a single-process Python
+~75.1% rather than growing without bound. This is a single-process Python
 matcher on the real Modbus+flow corpus, not a production sensor or a pcap
 replay.
 

@@ -98,12 +98,16 @@ EXPECTED_DECODER_RULES: dict[str, set[str]] = {
     "dnp3": {
         "DNP3 Cold Or Warm Restart Command",
         "DNP3 Control Operation From Unauthorized Master",
+        "DNP3 Secure Authentication Aggressive Mode Request",
         "DNP3 Unsolicited Responses Disabled",
     },
     "modbus": {
         "Modbus Device Identification Scan",
         "Modbus Exception Response",
         "Modbus Write To Safety Critical Parameter Register",
+    },
+    "modbus_rtu": {
+        "Modbus RTU Write From An Unapproved Source",
     },
     "s7comm": {
         "S7comm PLC Control Or Stop",

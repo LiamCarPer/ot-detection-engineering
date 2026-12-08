@@ -5,8 +5,8 @@
     "negatives": 1000,
     "positives": 54,
     "positives_at_run": 54,
-    "current_positives": 62,
-    "coverage_note": "The parity run used 54 held-out positives. Eight positives for the four unattributed-command rules were added on 2026-11-29 and are not parity-covered; those rules are fixture- and converter-proven only. The parity engines were removed after the disk-cleanup incident."
+    "current_positives": 68,
+    "coverage_note": "The parity run used 54 held-out positives. Fourteen positives for seven rules added after the run (2026-11-29 and 2026-12-08) are not parity-covered; those rules are fixture-, held-out- and decoder-proven only. The parity engines were removed after the disk-cleanup incident."
   },
   "engines": {
     "kusto": "Kusto 2026.11.22.1236-2647-5eeef1d-master at http://127.0.0.1:18080 table OTTelemetry",
@@ -1015,6 +1015,9 @@
     "rules/sigma/ot/ot_dnp3_unattributed_control.yml": "added 2026-11-29; parity engines unavailable after disk cleanup; fixture and converter-proven only",
     "rules/sigma/ot/ot_modbus_unattributed_write.yml": "added 2026-11-29; parity engines unavailable after disk cleanup; fixture and converter-proven only",
     "rules/sigma/ot/ot_opcua_unattributed_command.yml": "added 2026-11-29; parity engines unavailable after disk cleanup; fixture and converter-proven only",
-    "rules/sigma/ot/ot_s7comm_unattributed_command.yml": "added 2026-11-29; parity engines unavailable after disk cleanup; fixture and converter-proven only"
+    "rules/sigma/ot/ot_s7comm_unattributed_command.yml": "added 2026-11-29; parity engines unavailable after disk cleanup; fixture and converter-proven only",
+    "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml": "added 2026-12-08; parity engines unavailable; fixture, held-out and decoder-proven only",
+    "rules/sigma/ot/ot_modbus_rtu_write.yml": "added 2026-12-08; parity engines unavailable; fixture, held-out and decoder-proven only",
+    "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml": "added 2026-12-08; parity engines unavailable; fixture, held-out and decoder-proven only"
   }
 }

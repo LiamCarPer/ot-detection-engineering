@@ -34,7 +34,7 @@ recorded run against that lab.
 - **The benign baseline is generated, not harvested.** It is 1,000 deterministic
   events from `tools/make_benign.py` (seed `20260101`). The Sigma single-event
   claim is `0/1,000` with a 95% Wilson upper bound of **0.38%**, not "0.0 FPR".
-  The corpus cycles 37 behavioural shapes, so the binomial interval over 1,000
+  The corpus cycles 39 behavioural shapes, so the binomial interval over 1,000
   rows overstates the effective sample size. Behaviour-baseline, conduit,
   correlation and stateful rules are measured separately in
   [`deploy/evidence/fpr/report.md`](../deploy/evidence/fpr/report.md); that report, not the Sigma
@@ -85,6 +85,10 @@ Neither run exercises every rule.
   health report. None has field precision or a production baseline.
 
 ## Protocol and platform limits
+
+The full protocol matrix, including what is decoded, what has a rule and what is
+explicitly out of scope, is in [`docs/PROTOCOL_COVERAGE.md`](PROTOCOL_COVERAGE.md).
+Host and identity coverage is in [`docs/HOST_IDENTITY.md`](HOST_IDENTITY.md).
 
 - The S7comm decoder handles classic S7comm only, not S7comm Plus.
 - OPC UA service bodies are visible only on unencrypted channels (`None`/`Sign`,

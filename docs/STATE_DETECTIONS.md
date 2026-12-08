@@ -221,7 +221,7 @@ make stateful-check                     # the CI gate
 ```
 
 The evidence is committed at `deploy/evidence/stateful/summary.json`. It records
-the eleven rules, 68 labeled windows, the three change windows, and whether both
+the eleven rules, 69 labeled windows, the three change windows, and whether both
 baselines are current.
 
 ## What this proves and does not

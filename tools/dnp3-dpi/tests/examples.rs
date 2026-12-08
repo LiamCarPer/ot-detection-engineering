@@ -70,3 +70,23 @@ fn example_frames_exercise_the_corrected_paths() {
     assert_eq!(cold_restart.object_group, None);
     assert_eq!(cold_restart.link_function_name, "UNCONFIRMED_USER_DATA");
 }
+
+#[test]
+fn example_frames_include_a_secure_authentication_request() {
+    let event = example_events()
+        .into_iter()
+        .find(|event| event.function_code == 32)
+        .expect("Authenticate Request example");
+    assert_eq!(event.function_name, "Authenticate Request");
+    assert_eq!(event.direction, dnp3_dpi::Direction::Request);
+    assert_eq!(event.link_function_name, "CONFIRMED_USER_DATA");
+    assert_eq!(event.object_group, Some(120));
+    assert_eq!(event.object_variation, Some(3));
+    assert_eq!(event.object_qualifier, Some(0x06));
+
+    let json = event.to_json();
+    assert!(json.contains("\"function_code\":32"));
+    assert!(json.contains("\"function_name\":\"Authenticate Request\""));
+    assert!(json.contains("\"object_group\":120"));
+    assert!(json.contains("\"object_variation\":3"));
+}

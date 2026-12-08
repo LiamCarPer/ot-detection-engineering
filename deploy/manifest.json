@@ -25,6 +25,12 @@
       "backend": "loki"
     },
     {
+      "source": "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+      "source_sha256": "e3b03e6d3f894fe417d8ca37e148e412eb63d879d6b0c51b9d51d1737dff2e04",
+      "target": "loki/rules/ot_dnp3_sav5_aggressive_mode.yaml",
+      "backend": "loki"
+    },
+    {
       "source": "rules/sigma/ot/ot_dnp3_unattributed_control.yml",
       "source_sha256": "5f13d7e85c6cedaa6f0276d09604125acd79f950e49fbd5b7a9e982889396318",
       "target": "loki/rules/ot_dnp3_unattributed_control.yaml",
@@ -157,6 +163,12 @@
       "backend": "loki"
     },
     {
+      "source": "rules/sigma/ot/ot_modbus_rtu_write.yml",
+      "source_sha256": "e37ecb91c20fefdefb18b6d0f35ae153b20aedfcc40de9a7b5311e9011b41cc3",
+      "target": "loki/rules/ot_modbus_rtu_write.yaml",
+      "backend": "loki"
+    },
+    {
       "source": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
       "source_sha256": "9b4b31556104fda727bae2446e1c5f81cea53703ea39a67de115834e3bab5022",
       "target": "loki/rules/ot_modbus_unattributed_write.yaml",
@@ -184,6 +196,12 @@
       "source": "rules/sigma/ot/ot_opcua_node_enumeration.yml",
       "source_sha256": "7707af0d584555fedb5f306bcb9188df348eccbd93758794af9c4c81872d68fa",
       "target": "loki/rules/ot_opcua_node_enumeration.yaml",
+      "backend": "loki"
+    },
+    {
+      "source": "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+      "source_sha256": "d2edfceb5a2fb54cf85b46d382ca4b09d5148a0d61042b8443e040860b677c33",
+      "target": "loki/rules/ot_opcua_unapproved_secure_channel.yaml",
       "backend": "loki"
     },
     {
@@ -268,6 +286,12 @@
       "source": "rules/sigma/ot/ot_dnp3_restart_command.yml",
       "source_sha256": "c2f751f283f7a059b9c5eea2b5439f9eea52ad7a359b076a5d3fbfe751e4007c",
       "target": "opensearch/ot_dnp3_restart_command.ppl",
+      "backend": "opensearch"
+    },
+    {
+      "source": "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+      "source_sha256": "e3b03e6d3f894fe417d8ca37e148e412eb63d879d6b0c51b9d51d1737dff2e04",
+      "target": "opensearch/ot_dnp3_sav5_aggressive_mode.ppl",
       "backend": "opensearch"
     },
     {
@@ -403,6 +427,12 @@
       "backend": "opensearch"
     },
     {
+      "source": "rules/sigma/ot/ot_modbus_rtu_write.yml",
+      "source_sha256": "e37ecb91c20fefdefb18b6d0f35ae153b20aedfcc40de9a7b5311e9011b41cc3",
+      "target": "opensearch/ot_modbus_rtu_write.ppl",
+      "backend": "opensearch"
+    },
+    {
       "source": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
       "source_sha256": "9b4b31556104fda727bae2446e1c5f81cea53703ea39a67de115834e3bab5022",
       "target": "opensearch/ot_modbus_unattributed_write.ppl",
@@ -430,6 +460,12 @@
       "source": "rules/sigma/ot/ot_opcua_node_enumeration.yml",
       "source_sha256": "7707af0d584555fedb5f306bcb9188df348eccbd93758794af9c4c81872d68fa",
       "target": "opensearch/ot_opcua_node_enumeration.ppl",
+      "backend": "opensearch"
+    },
+    {
+      "source": "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+      "source_sha256": "d2edfceb5a2fb54cf85b46d382ca4b09d5148a0d61042b8443e040860b677c33",
+      "target": "opensearch/ot_opcua_unapproved_secure_channel.ppl",
       "backend": "opensearch"
     },
     {
@@ -514,6 +550,12 @@
       "source": "rules/sigma/ot/ot_dnp3_restart_command.yml",
       "source_sha256": "c2f751f283f7a059b9c5eea2b5439f9eea52ad7a359b076a5d3fbfe751e4007c",
       "target": "sentinel/ot_dnp3_restart_command.kql",
+      "backend": "sentinel"
+    },
+    {
+      "source": "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+      "source_sha256": "e3b03e6d3f894fe417d8ca37e148e412eb63d879d6b0c51b9d51d1737dff2e04",
+      "target": "sentinel/ot_dnp3_sav5_aggressive_mode.kql",
       "backend": "sentinel"
     },
     {
@@ -649,6 +691,12 @@
       "backend": "sentinel"
     },
     {
+      "source": "rules/sigma/ot/ot_modbus_rtu_write.yml",
+      "source_sha256": "e37ecb91c20fefdefb18b6d0f35ae153b20aedfcc40de9a7b5311e9011b41cc3",
+      "target": "sentinel/ot_modbus_rtu_write.kql",
+      "backend": "sentinel"
+    },
+    {
       "source": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
       "source_sha256": "9b4b31556104fda727bae2446e1c5f81cea53703ea39a67de115834e3bab5022",
       "target": "sentinel/ot_modbus_unattributed_write.kql",
@@ -676,6 +724,12 @@
       "source": "rules/sigma/ot/ot_opcua_node_enumeration.yml",
       "source_sha256": "7707af0d584555fedb5f306bcb9188df348eccbd93758794af9c4c81872d68fa",
       "target": "sentinel/ot_opcua_node_enumeration.kql",
+      "backend": "sentinel"
+    },
+    {
+      "source": "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+      "source_sha256": "d2edfceb5a2fb54cf85b46d382ca4b09d5148a0d61042b8443e040860b677c33",
+      "target": "sentinel/ot_opcua_unapproved_secure_channel.kql",
       "backend": "sentinel"
     },
     {
@@ -760,6 +814,12 @@
       "source": "rules/sigma/ot/ot_dnp3_restart_command.yml",
       "source_sha256": "c2f751f283f7a059b9c5eea2b5439f9eea52ad7a359b076a5d3fbfe751e4007c",
       "target": "splunk/ot_dnp3_restart_command.conf",
+      "backend": "splunk"
+    },
+    {
+      "source": "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+      "source_sha256": "e3b03e6d3f894fe417d8ca37e148e412eb63d879d6b0c51b9d51d1737dff2e04",
+      "target": "splunk/ot_dnp3_sav5_aggressive_mode.conf",
       "backend": "splunk"
     },
     {
@@ -895,6 +955,12 @@
       "backend": "splunk"
     },
     {
+      "source": "rules/sigma/ot/ot_modbus_rtu_write.yml",
+      "source_sha256": "e37ecb91c20fefdefb18b6d0f35ae153b20aedfcc40de9a7b5311e9011b41cc3",
+      "target": "splunk/ot_modbus_rtu_write.conf",
+      "backend": "splunk"
+    },
+    {
       "source": "rules/sigma/ot/ot_modbus_unattributed_write.yml",
       "source_sha256": "9b4b31556104fda727bae2446e1c5f81cea53703ea39a67de115834e3bab5022",
       "target": "splunk/ot_modbus_unattributed_write.conf",
@@ -922,6 +988,12 @@
       "source": "rules/sigma/ot/ot_opcua_node_enumeration.yml",
       "source_sha256": "7707af0d584555fedb5f306bcb9188df348eccbd93758794af9c4c81872d68fa",
       "target": "splunk/ot_opcua_node_enumeration.conf",
+      "backend": "splunk"
+    },
+    {
+      "source": "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+      "source_sha256": "d2edfceb5a2fb54cf85b46d382ca4b09d5148a0d61042b8443e040860b677c33",
+      "target": "splunk/ot_opcua_unapproved_secure_channel.conf",
       "backend": "splunk"
     },
     {

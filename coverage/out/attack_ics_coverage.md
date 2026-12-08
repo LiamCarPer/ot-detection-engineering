@@ -52,8 +52,8 @@ Generated from rule technique tags by `coverage/generate_coverage.py`.
 | [T0881](https://attack.mitre.org/techniques/T0881/) | Service Stop | 1 | yes |
 | [T0882](https://attack.mitre.org/techniques/T0882/) | Theft of Operational Information | 1 | yes |
 | [T0884](https://attack.mitre.org/techniques/T0884/) | Connection Proxy | 1 | yes |
-| [T0886](https://attack.mitre.org/techniques/T0886/) | Remote Services | 5 | yes |
+| [T0886](https://attack.mitre.org/techniques/T0886/) | Remote Services | 6 | yes |
 | [T0888](https://attack.mitre.org/techniques/T0888/) | Remote System Information Discovery | 7 | yes |
 | [T0889](https://attack.mitre.org/techniques/T0889/) | Modify Program | 1 | yes |
-| [T1692.001](https://attack.mitre.org/techniques/T1692/001/) | Command Message | 15 | yes |
+| [T1692.001](https://attack.mitre.org/techniques/T1692/001/) | Command Message | 17 | yes |
 | [T1693.001](https://attack.mitre.org/techniques/T1693/001/) | System Firmware | 1 | yes |

@@ -22,6 +22,7 @@ stateful:
     - ot_ndr
   services:
     - modbus
+    - modbus_rtu
     - dnp3
     - opcua
     - s7comm

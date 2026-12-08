@@ -69,6 +69,10 @@
       6,
       16
     ],
+    "modbus_rtu": [
+      3,
+      6
+    ],
     "s7comm": [
       4,
       5,
@@ -78,6 +82,7 @@
   "services": [
     "dnp3",
     "modbus",
+    "modbus_rtu",
     "opcua",
     "s7comm"
   ]

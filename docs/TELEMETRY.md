@@ -54,6 +54,36 @@ convention on top of the wire value; the decoder does not invent it.
 Typical producers: Zeek `modbus.log`, Suricata `eve.json` Modbus events, the Rust
 decoder, or a commercial NDR platform.
 
+## `ot_ndr` / `modbus_rtu`
+
+Decoded Modbus RTU frames carried in a TCP stream, a gateway capture or a
+serial-to-Ethernet converter. One record per request or response, produced by
+[`tools/modbus-rtu-dpi`](../tools/modbus-rtu-dpi).
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `timestamp` | string | ISO 8601 UTC, added by the collector. |
+| `transport` | string | `rtu`. |
+| `direction` | string | `request` or `response`. |
+| `unit_id` | integer | RTU slave address. |
+| `function_code` | integer | Modbus function code with the exception bit removed. |
+| `function_name` | string | Function name. |
+| `register` | integer | Starting register or coil. |
+| `register_end` | integer | Last register covered by the request. |
+| `quantity` | integer | Register or coil quantity. |
+| `value` | integer | Written value where derivable. |
+| `values` | array | Register values for multi-register operations. |
+| `coils` | array | Coil values for coil operations. |
+| `crc_valid` | boolean | Whether the RTU CRC-16/Modbus checked. |
+| `crc_status` | string | `valid` or `invalid`; a string form so every query backend can filter it. |
+| `decode_error` | string | Structured reason a PDU could not be decoded; the event is still emitted. |
+| `src_ip` | string | Present only when a gateway or TCP encapsulation supplies it; omitted for a serial-only capture. |
+
+A serial-only deployment has no transport identity. The stateful
+unattributed-source rule treats a missing `src_ip` on `modbus_rtu` as
+unattributed; the Sigma RTU writer rule requires an identified source and does
+not fire on a serial-only frame.
+
 ## `ot_firewall` / `iptables`
 
 Zone firewall decisions from the gateway.
@@ -125,6 +155,11 @@ by [`tools/dnp3-dpi`](../tools/dnp3-dpi) from link frames or a network capture.
 DNP3 uses link addresses rather than IP addresses, so the allowlists in the
 rules are expressed against `link_source`. A collector that also knows the
 transport endpoints can add `src_ip`/`dst_ip`.
+
+Secure Authentication v5 uses application function codes 32/33 (Authenticate
+Request/Response) and object group 120. The decoder exposes the first object
+group and variation; it does not interpret the challenge, session key or MAC.
+An aggressive-mode request is visible as group 120, variation 3.
 
 ## `ot_ndr` / `s7comm`
 

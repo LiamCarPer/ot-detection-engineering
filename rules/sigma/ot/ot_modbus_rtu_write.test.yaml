@@ -1,0 +1,68 @@
+cases:
+  - name: unauthorized RTU write from an enterprise host
+    expect: match
+    event:
+      timestamp: "2026-12-08T08:20:00Z"
+      direction: request
+      function_code: 6
+      function_name: Write Single Register
+      src_ip: 172.24.0.10
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 1024
+      value: 0
+      crc_status: valid
+
+  - name: authorized HMI RTU write
+    expect: no_match
+    event:
+      timestamp: "2026-12-08T08:20:05Z"
+      direction: request
+      function_code: 6
+      function_name: Write Single Register
+      src_ip: 172.22.0.10
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 1024
+      value: 1
+      crc_status: valid
+
+  - name: a write with a bad CRC is not a valid RTU frame
+    expect: no_match
+    event:
+      timestamp: "2026-12-08T08:20:10Z"
+      direction: request
+      function_code: 6
+      function_name: Write Single Register
+      src_ip: 172.24.0.10
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 1024
+      value: 0
+      crc_valid: false
+
+  - name: a write without a transport source is owned by the stateful rule
+    expect: no_match
+    event:
+      timestamp: "2026-12-08T08:20:15Z"
+      direction: request
+      function_code: 16
+      function_name: Write Multiple Registers
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 300
+      quantity: 2
+      crc_status: valid
+
+  - name: an RTU read is not a write
+    expect: no_match
+    event:
+      timestamp: "2026-12-08T08:20:20Z"
+      direction: request
+      function_code: 3
+      function_name: Read Holding Registers
+      src_ip: 172.24.0.10
+      dst_ip: 172.21.0.10
+      unit_id: 1
+      register: 0
+      crc_status: valid

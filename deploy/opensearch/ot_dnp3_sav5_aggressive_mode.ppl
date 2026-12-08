@@ -1,0 +1,2 @@
+# source: rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml
+source=ot_ndr-dnp3-* | where direction="request" AND function_code=32 AND object_group=120 AND object_variation=3

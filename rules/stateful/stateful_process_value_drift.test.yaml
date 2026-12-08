@@ -8,21 +8,21 @@ windows:
         event_type: process_update
         asset: plc_intake
         register: 100
-        tank_level_pct: 95
+        tank_level_pct: 98
       - timestamp: "2026-12-01T08:00:30Z"
         product: ot_process
         service: safety_monitor
         event_type: process_update
         asset: plc_intake
         register: 100
-        tank_level_pct: 96
+        tank_level_pct: 99
       - timestamp: "2026-12-01T08:01:00Z"
         product: ot_process
         service: safety_monitor
         event_type: process_update
         asset: plc_intake
         register: 100
-        tank_level_pct: 97
+        tank_level_pct: 100
 
   - name: two high samples then a normal sample
     expect: no_match
@@ -32,13 +32,13 @@ windows:
         service: safety_monitor
         event_type: process_update
         asset: plc_intake
-        tank_level_pct: 95
+        tank_level_pct: 98
       - timestamp: "2026-12-01T09:00:30Z"
         product: ot_process
         service: safety_monitor
         event_type: process_update
         asset: plc_intake
-        tank_level_pct: 96
+        tank_level_pct: 99
       - timestamp: "2026-12-01T09:01:00Z"
         product: ot_process
         service: safety_monitor

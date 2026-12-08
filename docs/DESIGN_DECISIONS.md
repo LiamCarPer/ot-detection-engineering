@@ -195,7 +195,7 @@ production throughput claim.
   host/auth telemetry, and several Impact techniques need process context. The
   point is the engineering process, which scales unchanged to a larger ruleset.
 - **Fixture precision and recall measure rule/fixture agreement**, not field
-  performance, and the benign corpus is 1,000 generated events (37 behavioural
+  performance, and the benign corpus is 1,000 generated events (39 behavioural
   shapes) covering normal traffic for every protocol and stream the rules
   consume. The Sigma single-event result is reported as `0/1,000` with a 95%
   Wilson upper bound of 0.38%; the all-family result, including baseline,

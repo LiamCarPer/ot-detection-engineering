@@ -39,6 +39,7 @@ ICMP_PROTOCOLS = {"icmp", "icmpv6", "ipv6-icmp", "1", "58"}
 # conduit even though the decoder does not emit a port.
 SERVICE_PORTS = {
     "modbus": 502,
+    "modbus_rtu": 502,
     "dnp3": 20000,
     "opcua": 4840,
     "s7comm": 102,
