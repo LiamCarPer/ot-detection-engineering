@@ -1,0 +1,177 @@
+{
+  "analysis": {
+    "coverage": {
+      "baseline": {
+        "events": 102,
+        "exercised": true,
+        "product": "ot_ndr"
+      },
+      "by_service": {
+        "ot_flow/flow": 1,
+        "ot_ndr/modbus": 102
+      },
+      "conduit": {
+        "events": 0,
+        "exercised": false,
+        "product": "ot_firewall"
+      },
+      "sigma_correlation": {
+        "total": 7,
+        "with_input": 3
+      },
+      "sigma_single_event": {
+        "total": 37,
+        "with_input": 10,
+        "without_input": [
+          "rules/sigma/ot/ot_detection_service_down.yml",
+          "rules/sigma/ot/ot_dnp3_request_from_unapproved_master.yml",
+          "rules/sigma/ot/ot_dnp3_restart_command.yml",
+          "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+          "rules/sigma/ot/ot_dnp3_unattributed_control.yml",
+          "rules/sigma/ot/ot_dnp3_unauthorized_control.yml",
+          "rules/sigma/ot/ot_dnp3_unsolicited_disabled.yml",
+          "rules/sigma/ot/ot_firewall_control_zone_egress.yml",
+          "rules/sigma/ot/ot_firewall_cross_zone_violation.yml",
+          "rules/sigma/ot/ot_firewall_enterprise_control_service.yml",
+          "rules/sigma/ot/ot_hmi_login_failure.yml",
+          "rules/sigma/ot/ot_host_suspicious_modbus_client.yml",
+          "rules/sigma/ot/ot_modbus_rtu_write.yml",
+          "rules/sigma/ot/ot_opcua_browse_request.yml",
+          "rules/sigma/ot/ot_opcua_method_call.yml",
+          "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+          "rules/sigma/ot/ot_opcua_unattributed_command.yml",
+          "rules/sigma/ot/ot_opcua_write_request.yml",
+          "rules/sigma/ot/ot_plc_logic_tampered.yml",
+          "rules/sigma/ot/ot_process_safety_violation.yml",
+          "rules/sigma/ot/ot_s7comm_change_operating_mode.yml",
+          "rules/sigma/ot/ot_s7comm_program_download.yml",
+          "rules/sigma/ot/ot_s7comm_program_upload.yml",
+          "rules/sigma/ot/ot_s7comm_unattributed_command.yml",
+          "rules/sigma/ot/ot_snmp_config_change.yml",
+          "rules/sigma/ot/ot_snmp_device_restart.yml",
+          "rules/sigma/ot/ot_snmp_interface_down.yml"
+        ]
+      },
+      "stateful": {
+        "total": 11,
+        "with_input": 8
+      }
+    },
+    "events": 103,
+    "events_per_hour": 16045.51,
+    "families": {
+      "baseline": {
+        "per_rule": {
+          "New OT Communication Pair": 102,
+          "New OT Source Asset Not In The Behaviour Baseline": 102
+        },
+        "rule_firing_events": 102,
+        "rule_firing_rate": 0.9903,
+        "rules": 3
+      },
+      "conduit": {
+        "per_rule": {},
+        "rule_firing_events": 0,
+        "rules": 3
+      },
+      "native": {
+        "rule_firing_alerts": 0,
+        "signatures": []
+      },
+      "sigma_correlation": {
+        "fired": [],
+        "rules": 7
+      },
+      "sigma_single_event": {
+        "per_rule": {
+          "rules/sigma/ot/ot_modbus_process_state_read.yml": 51
+        },
+        "rule_firing_events": 51,
+        "rule_firing_rate": 0.4951,
+        "rules": 37
+      },
+      "stateful": {
+        "fired": [
+          "Command From A Source Absent From The Asset Inventory"
+        ],
+        "rules": 11
+      }
+    },
+    "lab_trained_baseline": {
+      "events": 0,
+      "exercised": true,
+      "test_events": 82,
+      "training_events": 21
+    },
+    "window": {
+      "first_event_at": "2008-10-09T08:45:53.927963+00:00",
+      "last_event_at": "2008-10-09T08:46:17.037227+00:00",
+      "span_seconds": 23.109
+    }
+  },
+  "capture": {
+    "attribution": "automayt ICS-pcap collection (MODBUS/Modbus/Modbus.pcap); capture from the public ICS-pcap corpus",
+    "bytes": 8337,
+    "capture_kind": "public lab/conference traffic, not plant data",
+    "duration_seconds": 23.109264,
+    "first_packet_at": "2008-10-09T08:45:53.927963+00:00",
+    "ground_truth": "unlabeled",
+    "ground_truth_note": "unlabeled: the capture has packet data but no per-packet or per-event ground-truth labels and no attack annotations.",
+    "last_packet_at": "2008-10-09T08:46:17.037227+00:00",
+    "packets": 102,
+    "protocol_hierarchy": [
+      {
+        "bytes": 6681,
+        "depth": 0,
+        "frames": 102,
+        "protocol": "eth"
+      },
+      {
+        "bytes": 6681,
+        "depth": 1,
+        "frames": 102,
+        "protocol": "ip"
+      },
+      {
+        "bytes": 6681,
+        "depth": 2,
+        "frames": 102,
+        "protocol": "tcp"
+      },
+      {
+        "bytes": 6681,
+        "depth": 3,
+        "frames": 102,
+        "protocol": "mbtcp"
+      },
+      {
+        "bytes": 6681,
+        "depth": 4,
+        "frames": 102,
+        "protocol": "modbus"
+      }
+    ],
+    "sha256": "9e055a2d15a8e447be131002137341ae5f8f8b91b64576cd2fdbd854e141373e",
+    "source_path": "/tmp/opencode/phase3/modbus.pcap",
+    "source_url": "https://github.com/automayt/ICS-pcap"
+  },
+  "committed_sample": {
+    "bytes": 8337,
+    "duration_seconds": 23.109264,
+    "first_packet_at": "2008-10-09T08:45:53.927963+00:00",
+    "last_packet_at": "2008-10-09T08:46:17.037227+00:00",
+    "packets": 102,
+    "path": "deploy/evidence/public-pcap/modbus-public.pcap",
+    "relationship": "identical to the analyzed capture",
+    "sha256": "9e055a2d15a8e447be131002137341ae5f8f8b91b64576cd2fdbd854e141373e"
+  },
+  "framing": {
+    "ground_truth": "unlabeled",
+    "not_a_false_positive_rate": true,
+    "note": "Public lab/conference traffic, not plant data. A rule firing on this capture is a portability and parser observation, not a false positive. The lab asset inventory, approved-writer allowlists and behaviour baseline do not transfer to a public capture."
+  },
+  "kind": "public-pcap",
+  "label": "modbus",
+  "scale_file": null,
+  "schema_version": 1
+}

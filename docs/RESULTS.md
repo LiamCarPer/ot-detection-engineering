@@ -34,6 +34,8 @@ per-tactic rationale for the gaps is in the README.
 | Alert-flood case study | 151 alerts → 24 episodes → 5 operational events | One 160-second lab burst; no analyst action timestamps. |
 | Suppression | 151 alerts → 21 notifications (86.09%) | Five-label grouping model; C2/C3/C4/C5 preserved; inhibit rules not replayed. |
 | Detection catalogue | 86 rules, 15 stable, 71 experimental | 12 rules have attack volume and 13 have benign input; the health gate has 0 blocking gaps. |
+| Public PCAP portability | 2 unlabeled public captures; Modbus 51/103 rule firings, 4SICS 7,130/12,444; offline Suricata ~40,850 packets/s | Not a false-positive rate and not live EPS. `docs/PUBLIC_PCAP.md`. |
+| Tabletop | 7 injects, 4 decisions, 8 findings, 8 actions; S7 change-window and producer-down injects | Simulation over the 151-alert snapshot; no plant, regulator, named people or executed containment. `docs/TABLETOP_2026-12-08.md`. |
 | Simulated SOC queue | 151 alerts → 24 tickets; MTTA mean 6.58 h, median 6.89 h, p95 11.46 h; 27 SLA breaches | One-analyst deterministic model over the committed episode set, not observed analyst action. The finding is under-staffing: 24 tickets already exceed the targets. `analysis/out/queue-summary.md`. |
 | Stateful detections | 11 rules, 69 windows, 3 change windows, baselines current | DNP3 select/operate, drift, approved change window, per-asset protocol profile, process envelope, four ordered chains, unattributed source and asset-role scope. |
 | Performance | 7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~2,400 events/s achieved at a 4,000 target, 0 drops | Release build; per-frame p99; small example frames; hardware in `docs/PERFORMANCE.md`. |

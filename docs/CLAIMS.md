@@ -38,6 +38,8 @@ not current and must not be used.
 | Sensor health | **Detection Service Stopped firing live** in the lab ruler |
 | Alert-flood case study | **151 alerts → 24 episodes → 5 operational events** |
 | Detection catalogue | **86 rules, 15 stable, 71 experimental, 12 with observed attack volume, 13 with benign input, 0 blocking gaps** |
+| Public PCAP portability | **2 unlabeled public captures**; Modbus **51 / 103** rule firings, 4SICS **7,130 / 12,444**; offline Suricata replay **~40,850 packets/s**, not live EPS; no ground truth, so firings are portability data, not a false-positive rate |
+| Tabletop | **7 injects**, 24 tickets, 27 SLA breaches; S7 change-window and producer-down injects; 4 decisions, 8 findings, 8 actions; simulation over the committed snapshot, not a real incident |
 | Simulated SOC queue | **151 alerts → 24 tickets; MTTA mean 6.58 h** (median 6.89 h, p95 11.46 h), MTTR mean 7.17 h, **22 MTTA / 5 MTTR / 27 total SLA breaches** under a one-analyst model; deterministic simulation, not observed analyst action |
 | Performance | **7.8–11.0M decoder frames/s; ~2,800 replay events/s; ~2,400 events/s achieved at a 4,000 target, 0 drops** on the recorded host |
 | Engine parity | **30 / 30 single-event rules at the run** execute in Splunk Free, OpenSearch PPL and Kusto and return exactly the matcher's event set; seven rules added later are not parity-covered |
@@ -122,6 +124,7 @@ These are deliberately not claimed. They are also listed in
 | Production triage / MTTA | The queue model is deterministic and uses documented service-time assumptions; it is not observed analyst action. It shows queue shape, not human performance. |
 | MTTD on the replay | The 2026-11-24 snapshot has alert timestamps but not action start timestamps; MTTD comes from the 2026-09-13 run and the 2026-11-26 live run. |
 | C2-beacon and OT-port-scan coverage | The lab emits those alerts, but the repository has no matching rule; they are not scored in the purple plan. HMI login failure and its burst now have rules. |
+| Independent adversary and peer review | No second tool-driven adversary campaign and no external practitioner review are committed. The 2026-12-08 tabletop and public PCAP are independent inputs, not a peer review. |
 | Protocol breadth | S7comm Plus, PROFINET, EtherNet/IP and IEC 61850 have no decoder, fixture or rule. Modbus RTU and DNP3 SAv5 are fixture/decoder-proven, not live-proven; OPC UA SignAndEncrypt exposes OPN metadata only. See `docs/PROTOCOL_COVERAGE.md`. |
 | Lab-capture protocol coverage | The 25.45-hour window contains Modbus reads and flows. The 0.5-hour protocol window adds DNP3/OPC UA/S7/SNMP input; Modbus writes and the three SNMP event types are still unexercised. The rules with no input are named in `docs/BENIGN_CAPTURE.md`; the 25-hour run predates the four unattributed rules. |
 | Baseline portability | The committed baseline is learned from the generated seed and flags every lab asset and pair as new. The lab result uses a baseline trained on the first two hours; a deployment must learn its own baseline. |

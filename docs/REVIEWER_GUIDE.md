@@ -69,6 +69,8 @@ If you only read code, read these in order:
 | How do you detect a safety violation when the level sensor lies? | [`docs/PROCESS_SAFETY.md`](PROCESS_SAFETY.md), `make process-model-check` |
 | How do you run every lab proof in one command? | [`docs/LAB_PROOF.md`](LAB_PROOF.md), `make lab-proof` |
 | How do you validate detections against an adversary? | [`docs/PURPLE_TEAM.md`](PURPLE_TEAM.md), `make purple-check` |
+| What happens on someone else's traffic? | [`docs/PUBLIC_PCAP.md`](PUBLIC_PCAP.md), `tests/test_public_pcap.py` |
+| How do you run the alert flood as an IR exercise? | [`docs/TABLETOP_2026-12-08.md`](TABLETOP_2026-12-08.md), `deploy/evidence/tabletop/` |
 | How would you operate one of these rules? | [`docs/OPERATIONS.md`](OPERATIONS.md), [`docs/runbooks/`](runbooks/) |
 | How do you measure a detection programme? | [`docs/RESULTS.md`](RESULTS.md), `make metrics` |
 | How do you emulate an adversary and score it? | [`purple/emulation/lab-run.md`](../purple/emulation/lab-run.md), `make emulate-validate` |
@@ -84,6 +86,10 @@ points alone. These are the questions I would ask.
   all-family result (baseline, conduit, correlation, stateful, native, YARA) is
   in `deploy/evidence/fpr/report.md`. The generator is in `tools/make_benign.py`; the
   provenance and limits are in `metrics/baseline/README.md`.
+- **The public PCAP is unlabeled.** The automayt Modbus and 4SICS captures
+  exercise the parsers and expose allowlist portability, but they have no
+  ground truth, so the 51/103 and 7,130/12,444 figures are rule firings, not a
+  false-positive rate. The tabletop is a simulation, not an incident.
 - **The held-out labels are authored, not captured.** They are separate from the
   rule fixtures and use a different seed, but they are not independent field
   data. Per-rule intervals are wide because there are two positives per rule.

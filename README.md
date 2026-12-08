@@ -248,6 +248,7 @@ The detailed limits are in [docs/SCOPE.md](docs/SCOPE.md), and every claim is in
 
 ## Further reading
 
+- [Public PCAP portability](docs/PUBLIC_PCAP.md) — what happens on unlabeled traffic from another network.
 - [Protocol coverage](docs/PROTOCOL_COVERAGE.md) — what is decoded, what is scoped out, and why.
 - [Host and identity telemetry](docs/HOST_IDENTITY.md) — the contracts and the live-evidence gap.
 - [Plant threat model](docs/PLANT_THREAT_MODEL.md) — zones, adversary paths and the owner gaps.
@@ -257,6 +258,7 @@ The detailed limits are in [docs/SCOPE.md](docs/SCOPE.md), and every claim is in
 - [Stateful detections](docs/STATE_DETECTIONS.md) — drift, change windows and per-asset profiles.
 - [Performance](docs/PERFORMANCE.md) — decoder p99, replay throughput and SLOs.
 - [Plant operations](docs/PLANT_OPERATIONS.md) — roles, SLA, on-call, change board and the simulated queue.
+- [Tabletop record](docs/TABLETOP_2026-12-08.md) — the 151-alert burst as a safety/IR exercise.
 - [Operations](docs/OPERATIONS.md) — one rule from catalogue to rollback.
 - [Write-up](docs/WRITEUP.md) — the loop, the findings and the failures.
 - [Roadmap](docs/ROADMAP.md) — what is next and what is deliberately not done.

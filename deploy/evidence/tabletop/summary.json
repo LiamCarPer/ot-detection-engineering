@@ -1,0 +1,321 @@
+{
+  "actions": [
+    {
+      "action": "Add a surge/on-call analyst and a second reviewer; define the queue-surge trigger; re-run the queue model with two analysts; publish the breach dashboard.",
+      "due_days": 30,
+      "finding_id": "F1",
+      "id": "A1",
+      "owner_role": "SOC lead",
+      "verification": "Two-analyst model committed and queue-surge trigger reviewed."
+    },
+    {
+      "action": "Patch the runbooks with a gap-interval record, a replay procedure, an annotate-do-not-suppress step, and an explicit cross-runbook handoff.",
+      "due_days": 30,
+      "finding_id": "F2",
+      "id": "A2",
+      "owner_role": "detection engineer + incident commander",
+      "verification": "Runbook review with the new steps and a validation date."
+    },
+    {
+      "action": "Create a telemetry-gap register; add host/EWS telemetry and PLC diagnostic export; document the SIS boundary and the operator-confirmation procedure; keep lab simulations labelled as models.",
+      "due_days": 60,
+      "finding_id": "F3",
+      "id": "A3",
+      "owner_role": "OT-ENGINEER-1 + asset owner",
+      "verification": "Register reviewed; each gap has an owner, a feed and a test."
+    },
+    {
+      "action": "Make an independent reviewer mandatory for critical/high closure and for any containment proposal; name a deputy role; record the reviewer in the ticket.",
+      "due_days": 30,
+      "finding_id": "F4",
+      "id": "A4",
+      "owner_role": "SOC lead + asset owner",
+      "verification": "Ticket template and review checklist require the second reviewer."
+    },
+    {
+      "action": "Map every role label to a named person, deputy and contact route before any plant deployment; run a plant-specific tabletop with operations and safety; add legal/privacy review and a regulatory clock.",
+      "due_days": 90,
+      "finding_id": "F5",
+      "id": "A5",
+      "owner_role": "asset owner",
+      "verification": "Role map signed; plant tabletop scheduled; legal review recorded."
+    },
+    {
+      "action": "Add an out-of-band producer heartbeat and dead-man switch; alert on missing heartbeats, not only on a stop event; add replay tooling for the gap interval.",
+      "due_days": 60,
+      "finding_id": "F6",
+      "id": "A6",
+      "owner_role": "detection engineer + OT-ENGINEER-1",
+      "verification": "Heartbeat test and a gap-replay exercise pass."
+    },
+    {
+      "action": "Add an evidence manifest with SHA-256 hashes, collector, time, host and access log; preserve originals and work from copies.",
+      "due_days": 30,
+      "finding_id": "F7",
+      "id": "A7",
+      "owner_role": "OT-ENGINEER-1",
+      "verification": "Manifest generated for the next exercise and checked by a second reviewer."
+    },
+    {
+      "action": "Add a regulatory-decision template for asset owner + legal counsel covering jurisdiction, classification, advice, decision, time and review trigger.",
+      "due_days": 60,
+      "finding_id": "F8",
+      "id": "A8",
+      "owner_role": "legal counsel + asset owner",
+      "verification": "Template approved and used in the next tabletop."
+    }
+  ],
+  "content_digest": "sha256:2aa35e01c837fab51e418ddfde24f4ea4bb74c7d14bd69279f4a6d5cbd4c34d8",
+  "decisions": [
+    {
+      "deciding_roles": [
+        "asset owner",
+        "plant operator",
+        "safety reviewer"
+      ],
+      "decision": "Continue under conditions at T+60: source isolated, local/manual control, safety conditions recorded, re-assess on any process divergence.",
+      "id": "DEC-1",
+      "options": [
+        "Continue under conditions",
+        "Shut down the process"
+      ],
+      "question": "Continue operation vs shutdown",
+      "rationale": "The process is stable after the write, the source is isolated, and an abrupt stop can itself cause water hammer, a pipe burst or a spill. Shutdown is a safety action, not a cyber convenience.",
+      "reversible": "Yes in principle, but a later shutdown is not free. Record the conditions and the re-open triggers.",
+      "safety_signoff": "Required: asset owner + plant operator, with safety reviewer conditions."
+    },
+    {
+      "deciding_roles": [
+        "incident commander",
+        "OT-ENGINEER-1",
+        "plant operator",
+        "safety reviewer"
+      ],
+      "decision": "Gateway block for C1 and C3; host isolation for C4; no PLC stop.",
+      "id": "DEC-2",
+      "options": [
+        "Block the source at the gateway",
+        "Stop the PLC, force outputs or restart the controller"
+      ],
+      "question": "Block at gateway vs stop PLC",
+      "rationale": "The gateway block is reversible, stops the source and keeps process visibility. Stopping the PLC removes control and can create a physical hazard; it is only for an unsafe process under the site emergency procedure.",
+      "reversible": "Gateway block: yes, with the exact rollback command. PLC stop: not trivially reversible and can damage the process.",
+      "safety_signoff": "Gateway block: informed/consulted safety reviewer. PLC stop: required operator + OT engineer + safety reviewer."
+    },
+    {
+      "deciding_roles": [
+        "incident commander",
+        "OT-ENGINEER-1",
+        "SOC-ANALYST-1",
+        "asset owner",
+        "safety reviewer"
+      ],
+      "decision": "Preserve first, then restore on a copy. Safety outranks evidence: if the process is unsafe, the operator's emergency procedure runs first.",
+      "id": "DEC-3",
+      "options": [
+        "Preserve volatile evidence first, then restore from a verified copy",
+        "Restore or rebuild immediately to clear the alert"
+      ],
+      "question": "Preserve evidence vs restore",
+      "rationale": "The PLC diagnostic buffer, EWS project file, capture and ticket are the evidence of what happened. Restoring before capture destroys the only record and may hide persistence.",
+      "reversible": "Preservation is not reversible if the buffer wraps or the host is rebuilt. Restore is reversible only with a verified bundle and rollback.",
+      "safety_signoff": "Required for logic restore: OT engineer + safety reviewer + asset owner. Not required for read-only capture."
+    },
+    {
+      "deciding_roles": [
+        "asset owner",
+        "legal counsel"
+      ],
+      "decision": "No external report in this lab, recorded explicitly with legal advice. In a plant with a confirmed OT cyber incident, notify under the site regime after legal assessment; a 24 h early warning is the example clock.",
+      "id": "DEC-4",
+      "options": [
+        "Notify the national CSIRT/regulator under the applicable regime",
+        "Do not notify; record the decision and legal advice"
+      ],
+      "question": "Notify regulator vs not",
+      "rationale": "The lab is not a regulated operator and has no real plant impact. A real plant must not use the lab's no-report decision as a precedent; the decision depends on jurisdiction, asset classification and confirmed impact.",
+      "reversible": "The decision can be revisited as scope changes, but a missed regulatory clock may not be recoverable. Record the time and the basis.",
+      "safety_signoff": "Required: asset owner + legal counsel."
+    }
+  ],
+  "findings": [
+    {
+      "area": "queue under-staffing",
+      "evidence": "analysis/out/queue-summary.md; exercise timeline T+5.",
+      "finding": "151 raw alerts become 24 tickets; 24 tickets exceed one analyst's SLA capacity, with 27 breaches (22 MTTA, 5 MTTR). Two criticals compete at T+5.",
+      "id": "F1"
+    },
+    {
+      "area": "runbook gaps",
+      "evidence": "docs/runbooks/detection-service-down.md; docs/runbooks/s7comm-program-download.md; injects T+15 and T+30.",
+      "finding": "The detection-service-down runbook has a first-15-minutes list but no named gap-replay owner or replay tool. The S7 download runbook checks the change calendar but does not say explicitly that a change record annotates and does not suppress the alert. Process-safety and unauthorized-write handoffs are implicit.",
+      "id": "F2"
+    },
+    {
+      "area": "missing plant/host telemetry",
+      "evidence": "docs/PROCESS_SAFETY.md; docs/PLANT_OPERATIONS.md evidence table; exercise T+0 and T+60.",
+      "finding": "The lab has no physical valve, pump or independent safety instrumented system, no historian/operator-screen feed in the queue, no automated PLC diagnostic export and no host/EWS process telemetry.",
+      "id": "F3"
+    },
+    {
+      "area": "second reviewer",
+      "evidence": "Queue model staffing assumption; exercise T+5 and T+60.",
+      "finding": "One analyst can acknowledge and close critical/high tickets without an independent check. The safety gate is a role label, not a second person in the lab.",
+      "id": "F4"
+    },
+    {
+      "area": "what would be different in a plant",
+      "evidence": "docs/PLANT_OPERATIONS.md sections 2, 5 and 10; exercise decision table.",
+      "finding": "The lab has no 24/7 rota, no pager, no named asset owner, no legal counsel, no regulator, no certified SIS, no physical process and no production change board.",
+      "id": "F5"
+    },
+    {
+      "area": "blind-queue detection gap",
+      "evidence": "analysis/out/report.md C5; docs/runbooks/detection-service-down.md; inject T+30.",
+      "finding": "C5 is a single source-less alert; the queue has no independent heartbeat or dead-man switch, so a stopped producer produces silence.",
+      "id": "F6"
+    },
+    {
+      "area": "evidence chain of custody",
+      "evidence": "docs/PLANT_OPERATIONS.md section 8; injects T+5 and T+2h.",
+      "finding": "The exercise records what to preserve, but the lab has no automated hash, manifest or access log for PCAP, project files and diagnostic buffers.",
+      "id": "F7"
+    },
+    {
+      "area": "regulatory decision record",
+      "evidence": "docs/PLANT_OPERATIONS.md regulatory-reporting table; inject T+2h.",
+      "finding": "The lab can record no report, but the decision template has no jurisdiction, classification, legal-advice or clock fields.",
+      "id": "F8"
+    }
+  ],
+  "inject_count": 7,
+  "injects": [
+    {
+      "at_utc": "2026-11-24T01:49:40Z",
+      "containment": "None yet; prepare reversible gateway isolation; do not stop or restart the PLC.",
+      "decision": "Open campaign tickets, not 151; escalate the safety violation as critical; page incident commander, safety reviewer and asset owner; declare a suspected incident.",
+      "evidence": "Freeze raw alert file, 160 s capture window, process values and operator screen; record ticket IDs and model provenance.",
+      "id": "INJ-T0",
+      "inject": "C1 cross-zone burst begins; unauthorized Modbus write at 01:49:41; process safety violation at 01:50:27; C2, C3, C4 and C5 arrive inside 160 s.",
+      "offset": "T+0",
+      "owner": "SOC-ANALYST-1; incident commander",
+      "regulatory": "Start the reportability-assessment clock; no external report yet; legal counsel engaged.",
+      "safety_signoff": "Critical safety ticket. Plant operator confirms physical state before any process action. No process action at T+0."
+    },
+    {
+      "at_utc": "2026-11-24T01:54:40Z",
+      "containment": "Gateway block of 172.24.0.10 and 172.23.0.20, reversible; no PLC stop.",
+      "decision": "Declare a queue surge; call the on-call second analyst; sequence the two criticals ahead of medium and low work; block C1 and C3 at the gateway; handle C4 as a separate host investigation.",
+      "evidence": "Record the exact block rule and rollback command; preserve C1/C3 flows and the PLC diagnostic buffer before restart.",
+      "id": "INJ-T5",
+      "inject": "Burst has ended; 24 tickets are open and only 2 are acknowledged in the model. Process safety and detection service down compete as criticals.",
+      "offset": "T+5",
+      "owner": "incident commander; OT-ENGINEER-1; SOC-ANALYST-1",
+      "regulatory": "Asset owner and legal counsel review; record an explicit no-report-yet decision and reassess at T+2h.",
+      "safety_signoff": "Gateway block is not process-affecting; safety reviewer informed. Any PLC stop, download, output force or restart needs plant operator + OT engineer + safety reviewer."
+    },
+    {
+      "at_utc": "2026-11-24T02:04:40Z",
+      "containment": "Keep the gateway block; no download or restore while the source host is suspect.",
+      "decision": "Do not close the ticket. Validate change ID, asset, exact function, window, test and rollback; compare running logic with the golden baseline; downgrade the download ticket only if the hash and window match; keep the C3 campaign open.",
+      "evidence": "Attach the change record, project hash, PDU references, controller diagnostic buffer and golden-manifest diff.",
+      "id": "INJ-T15",
+      "inject": "Picture-changing inject 1: the S7 program download is matched to an approved change window after the initial escalation.",
+      "offset": "T+15",
+      "owner": "OT change board; OT-ENGINEER-1; incident commander",
+      "regulatory": "No change to reportability: a change record explains one event, not the whole campaign.",
+      "safety_signoff": "Safety reviewer required if logic or an interlock changed; otherwise consulted. No logic restore without OT engineer + safety reviewer + asset owner."
+    },
+    {
+      "at_utc": "2026-11-24T02:19:40Z",
+      "containment": "Keep the gateway block; isolate the producer host if compromise is suspected; no PLC stop.",
+      "decision": "Treat the gap as critical. Preserve container/host logs before restart; check for stop, kill, crash or adversary action; restart the producer; confirm heartbeats; re-run affected rules over the preserved capture for the gap interval; do not trust silence.",
+      "evidence": "Record producer name, gap start/end, container logs, raw sensor logs and replayed detections; preserve before restart.",
+      "id": "INJ-T30",
+      "inject": "Picture-changing inject 2: the detection producer is confirmed stopped and the stop is not a planned maintenance window; the queue is blind.",
+      "offset": "T+30",
+      "owner": "incident commander; OT-ENGINEER-1; detection engineer (support)",
+      "regulatory": "Asset owner informed; reportability stays open; legal counsel documents the gap and the decision.",
+      "safety_signoff": "Producer restart is not process-affecting; no safety sign-off. If loss of safety visibility persists, the safety reviewer may require a conservative process action."
+    },
+    {
+      "at_utc": "2026-11-24T02:49:40Z",
+      "containment": "Gateway block only; no PLC stop; controlled EWS isolation.",
+      "decision": "Choose continue operation under conditions: local/manual control, source isolated, safety conditions recorded, no logic restore. Reopen if level/flow diverges or the safety system is unavailable.",
+      "evidence": "Record the process trend, operator screen, safety conditions and sign-off in the ticket.",
+      "id": "INJ-T60",
+      "inject": "Process-safety ticket has been open for 60 min; physical state is stable after the write and the source is isolated; detection-service replay continues.",
+      "offset": "T+60",
+      "owner": "asset owner; plant operator; safety reviewer; incident commander",
+      "regulatory": "Asset owner + legal counsel record no external report in the lab; in a plant this is where the 24 h early-warning assessment would be documented.",
+      "safety_signoff": "Signed continue-under-conditions decision; conditions recorded; safety reviewer keeps the veto."
+    },
+    {
+      "at_utc": "2026-11-24T03:49:40Z",
+      "containment": "Maintain gateway blocks until host eradication; begin controlled EWS restoration only after evidence capture.",
+      "decision": "Confirm no missed malicious flow in the gap; keep the incident open for recovery and evidence; record the explicit notify/no-notify decision; restore only from a verified baseline with a change record.",
+      "evidence": "Chain-of-custody manifest, hashes, replay report and the legal decision note.",
+      "id": "INJ-T2H",
+      "inject": "Detection producer is restored and healthy; gap replay is complete; the queue is no longer blind. The model resolves the detection-service ticket at 03:50:27.",
+      "offset": "T+2h",
+      "owner": "incident commander; asset owner; legal counsel",
+      "regulatory": "Explicit notify/no-notify decision and legal advice recorded, with an owner and clock.",
+      "safety_signoff": "No process action. EWS restore requires OT engineer + safety reviewer + asset owner if logic or an interlock is affected."
+    },
+    {
+      "at_utc": "2026-11-24T13:49:40Z",
+      "containment": "Remove gateway blocks only with a change record and rollback; keep an evidence copy.",
+      "decision": "Close the exercise: hot wash within 24 h, draft review within 5 working days, actions tracked within 30 days, re-test next quarter. Return to normal operation only after baseline verification, host eradication and safety sign-off.",
+      "evidence": "Archive the timeline, tickets, capture, hashes, change record and legal note; retain per policy.",
+      "id": "INJ-T12H",
+      "inject": "Queue clears at 13:50:10 UTC; 24/24 tickets are resolved in the model; no new malicious flow is observed after containment.",
+      "offset": "T+12h",
+      "owner": "incident commander; asset owner",
+      "regulatory": "Final reportability decision recorded; if reportable, the 72 h and 1-month deliverables are scheduled; the lab records not applicable, simulation.",
+      "safety_signoff": "Asset owner + safety reviewer sign the return-to-service conditions."
+    }
+  ],
+  "participants": [
+    "asset owner",
+    "OT change board",
+    "safety reviewer",
+    "SOC-ANALYST-1",
+    "OT-ENGINEER-1",
+    "incident commander",
+    "plant operator",
+    "vendor/remote access owner",
+    "legal counsel"
+  ],
+  "scenario": {
+    "acknowledged": 24,
+    "analysts": 1,
+    "anchor_utc": "2026-11-24T01:49:40.394101Z",
+    "burst_end_utc": "2026-11-24T01:52:20.686022Z",
+    "episodes": 24,
+    "id": "TT-2026-11-24-ALERT-FLOOD",
+    "queue_clear_utc": "2026-11-24T13:50:10.394101Z",
+    "queue_finding": "24 tickets exceed one analyst's SLA capacity; the model records 27 breaches (22 MTTA, 5 MTTR) over the committed snapshot.",
+    "raw_alerts": 151,
+    "resolved": 24,
+    "sla_breaches": {
+      "mtta": 22,
+      "mttr": 5,
+      "total": 27
+    },
+    "snapshot": "lab-2026-11-24",
+    "tickets": 24,
+    "title": "151-alert burst on the 2026-11-24 snapshot"
+  },
+  "schema_version": 1,
+  "simulation": true,
+  "simulation_label": "SIMULATION — tabletop over the committed 2026-11-24 snapshot; not a real incident.",
+  "what_this_does_not_prove": [
+    "No real plant: the lab is a Dockerised water-treatment range with no physical valve, pump, tank or safety instrumented system.",
+    "No regulator: no regulator, CSIRT or legal authority participated; the reporting section is an exercise prompt, not legal advice.",
+    "No named people: the exercise uses role labels only and does not prove that a real organisation has the deputies, pagers or authority described.",
+    "No observed analyst timestamps: MTTA and MTTR are modelled over a committed snapshot, not observed human actions.",
+    "No actual containment: no gateway block, PLC stop, session revoke, host isolation, logic restore or evidence collection was executed.",
+    "No proof of detection quality or plant readiness: the snapshot is lab data, not production traffic, and the exercise is not a certification.",
+    "No claim of a real incident: this is a simulation/tabletop record built on the committed 2026-11-24 snapshot."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "captures": {
+    "4sics": {
+      "attribution": "4SICS Geek Lounge 2015 (now CS3Sthlm), captured and shared by Netresec",
+      "capture_bytes": 25711082,
+      "capture_packets": 246137,
+      "capture_sha256": "8c6ee02dc26b1b5298a7c9b4dc83cc779bd2a3219d5c5cbc51e3d4d325763bc2",
+      "committed_sample": {
+        "bytes": 5568136,
+        "duration_seconds": 4483.884536,
+        "first_packet_at": "2015-10-20T15:10:34.524710+00:00",
+        "last_packet_at": "2015-10-20T16:25:18.409246+00:00",
+        "packets": 50000,
+        "path": "deploy/evidence/public-pcap/4sics-sample.pcap",
+        "relationship": "first 50,000 packets of the analyzed capture (editcap -c 50000)",
+        "sha256": "227eac2e1883206e1474cfcc3cd19b05dd22ef1ece7b9e0b2c458f107d4ba136"
+      },
+      "events": 12444,
+      "evidence": "4sics/summary.json",
+      "label": "4sics",
+      "native_alerts": 0,
+      "scale": {
+        "alerts": 0,
+        "decoder_pkts": 246137,
+        "flow_mgr_rows_per_sec": 6553
+      },
+      "sigma_rule_firing_events": 7130,
+      "sigma_rules": 37,
+      "sigma_rules_with_input": 2,
+      "source_url": "https://www.netresec.com/?page=PCAP4SICS"
+    },
+    "modbus": {
+      "attribution": "automayt ICS-pcap collection (MODBUS/Modbus/Modbus.pcap); capture from the public ICS-pcap corpus",
+      "capture_bytes": 8337,
+      "capture_packets": 102,
+      "capture_sha256": "9e055a2d15a8e447be131002137341ae5f8f8b91b64576cd2fdbd854e141373e",
+      "committed_sample": {
+        "bytes": 8337,
+        "duration_seconds": 23.109264,
+        "first_packet_at": "2008-10-09T08:45:53.927963+00:00",
+        "last_packet_at": "2008-10-09T08:46:17.037227+00:00",
+        "packets": 102,
+        "path": "deploy/evidence/public-pcap/modbus-public.pcap",
+        "relationship": "identical to the analyzed capture",
+        "sha256": "9e055a2d15a8e447be131002137341ae5f8f8b91b64576cd2fdbd854e141373e"
+      },
+      "events": 103,
+      "evidence": "modbus/summary.json",
+      "label": "modbus",
+      "native_alerts": 0,
+      "scale": null,
+      "sigma_rule_firing_events": 51,
+      "sigma_rules": 37,
+      "sigma_rules_with_input": 10,
+      "source_url": "https://github.com/automayt/ICS-pcap"
+    }
+  },
+  "framing": {
+    "ground_truth": "unlabeled",
+    "not_a_false_positive_rate": true,
+    "note": "Public lab/conference traffic, not plant data. A rule firing on this capture is a portability and parser observation, not a false positive. The lab asset inventory, approved-writer allowlists and behaviour baseline do not transfer to a public capture."
+  },
+  "ground_truth": "unlabeled",
+  "kind": "public-pcap-index",
+  "schema_version": 1
+}

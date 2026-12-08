@@ -44,6 +44,19 @@ recorded run against that lab.
   learned from the held-out generated seed (`20260202`). They are reviewable,
   not production-trained.
 
+## Independent validation scope
+
+- **Public PCAP is unlabeled.** The automayt Modbus and 4SICS S7comm captures
+  are independent inputs, but they have no per-event ground truth. The 51/103
+  and 7,130/12,444 figures are rule firings, not false positives; the lab
+  inventory and allowlists do not transfer.
+- **No independent adversary campaign is committed.** The purple runs are
+  repository-authored plans and observations; a second tool-driven campaign
+  (for example Caldera) and evasion variants would be the next independent test.
+- **No external practitioner review is committed.** The role audits and the
+  tabletop are internal exercises. A named external reviewer for three rules is
+  still a gap.
+
 ## Emulation scope
 
 The **MTTD run** covers two adversary steps and four expectations and has action

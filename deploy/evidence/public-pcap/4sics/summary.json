@@ -1,0 +1,269 @@
+{
+  "analysis": {
+    "coverage": {
+      "baseline": {
+        "events": 0,
+        "exercised": false,
+        "product": "ot_ndr"
+      },
+      "by_service": {
+        "ot_flow/flow": 12444
+      },
+      "conduit": {
+        "events": 0,
+        "exercised": false,
+        "product": "ot_firewall"
+      },
+      "sigma_correlation": {
+        "total": 7,
+        "with_input": 0
+      },
+      "sigma_single_event": {
+        "total": 37,
+        "with_input": 2,
+        "without_input": [
+          "rules/sigma/ot/ot_detection_service_down.yml",
+          "rules/sigma/ot/ot_dnp3_request_from_unapproved_master.yml",
+          "rules/sigma/ot/ot_dnp3_restart_command.yml",
+          "rules/sigma/ot/ot_dnp3_sav5_aggressive_mode.yml",
+          "rules/sigma/ot/ot_dnp3_unattributed_control.yml",
+          "rules/sigma/ot/ot_dnp3_unauthorized_control.yml",
+          "rules/sigma/ot/ot_dnp3_unsolicited_disabled.yml",
+          "rules/sigma/ot/ot_firewall_control_zone_egress.yml",
+          "rules/sigma/ot/ot_firewall_cross_zone_violation.yml",
+          "rules/sigma/ot/ot_firewall_enterprise_control_service.yml",
+          "rules/sigma/ot/ot_hmi_login_failure.yml",
+          "rules/sigma/ot/ot_host_suspicious_modbus_client.yml",
+          "rules/sigma/ot/ot_modbus_block_read.yml",
+          "rules/sigma/ot/ot_modbus_coil_write.yml",
+          "rules/sigma/ot/ot_modbus_device_identification_scan.yml",
+          "rules/sigma/ot/ot_modbus_exception_response.yml",
+          "rules/sigma/ot/ot_modbus_parameter_write.yml",
+          "rules/sigma/ot/ot_modbus_process_state_read.yml",
+          "rules/sigma/ot/ot_modbus_rtu_write.yml",
+          "rules/sigma/ot/ot_modbus_unattributed_write.yml",
+          "rules/sigma/ot/ot_modbus_unauthorized_write.yml",
+          "rules/sigma/ot/ot_opcua_browse_request.yml",
+          "rules/sigma/ot/ot_opcua_method_call.yml",
+          "rules/sigma/ot/ot_opcua_unapproved_secure_channel.yml",
+          "rules/sigma/ot/ot_opcua_unattributed_command.yml",
+          "rules/sigma/ot/ot_opcua_write_request.yml",
+          "rules/sigma/ot/ot_plc_logic_tampered.yml",
+          "rules/sigma/ot/ot_process_safety_violation.yml",
+          "rules/sigma/ot/ot_s7comm_change_operating_mode.yml",
+          "rules/sigma/ot/ot_s7comm_program_download.yml",
+          "rules/sigma/ot/ot_s7comm_program_upload.yml",
+          "rules/sigma/ot/ot_s7comm_unattributed_command.yml",
+          "rules/sigma/ot/ot_snmp_config_change.yml",
+          "rules/sigma/ot/ot_snmp_device_restart.yml",
+          "rules/sigma/ot/ot_snmp_interface_down.yml"
+        ]
+      },
+      "stateful": {
+        "total": 11,
+        "with_input": 0
+      }
+    },
+    "events": 12444,
+    "events_per_hour": 1778.17,
+    "families": {
+      "baseline": {
+        "per_rule": {},
+        "rule_firing_events": 0,
+        "rule_firing_rate": 0.0,
+        "rules": 3
+      },
+      "conduit": {
+        "per_rule": {},
+        "rule_firing_events": 0,
+        "rules": 3
+      },
+      "native": {
+        "rule_firing_alerts": 0,
+        "signatures": []
+      },
+      "sigma_correlation": {
+        "fired": [],
+        "rules": 7
+      },
+      "sigma_single_event": {
+        "per_rule": {
+          "rules/sigma/ot/ot_flow_industrial_service_reset.yml": 7130
+        },
+        "rule_firing_events": 7130,
+        "rule_firing_rate": 0.573,
+        "rules": 37
+      },
+      "stateful": {
+        "fired": [],
+        "rules": 11
+      }
+    },
+    "lab_trained_baseline": {
+      "events": 0,
+      "exercised": true,
+      "test_events": 7215,
+      "training_events": 5229
+    },
+    "window": {
+      "first_event_at": "2015-10-20T15:10:34.524710+00:00",
+      "last_event_at": "2015-10-20T22:10:28.057155+00:00",
+      "span_seconds": 25193.532
+    }
+  },
+  "capture": {
+    "attribution": "4SICS Geek Lounge 2015 (now CS3Sthlm), captured and shared by Netresec",
+    "bytes": 25711082,
+    "capture_kind": "public lab/conference traffic, not plant data",
+    "duration_seconds": 25197.67305,
+    "first_packet_at": "2015-10-20T15:10:34.524710+00:00",
+    "ground_truth": "unlabeled",
+    "ground_truth_note": "unlabeled: the capture has packet data but no per-packet or per-event ground-truth labels and no attack annotations.",
+    "last_packet_at": "2015-10-20T22:10:32.197760+00:00",
+    "packets": 246137,
+    "protocol_hierarchy": [
+      {
+        "bytes": 21772866,
+        "depth": 0,
+        "frames": 246137,
+        "protocol": "eth"
+      },
+      {
+        "bytes": 21350446,
+        "depth": 1,
+        "frames": 239267,
+        "protocol": "ip"
+      },
+      {
+        "bytes": 2005778,
+        "depth": 2,
+        "frames": 27587,
+        "protocol": "udp"
+      },
+      {
+        "bytes": 2003078,
+        "depth": 3,
+        "frames": 27546,
+        "protocol": "dns"
+      },
+      {
+        "bytes": 360,
+        "depth": 3,
+        "frames": 4,
+        "protocol": "ntp"
+      },
+      {
+        "bytes": 1920,
+        "depth": 3,
+        "frames": 32,
+        "protocol": "data"
+      },
+      {
+        "bytes": 420,
+        "depth": 3,
+        "frames": 5,
+        "protocol": "openvpn"
+      },
+      {
+        "bytes": 267169,
+        "depth": 2,
+        "frames": 2740,
+        "protocol": "icmp"
+      },
+      {
+        "bytes": 266137,
+        "depth": 3,
+        "frames": 2731,
+        "protocol": "dns"
+      },
+      {
+        "bytes": 472,
+        "depth": 3,
+        "frames": 4,
+        "protocol": "ntp"
+      },
+      {
+        "bytes": 560,
+        "depth": 3,
+        "frames": 5,
+        "protocol": "openvpn"
+      },
+      {
+        "bytes": 19077499,
+        "depth": 2,
+        "frames": 208940,
+        "protocol": "tcp"
+      },
+      {
+        "bytes": 6097123,
+        "depth": 3,
+        "frames": 47464,
+        "protocol": "tpkt"
+      },
+      {
+        "bytes": 6097047,
+        "depth": 4,
+        "frames": 47463,
+        "protocol": "cotp"
+      },
+      {
+        "bytes": 6097047,
+        "depth": 5,
+        "frames": 47463,
+        "protocol": "s7comm"
+      },
+      {
+        "bytes": 76,
+        "depth": 4,
+        "frames": 1,
+        "protocol": "_ws.malformed"
+      },
+      {
+        "bytes": 1361940,
+        "depth": 3,
+        "frames": 22699,
+        "protocol": "data"
+      },
+      {
+        "bytes": 148860,
+        "depth": 1,
+        "frames": 2481,
+        "protocol": "loop"
+      },
+      {
+        "bytes": 148860,
+        "depth": 2,
+        "frames": 2481,
+        "protocol": "data"
+      },
+      {
+        "bytes": 273560,
+        "depth": 1,
+        "frames": 4389,
+        "protocol": "arp"
+      }
+    ],
+    "sha256": "8c6ee02dc26b1b5298a7c9b4dc83cc779bd2a3219d5c5cbc51e3d4d325763bc2",
+    "source_path": "/tmp/opencode/phase3/4sics-151020.pcap",
+    "source_url": "https://www.netresec.com/?page=PCAP4SICS"
+  },
+  "committed_sample": {
+    "bytes": 5568136,
+    "duration_seconds": 4483.884536,
+    "first_packet_at": "2015-10-20T15:10:34.524710+00:00",
+    "last_packet_at": "2015-10-20T16:25:18.409246+00:00",
+    "packets": 50000,
+    "path": "deploy/evidence/public-pcap/4sics-sample.pcap",
+    "relationship": "first 50,000 packets of the analyzed capture (editcap -c 50000)",
+    "sha256": "227eac2e1883206e1474cfcc3cd19b05dd22ef1ece7b9e0b2c458f107d4ba136"
+  },
+  "framing": {
+    "ground_truth": "unlabeled",
+    "not_a_false_positive_rate": true,
+    "note": "Public lab/conference traffic, not plant data. A rule firing on this capture is a portability and parser observation, not a false positive. The lab asset inventory, approved-writer allowlists and behaviour baseline do not transfer to a public capture."
+  },
+  "kind": "public-pcap",
+  "label": "4sics",
+  "scale_file": "scale.json",
+  "schema_version": 1
+}

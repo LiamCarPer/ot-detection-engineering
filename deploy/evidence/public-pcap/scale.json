@@ -1,0 +1,25 @@
+{
+  "alerts": 0,
+  "capture": "4sics",
+  "caveats": [
+    "A single replayed file is bursty: the host writes the whole PCAP through the container as fast as it can read it.",
+    "Wall-clock time includes docker run and container startup.",
+    "The result is a parser/throughput sanity check, not an operational EPS benchmark."
+  ],
+  "decoder_bytes": 21772866,
+  "decoder_pkts": 246137,
+  "engine_elapsed_seconds": 0.471,
+  "flow_mgr_rows_per_sec": 6553,
+  "mode": "offline-pcap-replay",
+  "packets_in_capture": 246137,
+  "replay_packets_per_second": 40849.9,
+  "replay_wall_seconds": 6.025,
+  "rules": "deploy/suricata/ot-detection.rules",
+  "schema_version": 1,
+  "scope": "Offline PCAP replay including container startup. This is not a live sensor measurement and not a 5-10k EPS capacity claim. flow.mgr.rows_per_sec is Suricata's flow-table row accounting at end of run, not event throughput.",
+  "sha256": "8c6ee02dc26b1b5298a7c9b4dc83cc779bd2a3219d5c5cbc51e3d4d325763bc2",
+  "signatures": [],
+  "source_path": "/tmp/opencode/phase3/4sics-151020.pcap",
+  "suricata_image": "jasonish/suricata:latest",
+  "suricata_image_id": "sha256:c297ff467e7681dd594a0cde2b076e7fc5adfcb4381c6ba7ffc85600d7ca22a4"
+}

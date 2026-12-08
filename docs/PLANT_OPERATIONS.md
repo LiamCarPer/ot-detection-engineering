@@ -243,6 +243,8 @@ reduction becomes a hiding mechanism.
 The exercise uses the committed 2026-11-24 snapshot: 151 alerts, 24 episodes,
 five operational events. It is a **tabletop**, not a live plant exercise.
 
+The recorded exercise is [`docs/TABLETOP_2026-12-08.md`](TABLETOP_2026-12-08.md); its machine-readable summary is `deploy/evidence/tabletop/summary.json`.
+
 ### Objectives
 
 1. Practise the severity and SLA decision on a real queue shape, not a single
