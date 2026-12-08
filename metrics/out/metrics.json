@@ -4,7 +4,7 @@
     "techniques_covered": 32,
     "coverage_pct": 33.0,
     "rules_total": 86,
-    "techniques_validated": 0,
+    "techniques_validated": 32,
     "techniques_live": 10
   },
   "rule_validation": {
